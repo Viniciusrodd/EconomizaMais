@@ -7,6 +7,7 @@
       "module": "ESNext",
       "types": ["vite/client"],
       "skipLibCheck": true,
+      "ignoreDeprecations": "6.0",
       "baseUrl": ".",
 
       /* Bundler mode */
@@ -28,7 +29,7 @@
 
       /* Paths */
       "paths": {
-         "@images/*": ["public/images/*"],
+         "@images/*": ["src/images/*"],
          "@assets/*": ["src/assets/*"],
          "@components/*": ["src/components/*"],
          "@contexts/*": ["src/contexts/*"],

@@ -7,7 +7,7 @@ Tudo roda **localmente**, inclusive a **Inteligência Artificial**, utilizando *
 
 ---
 
-![Tela de cadastro do projeto](./frontend/public/images/readme/register.png)
+![Tela de cadastro do projeto](./frontend/src/images/readme/register.png)
 
 
 
@@ -51,10 +51,10 @@ A proposta é transformar **dados de consumo** em **informação clara**, acess�
 - Exportação de relatórios em **PDF**
 
 ---
-![Tela de simulações](./frontend/public/images/readme/simulations.png)
+![Tela de simulações](./frontend/src/images/readme/simulations.png)
 
 ---
-![Tela de insights gerados por IA](./frontend/public/images/readme/insights.png)
+![Tela de insights gerados por IA](./frontend/src/images/readme/insights.png)
 
 
 ## Uso consciente de IA
