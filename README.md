@@ -5,11 +5,6 @@ O sistema ajuda famílias e comunidades a **entender seus hábitos de consumo**,
 
 Tudo roda **localmente**, inclusive a **Inteligência Artificial**, utilizando **Ollama com modelos open-source leves**.
 
----
-
-![Tela de cadastro do projeto](./frontend/src/images/readme/register.png)
-
-
 
 ## Tudo acontece localmente
 
@@ -49,12 +44,6 @@ A proposta é transformar **dados de consumo** em **informação clara**, acess�
   - Padrões de consumo
   - Dicas educativas
 - Exportação de relatórios em **PDF**
-
----
-![Tela de simulações](./frontend/src/images/readme/simulations.png)
-
----
-![Tela de insights gerados por IA](./frontend/src/images/readme/insights.png)
 
 
 ## Uso consciente de IA

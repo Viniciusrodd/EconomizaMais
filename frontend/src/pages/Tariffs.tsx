@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 
 // import css
 import styles from '@styles/pages/BaseDatas.module.css';
@@ -328,17 +327,17 @@ const Tariffs = () => {
                            <div className={ `${styles.cards} ${styles.energy}` }>
                               <h1>Tarifa de Energia</h1>
 
-                              <h2>{ Number(energy_tariff).toFixed(2) } Kwh</h2>
+                              <h2>R$ { Number(energy_tariff).toFixed(2) } p/Kwh</h2>
                            </div>
                            <div className={ `${styles.cards} ${styles.water}` }>
                               <h1>Tarifa de Água</h1>
 
-                              <h2>{ Number(water_tariff).toFixed(2) } m3</h2>                     
+                              <h2>R$ { Number(water_tariff).toFixed(2) } p/m3</h2>                     
                            </div>
                            <div className={ `${styles.cards} ${styles.gas}` }>
                               <h1>Tarifa de Gás</h1>
 
-                              <h2>{ Number(gas_tariff).toFixed(2) } m3</h2>
+                              <h2>R$ { Number(gas_tariff).toFixed(2) } p/m3</h2>
                            </div>
                         </div>
                      </div>
