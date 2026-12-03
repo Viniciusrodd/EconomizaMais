@@ -9,6 +9,9 @@
    --color4b: #c10e3bc7;
    --color4c: #c10e3b55;
    --color5: #61E294;
+
+   --navbar: #5339D8;
+   --background: #F5EEFF;
 }
 
 .app{
@@ -18,5 +21,5 @@
    flex-direction: column;
    min-height: 100vh;
    width: 100%;
-   background-color: var(--color3b);
+   background-color: var(--background);
 }

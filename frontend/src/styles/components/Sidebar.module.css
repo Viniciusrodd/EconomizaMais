@@ -9,18 +9,76 @@
    --color4b: #c10e3bc7;
    --color4c: #c10e3b55;
    --color5: #61E294;
+
+   --sidebar: #5339D8;
+   --background: #F5EEFF;
 }
 
 
 .sidebar_container{
    display: flex;
-   justify-content: flex-start;
-   align-items: flex-end;
+   justify-content: center;
+   align-items: center;
    flex-direction: column;
    height: 100%;
-   width: 20vw;
+   width: 17vw;
+   margin-left: 3vw;
+   border-radius: 20px;
+   background-color: var(--sidebar);
 }
 
+button {
+   display: flex;
+   flex-direction: row;
+   justify-content: flex-start;
+   align-items: center;
+   height: 7vh;
+   width: 80%;
+   border: none;
+   border-radius: 30px;
+   font-size: 15px;
+   font-weight: bold;
+   color: var(--background);
+   background-color: transparent;
+   margin: 8px 0px;
+   cursor: pointer;
+
+   & span {
+      font-size: 19px;
+      margin: 0px 5px 0px 10px;
+      color: var(--background);
+   }
+}
+button:hover {
+   color: var(--sidebar);
+   background-color: var(--background);
+
+   & span {
+      color: var(--sidebar);
+   }
+}
+
+hr {
+   height: 1px;
+   width: 70%;
+   border: none;
+   border-radius: 30px;
+   background-color: rgba(253, 253, 253, 0.356);
+   margin: 30px 0px;
+}
+
+.active {
+   color: var(--sidebar);
+   background-color: var(--background);
+   transition: ease-in-out transform 0.2s;
+
+   & span {
+      color: var(--sidebar);
+   }
+}
+
+
+/*
 .list{
    padding: 10px 0px;
    width: 75%;
@@ -45,3 +103,4 @@ li:hover{
 .li_selected{
    color: var(--color4);
 }
+*/

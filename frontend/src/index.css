@@ -37,8 +37,9 @@ select:focus{
 }
 
 button{
+   text-transform: uppercase;
    cursor: pointer;
-   transition: ease-in-out transform 0.2s;
+   transition: ease-in-out transform, color, background-color 0.2s;
 }
 
 button:hover{
