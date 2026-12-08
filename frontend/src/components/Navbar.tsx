@@ -3,7 +3,8 @@
 import styles from '@styles/components/Navbar.module.css';
 
 // import images
-import user_img from '@images/homepage/user.png';
+import handshake_img from '@images/utils/handshake.png';
+import logo_img from '@images/logo/logo_economizaMais.jpg';
 
 // import interfaces
 import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
@@ -13,7 +14,7 @@ import { userService } from '@services/User.service';
 
 // import hooks
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 // import components
 import Modal from '@components/Modal';
@@ -30,6 +31,7 @@ const Navbar = () => {
    const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
    const [ userName, setUserName ] = useState<string>('');
    const location = useLocation();
+   const navigate = useNavigate();
 
 
    //// functions
@@ -86,25 +88,16 @@ const Navbar = () => {
             onClose={ closeModal }
          />     
 
-         <h1>
-            <Link to='/'>
-               Economiza+
-            </Link>
-         </h1>
+         <div className={ styles.logo }>
+            <img src={ logo_img } alt="logo" />
+         </div>
          
-         <div className={ styles.nav_account }>
-            <img src={ user_img } alt="user_img" />
-            <Link to='/usuario'>
-               { location.pathname === '/usuario' ? (
-                  <h2 className={ styles.selected }>
-                     Olá, { userName }
-                  </h2>
-               ) : (
-                  <h2>
-                     Olá, { userName }
-                  </h2>
-               )}
-            </Link>
+         <div className={ location.pathname === '/usuario' ? `${styles.nav_account} ${styles.selected}` : styles.nav_account }>
+            <img src={ handshake_img } alt="user_img" />
+
+            <h2 onClick={ () => navigate('/usuario') }>
+               Olá, { userName }
+            </h2>            
          </div>
       </div>
    );

@@ -9,6 +9,9 @@
    --color4b: #c10e3bc7;
    --color4c: #c10e3b15;
    --color5: #61E294;
+
+   --sidebar: #5339D8;
+   --background: #F5EEFF;
 }
 
 
@@ -16,36 +19,48 @@
    display: flex;
    justify-content: space-between;
    align-items: center;
-   height: 13%;
-   width: 100%;
+   height: 10vh;
+   width: 95%;
+   margin: 20px 0px 5px 0px;
+   border-radius: 20px;
+   background-color: #ffff;
+}
 
-   & h1{
-      font-size: 35px;
-      margin-left: 5%;
-      font-style: italic;      
-      text-shadow: -3px 2px 2px rgba(0, 0, 0, 0.286);
-      transition: ease-in-out transform 0.2s;
+.logo {
+   height: 100%;
+   width: 20vw;
+   border-radius: 20px;
+   background-color: transparent;
+   transition: ease-in-out transform 0.2s;
+   cursor: pointer;
+
+   & img {
+      height: 100%;
+      width: 90%;
+      border-radius: 20px;
    }
-   & h1:hover{
-      transform: scale(1.02);
-   }
+}
+.logo:hover {
+   transform: scale(1.01);
 }
 
 .nav_account{
    display: flex;
    align-items: center;
+   height: 70%;
+   padding: 0px 20px;
    margin-right: 5%;
    justify-content: space-between;
    cursor: pointer;
    transition: ease-in-out transform 0.2s;
 
    & img{
-      height: 25px;
-      width: 25px;
+      height: 40px;
+      width: 40px;
    }
 
    & h2{
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 500;
       font-style: italic;
       margin: 0px 0px 0px 5px;
@@ -55,6 +70,8 @@
    transform: scale(1.02);
 }
 
-.selected{
-   color: var(--color4);
+.selected {
+   background-color: var(--background);
+   border-radius: 50px;
+
 }
