@@ -1,26 +1,5 @@
 @charset "UTF-8";
 
-:root{
-   --color1: #0e1116;
-   --color2: #A7B0CA;
-   --color3: #D5DCF9;
-   --color3b: #d6dcf5;
-   --color4: #DA4167;
-   --color4b: #c10e3bc7;
-   --color4c: #c10e3b55;
-   --color5: #61E294;
-
-   --sidebar: #5339D8;
-   --background: #F5EEFF;
-
-   --energy: #f3f62b;
-   --water: #21aac6;
-   --gas: #9791b9;
-
-   --text: #151618;
-   --text_2: #6f727e;
-}
-
 
 .data_container{
    display: flex;
@@ -76,13 +55,13 @@
 
             & h1 {
                color: var(--text_2);
-               font-size: 18px;
+               font-size: 16px;
                font-weight: 700;
-               margin: 15px 0px 10px 0px;
+               margin: 15px 0px 15px 0px;
             }
 
             & p {
-               font-size: 28px;
+               font-size: 25px;
                font-weight: bold;
             }
          }
@@ -134,6 +113,7 @@
 
             & h1 {
                font-size: 17px;
+               width: 60%;
                color: var(--text_2);
                margin-right: 5px;
             }
@@ -144,14 +124,15 @@
 
             & button {
                display: flex;
-               justify-content: space-between;
+               justify-content: center;
                align-items: center;
                height: 100%;
-               width: 25%;
+               width: 30%;
                margin-left: 18%;
                font-size: 15px;
                font-weight: 500;
                border: 0px solid red;
+               border-radius: 20px;
                color: black;
                background-color: transparent;
                text-transform: none;
@@ -159,17 +140,20 @@
                & span {
                   color: black;
                   font-size: 17px;
-                  margin: 0px;
+                  margin-left: 5px;
                }
+            }
+            & button:hover {
+               background-color: #6f727e17;
             }
          }
 
          & p {
             margin: 2px 0px;
             width: 85%;
-            font-weight: 400;
+            font-weight: 500;
             text-align: left;
-            font-size: 14px;
+            font-size: 13px;
             transition: transform ease-in-out 0.3s;
          }
          & p:hover {
@@ -180,7 +164,120 @@
 }
 
 .months_statistics {
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+   align-items: center;
    height: 30vh;
    width: 100%;
-   border: 1px solid black;
+   background-color: white;
+   border-radius: 20px;
+
+   & .statistics_header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      height: 5vh;
+      width: 90%;
+      margin: 10px 0px 5px 0px;
+      border: 0px solid red;
+
+      & h1 {
+         font-size: 20px;
+         color: var(--text_2);
+      }
+
+      & button {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 100%;
+         width: 10%;
+         font-size: 15px;
+         margin-left: 18%;
+         font-weight: 500;
+         border: 0px solid red;
+         border-radius: 20px;
+         color: black;
+         background-color: transparent;
+         text-transform: none;
+
+         & span {
+            color: black;
+            font-size: 17px;
+            margin-left: 5px;
+         }
+      }
+      & button:hover {
+         background-color: #6f727e17;
+      }
+   }
+
+   & .columns_container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 20vh;
+      width: 85%;
+      padding: 0px 25px;
+      overflow-y: auto;
+      border: 0px solid green;
+   }
+
+   & .column {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 0px 0px 5px 0px;
+      width: 10%;
+      border: 0px solid red;
+
+      & .column_title {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+         padding: 5px 0px;
+         width: 100%;
+         background-color: white;
+         border-bottom: 1px solid var(--color2);
+
+         & h1 {
+            font-size: 17px;
+         }
+
+         & span {
+            font-size: 22px;
+            margin-left: 5px;
+         }
+
+         & .energy { color: var(--energy); }
+         & .water { color: var(--water); }
+         & .gas { color: var(--gas); }
+      }
+
+      & p {
+         font-size: 16px;
+         font-weight: 400;
+         margin-bottom: 10px;
+         transition: transform ease-in-out 0.3s;
+      }
+      & p:hover {
+         transform: scale(1.02);
+      }
+
+      & .good_consumption, .bad_consumption {
+         font-size: 22px; 
+         margin-bottom: 10px;
+         transition: transform ease-in-out 0.3s;
+      }
+      & .good_consumption:hover, .bad_consumption:hover {
+         transform: scale(1.02);
+      }
+   }
 }

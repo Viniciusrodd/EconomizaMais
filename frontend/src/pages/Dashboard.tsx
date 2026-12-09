@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 // import css
-import styles from '@styles/pages/Homepage.module.css';
+import styles from '@styles/pages/Dashboard.module.css';
 
 // import images
 //import loading_img from '@images/utils/loading.png';
@@ -12,7 +12,6 @@ import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
 import MonthlyResume from '@components/MonthlyResume';
 import TotalUsage from '@components/TotalUsage';
-//import DonutChart from '@components/DonutChart';
 
 // import interfaces
 import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
@@ -21,7 +20,6 @@ import type {
    MonthlyConsumptionSummaryDTO
 } from '@DTOs/monthlyConsumption.dtos';
 import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
-import type { iTotalUsage } from '@interfeces/frontend/TotalUsage.interface';
 
 // import hooks
 import { useState, useEffect, useContext } from 'react';
@@ -38,7 +36,7 @@ import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 
 // homepage
-const Homepage = () => {
+const Dashboard = () => {
    //// variables
    const navigate = useNavigate();
    const [ modal_display, setModal_display ] = useState<boolean>(false);
@@ -51,10 +49,8 @@ const Homepage = () => {
       id: "", energy_tariff: 0, water_tariff: 0, gas_tariff: 0, 
       created_at: new Date(), updated_at: new Date(),
    });
-   const [ /*monthConsList*/, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
-   const [ monthConstSum, setMonthConstSum ] = useState<iTotalUsage>({
-      energy: 0, water: 0, gas: 0
-   });
+   const [ monthConsList, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
+   const [ consumptionScore, setConsumptionScore ] = useState<number>(0);
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
    const [ energySummary, setEnergySummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
@@ -138,15 +134,15 @@ const Homepage = () => {
          return dateA - dateB; // (older → latest)
       });
 
-      // set sum of month cons
-      setMonthConstSum({
-         energy: sortedResponse.reduce((sum, month) => sum + month.energy_kwh, 0),
-         water: sortedResponse.reduce((sum, month) => sum + month.water_m3, 0),
-         gas: sortedResponse.reduce((sum, month) => sum + month.gas_m3, 0)
-      });
-
       // set month cons
       setMonthConsList(sortedResponse);
+
+      // set consumption score
+      sortedResponse.map(month => {
+         setConsumptionScore(
+            ((month.energy_kwh / 150) + (month.water_m3 / 10) + (month.gas_m3 / 15)) / 3
+         );
+      }); 
    };
 
    // fetch monthly consumptions summary
@@ -307,6 +303,9 @@ const Homepage = () => {
       else return 100;
    };
 
+   useEffect(() => {
+      if (monthConsList.length > 0) console.log(monthConsList)
+   }, [monthConsList])
 
    //// jsx
 
@@ -365,9 +364,9 @@ const Homepage = () => {
                   <div className={ styles.second_container }>
                      <div className={ styles.total_usage }>
                         <TotalUsage 
-                           energy={ monthConstSum.energy }
-                           water={ monthConstSum.water }
-                           gas={ monthConstSum.gas }
+                           energy={ monthConsList.reduce((sum, month) => sum + month.energy_kwh, 0) }
+                           water={ monthConsList.reduce((sum, month) => sum + month.water_m3, 0) }
+                           gas={ monthConsList.reduce((sum, month) => sum + month.gas_m3, 0) }
                         />
                      </div>
 
@@ -391,117 +390,98 @@ const Homepage = () => {
                </div>
 
                <div className={ styles.months_statistics }>
-
-               </div>
-            </div>
-
-            { /*
-            <div className={ `${styles.homepage_data_container} ${styles.data}` }>
-               <div className={ `${styles.data_navigate_2} ${styles.data_navigate}` }>
-                  <span className="tooltip tooltip_btt" data-tooltip="Anterior" onClick={ goPrev }>
-                     <img
-                        src={ leftArrow_img }
-                        alt="left_arrow"
-                     />
-                  </span>
-                  
-                  { loading ? (
-                     <>
-                        <img 
-                           src={ loading_img } 
-                           alt="loading_png"
-                           className='loading_img' 
-                        />
-                        <p className='loading_msg'>
-                           Carregando...
-                        </p>
-                     </>
-                  ) : (
-                     <h1>
-                        Resumos dos meses de consumo de { 
-                           currentIndex == 0 ? 'energia' : currentIndex == 1 ? 'água' : currentIndex == 2 ? 'gás' : '' 
-                        }
-                     </h1>
-                  ) }
-                  
-                  <span className="tooltip tooltip_btt" data-tooltip="Próximo" onClick={ goNext }>
-                     <img
-                        src={ rightArrow_img }
-                        alt="right_arrow"
-                     />
-                  </span>
-               </div>
-
-               <div className={ styles.data_registers_2 }>
-                  <div className="chart-wrapper">
-                     <DonutChart 
-                        percent={ 0 }
-                        summary={{ 
-                           average: getSummary()?.average_consume, 
-                           visualPercent: visualPercent() 
-                        }}
-                     />
-
-                     <div className="legend">
-                        <div>
-                           <span className="color reduction" /> 
-                           Média de consumo: { getSummary()?.average_consume } { currentIndex == 0 ? 'Kwh' : 'm3' }
-                           <small>(nível visual aproximado)</small>
-                        </div>
-                        <div>
-                           <span className="color annual" /> 
-                           Variação do mês passado: { getSummary()?.variation_last_month }
-                        </div>
-                        <div>
-                           <span className="color month" /> 
-                           Mês de consumo mais alto: { getSummary()?.highest_consume_month }
-                        </div>
-                     </div>
+                  <div className={ styles.statistics_header }>
+                     <h1>Registros de consumo</h1>
+                     <button>
+                        Veja mais
+                        <span className="material-symbols-outlined">arrow_forward_ios</span>
+                     </button>
                   </div>
-               </div>
-            </div>
 
-            <div className={ styles.homepage_data }>
-               <div className={ styles.registers_data }>
-                  <h1 className={ styles.tariffs_title }>
-                     Tarifas registradas
-                  </h1>
+                  
+                  <div className={ styles.columns_container }>
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Ano</h1>
+                        </div>
 
-                  <div className={ `${styles.tariffs_container} ${styles.datas_container}` }>
-                     <div>
-                        <p>
-                           <strong>. Tarifa de energia:</strong>........R${ tariffs?.energy_tariff.toFixed(2) }/Kwh
-                        </p>
-                        <p>
-                           <strong>. Tarifa de água:</strong>..............R${ tariffs?.water_tariff.toFixed(2) }/m3
-                        </p>
-                        <p>
-                           <strong>. Tarifa de gás:</strong>.................R${ tariffs?.gas_tariff.toFixed(2) }/m3
-                        </p>
+                        { monthConsList && monthConsList.map(month => (
+                           <p key={ month.id }>{ month.year }</p>
+                        )) }
                      </div>
-                  </div>
-               </div>
 
-               <div className={ styles.registers_data }>
-                  <h1 className={ styles.monthCons_title }>
-                     Meses de consumo registrados
-                  </h1>
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Mês</h1>
+                        </div>
+                        <hr />
 
-                  <div className={ `${styles.months_container} ${styles.datas_container}` }>
-                     <div>
-                        { monthConsList && monthConsList.map(data => (
-                           <p key={ data.id }>
-                              <strong>. { months[data.month] }/</strong>{ data.year }
-                           </p>
+                        { monthConsList && monthConsList.map(month => (
+                           <p key={ month.id }>{ month.month }</p>
+                        )) }
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Energia</h1>
+                           <span className={`material-symbols-outlined ${ styles.energy }`}>bolt</span>
+                        </div>
+                        <hr />
+
+                        { monthConsList && monthConsList.map(month => (
+                           <p key={ month.id }>{ month.energy_kwh.toFixed(2) } Kwh</p>
+                        )) }
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Água</h1>
+                           <span className={`material-symbols-outlined ${ styles.water }`}>water_drop</span>
+                        </div>
+                        <hr />
+
+                        { monthConsList && monthConsList.map(month => (
+                           <p key={ month.id }>{ month.water_m3.toFixed(2) } m3</p>
+                        )) }
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Gás</h1>
+                           <span className={`material-symbols-outlined ${ styles.gas }`}>propane_tank</span>
+                        </div>
+                        <hr />
+
+                        { monthConsList && monthConsList.map(month => (
+                           <p key={ month.id }>{ month.gas_m3.toFixed(2) } m3</p>
+                        )) }
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Status</h1>
+                        </div>
+                        <hr />
+
+                        { /* max consume p/ month national recommedation: 150kwh, 10m3, 15m3 */ }
+                        { monthConsList && monthConsList.map(month => (
+                           consumptionScore > 1 ? (
+                              <span key={month.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
+                                 thumb_down
+                              </span>
+                           ) : (
+                              <span key={month.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
+                                 thumb_up
+                              </span>
+                           )              
                         )) }
                      </div>
                   </div>
                </div>
             </div>
-            */ }
          </div>
       </div>
    );
 };
 
-export default Homepage;
+export default Dashboard;

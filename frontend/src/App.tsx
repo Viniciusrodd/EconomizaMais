@@ -8,7 +8,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 // import pages
 import SignIn from '@pages/Signin';
 import NotFound from '@pages/NotFound';
-import Homepage from '@pages/Homepage';
+import Dashboard from '@pages/Dashboard';
+
 import Tariffs from '@pages/Tariffs';
 import Simulations from '@pages/Simulations';
 import MonthlyConsumption from '@pages/MonthlyConsumption';
@@ -25,7 +26,7 @@ function App() {
             <Routes>
                {/* pages */}
                <Route path='/registro' element={ <SignIn /> } />
-               <Route path='/' element={ <Homepage /> } />
+               <Route path='/' element={ <Dashboard /> } />
                <Route path='/tarifas' element={ <Tariffs /> } />
                <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
                <Route path='/simulacoes' element={ <Simulations /> } />
