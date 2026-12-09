@@ -1,0 +1,85 @@
+
+:root{
+   --color1: #0e1116;
+   --color2: #A7B0CA;
+   --color3: #D5DCF9;
+   --color3b: #d6dcf5;
+   --color4: #DA4167;
+   --color4b: #c10e3bc7;
+   --color4c: #c10e3b55;
+   --color5: #61E294;
+
+   --sidebar: #5339D8;
+   --background: #F5EEFF;
+
+   --energy: #f3f62b;
+   --water: #21aac6;
+   --gas: #9791b9;
+
+   --text: #151618;
+   --text_2: #6f727e;
+}
+
+
+.data_container {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   height: 100%;
+   width: 100%;
+
+   .title {
+      font-size: 18px;
+      text-align: left;
+      width: 90%;
+      margin-bottom: 5px;
+      color: var(--text_2);
+   }
+
+   .data {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 70%;
+      width: 90%;
+      border: 0px solid black;
+
+      .usage {
+         display: flex;
+         flex-direction: row;
+         justify-content: flex-start;
+         align-items: center;
+         height: 30%;
+         width: 100%;
+         border: 0px solid black;
+         transition: ease-in-out transform 0.3s;
+
+         & p {
+            font-weight: 600;
+            font-size: 15px;
+         }
+      }
+      .usage:hover { transform: scale(1.01); }
+
+      .bar {
+         height: 20px;
+         border-radius: 20px;
+      }
+
+      .energy_bar {
+         background-color: var(--energy);
+         margin: 0px 5px 0px 5px;
+      }
+
+      .water_bar {
+         background-color: var(--water);
+         margin: 0px 5px 0px 20px;
+      }
+
+      .gas_bar {
+         background-color: var(--gas);
+         margin: 0px 5px 0px 30px;
+      }
+   }
+}
