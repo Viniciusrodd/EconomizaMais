@@ -1,0 +1,36 @@
+@charset "UTF-8";
+
+:root{
+   --color1: #0e1116;
+   --color2: #A7B0CA;
+   --color3: #D5DCF9;
+   --color3b: #d6dcf5;
+   --color4: #DA4167;
+   --color4b: #c10e3bc7;
+   --color4c: #c10e3b55;
+   --color5: #61E294;
+
+   --sidebar: #5339D8;
+   --background: #F5EEFF;
+}
+
+
+.donut {
+   height: 135px;
+   width: 135px;
+   border-radius: 50%;
+   position: relative;
+   transition: background 0.6s ease;
+}
+
+.donut_hole {
+   position: absolute;
+   inset: 25px;
+   background-color: white;
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-weight: bold;
+   font-size: 20px;
+}
