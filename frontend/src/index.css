@@ -12,6 +12,13 @@
 
    --sidebar: #5339D8;
    --background: #F5EEFF;
+
+   --energy: #f3f62b;
+   --water: #21aac6;
+   --gas: #9791b9;
+
+   --text: #151618;
+   --text_2: #6f727e;
 }
 
 
@@ -40,11 +47,13 @@ select:focus{
 button{
    text-transform: uppercase;
    cursor: pointer;
-   transition: ease-in-out transform, color, background-color 0.2s;
+   transition: transform ease-in-out 0.2s, color ease-in-out 0.2s, background-color ease-in-out 0.2s;
 }
-
 button:hover{
    transform: scale(1.02);
+}
+button:focus-visible {
+   outline: 3px solid black;
 }
 
 a{

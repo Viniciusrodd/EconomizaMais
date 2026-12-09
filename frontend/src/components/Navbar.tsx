@@ -92,10 +92,13 @@ const Navbar = () => {
             <img src={ logo_img } alt="logo" />
          </div>
          
-         <button className={ location.pathname === '/usuario' ? `${styles.nav_account} ${styles.selected}` : styles.nav_account }>
+         <button 
+            className={ location.pathname === '/usuario' ? `${styles.nav_account} ${styles.selected}` : styles.nav_account }
+            onClick={ () => navigate('/usuario') }   
+         >
             <img src={ handshake_img } alt="user_img" />
 
-            <h2 onClick={ () => navigate('/usuario') }>
+            <h2>
                { userName.length > 18 ? `Olá, ${ userName }...` : `Olá, ${ userName }` }
             </h2>            
          </button>

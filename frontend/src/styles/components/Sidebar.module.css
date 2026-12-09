@@ -27,7 +27,7 @@
    background-color: var(--sidebar);
 }
 
-button {
+.sidebar_button {
    display: flex;
    flex-direction: row;
    justify-content: flex-start;
@@ -49,7 +49,7 @@ button {
       color: var(--background);
    }
 }
-button:hover {
+.sidebar_button:hover {
    color: var(--sidebar);
    background-color: var(--background);
 

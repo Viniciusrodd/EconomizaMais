@@ -1,4 +1,7 @@
 
+// imports
+import type React from 'react';
+
 // import styles
 import styles from '@styles/components/MonthlyResume.module.css';
 
@@ -7,9 +10,6 @@ import DonutChart from '@components/DonutChart';
 
 // import interfaces
 import type { iMonthlyResume } from '@interfeces/frontend/MonthlyResume.interface';
-
-// import hooks
-import type React from 'react';
 
 
 const MonthlyResume: React.FC<iMonthlyResume> = ({ 
@@ -49,7 +49,7 @@ const MonthlyResume: React.FC<iMonthlyResume> = ({
 
                <div className={ styles.legend }>
                   <div>
-                     <span className={`material-symbols-outlined ${styles.avarege}`}>trending_up</span>
+                     <span className={`material-symbols-outlined ${styles.avarege}`}>equalizer</span>
                      <p>Média de consumo: { getSummary()?.average_consume } { currentIndex == 0 ? 'Kwh' : 'm3' }</p>
                   </div>
                   <div>

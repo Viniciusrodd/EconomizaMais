@@ -22,7 +22,7 @@ const Sidebar = () => {
          <button 
             type='button' 
             onClick={ () => navigate('/') }
-            className={ location.pathname === '/' ? styles.active : "" }
+            className={ location.pathname === '/' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">space_dashboard</span>
             Dashboard
@@ -30,17 +30,17 @@ const Sidebar = () => {
 
          <hr />
 
-         <button>
+         <button className={ styles.sidebar_button }>
             <span className="material-symbols-outlined">bolt</span>
             Eletricidade
          </button>
 
-         <button>
+         <button className={ styles.sidebar_button }>
             <span className="material-symbols-outlined">water_drop</span>
             Água
          </button>
 
-         <button>
+         <button className={ styles.sidebar_button }>
             <span className="material-symbols-outlined">propane_tank</span>
             Gás
          </button>
@@ -50,7 +50,7 @@ const Sidebar = () => {
          <button
             type='button' 
             onClick={ () => navigate('/simulacoes') }
-            className={ location.pathname === '/simulacoes' ? styles.active : "" }
+            className={ location.pathname === '/simulacoes' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">savings</span>
             Simulações
@@ -59,7 +59,7 @@ const Sidebar = () => {
          <button
             type='button' 
             onClick={ () => navigate('/insights') }
-            className={ location.pathname === '/insights' ? styles.active : "" }
+            className={ location.pathname === '/insights' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">globe</span>
             Sustentabilidade

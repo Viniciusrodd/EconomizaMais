@@ -12,6 +12,13 @@
 
    --sidebar: #5339D8;
    --background: #F5EEFF;
+
+   --energy: #f3f62b;
+   --water: #21aac6;
+   --gas: #9791b9;
+
+   --text: #151618;
+   --text_2: #6f727e;
 }
 
 
@@ -40,33 +47,140 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      height: 47vh;
+      height: 100%;
       width: 60%;
       border: 0px solid green;
 
       & .monthly_resume {
-         height: 65%;
+         height: 60%;
          width: 100%;
          border-radius: 20px;
          background-color: white;
       }
 
       & .tariffs {
-         height: 30%;
+         display: flex;
+         flex-direction: row;
+         justify-content: space-between;
+         align-items: center;
+         height: 35%;
          width: 100%;
-         background-color: grey;
+         border: 0px solid green;
+
+         & .tariff {
+            height: 100%;
+            width: 32%;
+            border-radius: 20px;
+            background-color: white;
+            transition: transform ease-in-out 0.3s, border ease-in-out 0.2s;
+
+            & h1 {
+               color: var(--text_2);
+               font-size: 18px;
+               font-weight: 700;
+               margin: 15px 0px 10px 0px;
+            }
+
+            & p {
+               font-size: 28px;
+               font-weight: bold;
+            }
+         }
+         & .tariff:hover { 
+            transform: scale(1.01); 
+         }
+         
+         & .energy:hover { border: 2px solid var(--energy); }
+         & .water:hover { border: 3px solid var(--water); }
+         & .gas:hover { border: 3px solid var(--gas); }
       }
    }
 
    & .second_container {
-      height: 47vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
       width: 38%;
-      border: 1px solid green;
+      border: 0px solid green;
+
+      & .total_usage {
+         height: 45%;
+         width: 100%;
+         border-radius: 20px;
+         background-color: white;
+      }
+
+      & .suggestions {
+         display: flex;
+         flex-direction: column;
+         justify-content: flex-start;
+         align-items: center;
+         height: 50%;
+         width: 100%;
+         border-radius: 20px;
+         background-color: white;
+
+         & .title {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            height: 18%;
+            width: 90%;
+            margin: 10px 0px 5px 0px;
+            border: 0px solid #21aac6;
+
+            & h1 {
+               font-size: 17px;
+               color: var(--text_2);
+               margin-right: 5px;
+            }
+
+            & span {
+               color: #01b348;
+            }
+
+            & button {
+               display: flex;
+               justify-content: space-between;
+               align-items: center;
+               height: 100%;
+               width: 25%;
+               margin-left: 18%;
+               font-size: 15px;
+               font-weight: 500;
+               border: 0px solid red;
+               color: black;
+               background-color: transparent;
+               text-transform: none;
+
+               & span {
+                  color: black;
+                  font-size: 17px;
+                  margin: 0px;
+               }
+            }
+         }
+
+         & p {
+            margin: 2px 0px;
+            width: 85%;
+            font-weight: 400;
+            text-align: left;
+            font-size: 14px;
+            transition: transform ease-in-out 0.3s;
+         }
+         & p:hover {
+            transform: scale(1.01);
+         }
+      }
    }
 }
 
 .months_statistics {
    height: 30vh;
    width: 100%;
-   border: 2px solid black;
+   border: 1px solid black;
 }

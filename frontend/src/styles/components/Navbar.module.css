@@ -54,6 +54,8 @@
    font-size: 16px;
    padding: 0px 10px;
    margin-right: 5%;
+   border: none;
+   background-color: transparent;
    cursor: pointer;
    transition: ease-in-out transform 0.2s;
 

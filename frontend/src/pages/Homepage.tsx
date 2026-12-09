@@ -11,6 +11,7 @@ import Navbar from '@components/Navbar';
 import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
 import MonthlyResume from '@components/MonthlyResume';
+import TotalUsage from '@components/TotalUsage';
 //import DonutChart from '@components/DonutChart';
 
 // import interfaces
@@ -20,6 +21,7 @@ import type {
    MonthlyConsumptionSummaryDTO
 } from '@DTOs/monthlyConsumption.dtos';
 import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
+import type { iTotalUsage } from '@interfeces/frontend/TotalUsage.interface';
 
 // import hooks
 import { useState, useEffect, useContext } from 'react';
@@ -45,8 +47,14 @@ const Homepage = () => {
    const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
    const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
    const [ modal_event, setModal_event ] = useState<string>('');   
-   const [ /*tariffs*/, setTariffs ] = useState<TariffResponseDTO>();
+   const [ tariffs, setTariffs ] = useState<TariffResponseDTO>({
+      id: "", energy_tariff: 0, water_tariff: 0, gas_tariff: 0, 
+      created_at: new Date(), updated_at: new Date(),
+   });
    const [ /*monthConsList*/, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
+   const [ monthConstSum, setMonthConstSum ] = useState<iTotalUsage>({
+      energy: 0, water: 0, gas: 0
+   });
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
    const [ energySummary, setEnergySummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
@@ -128,6 +136,13 @@ const Homepage = () => {
          const dateA = new Date(a.year, a.month - 1).getTime();
          const dateB = new Date(b.year, b.month - 1).getTime();
          return dateA - dateB; // (older → latest)
+      });
+
+      // set sum of month cons
+      setMonthConstSum({
+         energy: sortedResponse.reduce((sum, month) => sum + month.energy_kwh, 0),
+         water: sortedResponse.reduce((sum, month) => sum + month.water_m3, 0),
+         gas: sortedResponse.reduce((sum, month) => sum + month.gas_m3, 0)
       });
 
       // set month cons
@@ -283,7 +298,7 @@ const Homepage = () => {
 
    // average - visual percent
    const visualPercent = () => {
-      const average = getSummary()?.average_consume ?? 0;
+      const average = getSummary().average_consume;
    
       if(average === 0) return 0;
       else if(average < 50) return 25;
@@ -330,12 +345,48 @@ const Homepage = () => {
                      </div>
 
                      <div className={ styles.tariffs }>
+                        <div className={ `${styles.tariff} ${styles.energy}` }>
+                           <h1>Tarifa de energia</h1>
+                           <p>R$ { tariffs.energy_tariff.toFixed(2) } /Kwh</p>
+                        </div>
 
+                        <div className={ `${styles.tariff} ${styles.water}` }>
+                           <h1>Tarifa de água</h1>
+                           <p>R$ { tariffs.water_tariff.toFixed(2) } /m3</p>                           
+                        </div>
+
+                        <div className={ `${styles.tariff} ${styles.gas}` }>
+                           <h1>Tarifa de gás</h1>                           
+                           <p>R$ { tariffs.gas_tariff.toFixed(2) } /m3</p>
+                        </div>
                      </div>
                   </div>
 
                   <div className={ styles.second_container }>
+                     <div className={ styles.total_usage }>
+                        <TotalUsage 
+                           energy={ monthConstSum.energy }
+                           water={ monthConstSum.water }
+                           gas={ monthConstSum.gas }
+                        />
+                     </div>
 
+                     <div className={ styles.suggestions }>
+                        <div className={ styles.title }>
+                           <h1>
+                              Sugestões sustentáveis
+                           </h1>
+                           <span className="material-symbols-outlined">globe</span>
+                           <button>
+                              Veja mais
+                              <span className="material-symbols-outlined">arrow_forward_ios</span>
+                           </button>
+                        </div>
+
+                        <p>1. Troque lâmpadas incandescentes por LED: duram mais e gastam menos.</p>
+                        <p>2. Feche a torneira ao escovar os dentes: economiza até 12 litros por vez.</p>
+                        <p>3. Tampe a panela ao cozinhar: o calor se concentra e o gás rende mais.</p>
+                     </div>
                   </div>
                </div>
 
