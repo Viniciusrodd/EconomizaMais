@@ -1,7 +1,9 @@
 
+// import styles
+import styles from '@styles/components/DonutChart.module.css';
+
 // import hooks
 import type React from 'react';
-
 
 // utils
 type DonutChartProps = {
@@ -13,36 +15,27 @@ type DonutChartProps = {
 };
 
 
-
 // donut chart 
 const DonutChart: React.FC<DonutChartProps> = ({ percent, summary }) => {
-   //// variables
    const safePercent = Math.min(Math.max(percent, 0), 100);
 
-
-   //// functions
-
-
    // style set
-   const style: React.CSSProperties = {
+   const dynamic_style: React.CSSProperties = {
       background: `conic-gradient(
-         var(--color4) 0% ${ summary?.visualPercent ? summary?.visualPercent : safePercent }%,
-         var(--color3b) ${ summary?.visualPercent ? summary?.visualPercent : safePercent }% 100%
+         var(--sidebar) 0% ${ summary?.visualPercent ? summary?.visualPercent : safePercent }%,
+         var(--background) ${ summary?.visualPercent ? summary?.visualPercent : safePercent }% 100%
       )`
    };
 
 
-   //// jsx
-
-
    return (
-      <div className="donut" style={ style }>
+      <div className={ styles.donut } style={ dynamic_style }>
          { summary?.average ? (
-            <div className={`donut-hole-2 donut-hole`}>
+            <div className={ styles.donut_hole }>
                { summary?.average }
             </div>
          ) : (
-            <div className="donut-hole">
+            <div className={ styles.donut_hole }>
                { safePercent }%
             </div>
          ) }

@@ -1,18 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 // import css
-import styles from '@styles/pages/BaseDatas.module.css';
+import styles from '@styles/pages/Homepage.module.css';
 
 // import images
-import leftArrow_img from '@images/utils/left_arrow.png';
-import rightArrow_img from '@images/utils/right_arrow.png';
-import loading_img from '@images/utils/loading.png';
+//import loading_img from '@images/utils/loading.png';
 
 // import components
 import Navbar from '@components/Navbar';
 import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
-import DonutChart from '@components/DonutChart';
+import MonthlyResume from '@components/MonthlyResume';
+//import DonutChart from '@components/DonutChart';
 
 // import interfaces
 import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
@@ -46,18 +45,18 @@ const Homepage = () => {
    const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
    const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
    const [ modal_event, setModal_event ] = useState<string>('');   
-   const [ tariffs, setTariffs ] = useState<TariffResponseDTO>();
-   const [ monthConsList, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
+   const [ /*tariffs*/, setTariffs ] = useState<TariffResponseDTO>();
+   const [ /*monthConsList*/, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
    const [ energySummary, setEnergySummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ gasSummary, setGasSummary ] = useState<MonthlyConsumptionSummaryDTO>();
-   const months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
+   //const months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
    const [ redirect, setRedirect ] = useState<boolean>(false);
 
 
    //// contexts
-   const { loading, setLoading } = useContext(LoadingContext);
+   const { /*loading,*/ setLoading } = useContext(LoadingContext);
 
 
    //// functions
@@ -271,11 +270,15 @@ const Homepage = () => {
    };
 
    // get summary
-   const getSummary = () => {
-      if(currentIndex === 0) return energySummary;
-      if(currentIndex === 1) return waterSummary;
-      if(currentIndex === 2) return gasSummary;
-      return undefined;
+   const getSummary = (): MonthlyConsumptionSummaryDTO => {
+      if(currentIndex === 0 && energySummary) return energySummary;
+      if(currentIndex === 1 && waterSummary) return waterSummary;
+      if(currentIndex === 2 && gasSummary) return gasSummary;
+      return { 
+         average_consume: 0,
+         highest_consume_month: "",
+         variation_last_month: 0
+      };
    };
 
    // average - visual percent
@@ -314,109 +317,137 @@ const Homepage = () => {
             <Sidebar />
             
             <div className={ styles.data_container }>
-               <div className={ `${styles.homepage_data_container} ${styles.data}` }>
-                  <div className={ `${styles.data_navigate_2} ${styles.data_navigate}` }>
-                     <span className="tooltip tooltip_btt" data-tooltip="Anterior" onClick={ goPrev }>
-                        <img
-                           src={ leftArrow_img }
-                           alt="left_arrow"
+               <div className={ styles.general_statistics }>
+                  <div className={ styles.first_container }>
+                     <div className={ styles.monthly_resume }>
+                        <MonthlyResume 
+                           goPrev={ goPrev }
+                           goNext={ goNext }
+                           currentIndex={ currentIndex }
+                           getSummary={ getSummary }
+                           visualPercent={ visualPercent }
                         />
-                     </span>
-                     
-                     { loading ? (
-                        <>
-                           <img 
-                              src={ loading_img } 
-                              alt="loading_png"
-                              className='loading_img' 
-                           />
-                           <p className='loading_msg'>
-                              Carregando...
-                           </p>
-                        </>
-                     ) : (
-                        <h1>
-                           Resumos dos meses de consumo de { 
-                              currentIndex == 0 ? 'energia' : currentIndex == 1 ? 'água' : currentIndex == 2 ? 'gás' : '' 
-                           }
-                        </h1>
-                     ) }
-                     
-                     <span className="tooltip tooltip_btt" data-tooltip="Próximo" onClick={ goNext }>
-                        <img
-                           src={ rightArrow_img }
-                           alt="right_arrow"
-                        />
-                     </span>
+                     </div>
+
+                     <div className={ styles.tariffs }>
+
+                     </div>
                   </div>
 
-                  <div className={ styles.data_registers_2 }>
-                     <div className="chart-wrapper">
-                        <DonutChart 
-                           percent={ 0 }
-                           summary={{ 
-                              average: getSummary()?.average_consume, 
-                              visualPercent: visualPercent() 
-                           }}
-                        />
+                  <div className={ styles.second_container }>
 
-                        <div className="legend">
-                           <div>
-                              <span className="color reduction" /> 
-                              Média de consumo: { getSummary()?.average_consume }
-                              <small>(nível visual aproximado)</small>
-                           </div>
-                           <div>
-                              <span className="color annual" /> 
-                              Variação do mês passado: { getSummary()?.variation_last_month }
-                           </div>
-                           <div>
-                              <span className="color month" /> 
-                              Mês de consumo mais alto: { getSummary()?.highest_consume_month }
-                           </div>
-                        </div>
-                     </div>
                   </div>
                </div>
 
-               <div className={ styles.homepage_data }>
-                  <div className={ styles.registers_data }>
-                     <h1 className={ styles.tariffs_title }>
-                        Tarifas registradas
-                     </h1>
+               <div className={ styles.months_statistics }>
 
-                     <div className={ `${styles.tariffs_container} ${styles.datas_container}` }>
+               </div>
+            </div>
+
+            { /*
+            <div className={ `${styles.homepage_data_container} ${styles.data}` }>
+               <div className={ `${styles.data_navigate_2} ${styles.data_navigate}` }>
+                  <span className="tooltip tooltip_btt" data-tooltip="Anterior" onClick={ goPrev }>
+                     <img
+                        src={ leftArrow_img }
+                        alt="left_arrow"
+                     />
+                  </span>
+                  
+                  { loading ? (
+                     <>
+                        <img 
+                           src={ loading_img } 
+                           alt="loading_png"
+                           className='loading_img' 
+                        />
+                        <p className='loading_msg'>
+                           Carregando...
+                        </p>
+                     </>
+                  ) : (
+                     <h1>
+                        Resumos dos meses de consumo de { 
+                           currentIndex == 0 ? 'energia' : currentIndex == 1 ? 'água' : currentIndex == 2 ? 'gás' : '' 
+                        }
+                     </h1>
+                  ) }
+                  
+                  <span className="tooltip tooltip_btt" data-tooltip="Próximo" onClick={ goNext }>
+                     <img
+                        src={ rightArrow_img }
+                        alt="right_arrow"
+                     />
+                  </span>
+               </div>
+
+               <div className={ styles.data_registers_2 }>
+                  <div className="chart-wrapper">
+                     <DonutChart 
+                        percent={ 0 }
+                        summary={{ 
+                           average: getSummary()?.average_consume, 
+                           visualPercent: visualPercent() 
+                        }}
+                     />
+
+                     <div className="legend">
                         <div>
-                           <p>
-                              <strong>. Tarifa de energia:</strong>...............{ tariffs?.energy_tariff.toFixed(2) }Kwh
-                           </p>
-                           <p>
-                              <strong>. Tarifa de água:</strong>.....................{ tariffs?.water_tariff.toFixed(2) }m3
-                           </p>
-                           <p>
-                              <strong>. Tarifa de gás:</strong>........................{ tariffs?.gas_tariff.toFixed(2) }m3
-                           </p>
+                           <span className="color reduction" /> 
+                           Média de consumo: { getSummary()?.average_consume } { currentIndex == 0 ? 'Kwh' : 'm3' }
+                           <small>(nível visual aproximado)</small>
                         </div>
-                     </div>
-                  </div>
-
-                  <div className={ styles.registers_data }>
-                     <h1 className={ styles.monthCons_title }>
-                        Meses de consumo registrados
-                     </h1>
-
-                     <div className={ `${styles.months_container} ${styles.datas_container}` }>
                         <div>
-                           { monthConsList && monthConsList.map(data => (
-                              <p key={ data.id }>
-                                 <strong>. { months[data.month] }/</strong>{ data.year }
-                              </p>
-                           )) }
+                           <span className="color annual" /> 
+                           Variação do mês passado: { getSummary()?.variation_last_month }
+                        </div>
+                        <div>
+                           <span className="color month" /> 
+                           Mês de consumo mais alto: { getSummary()?.highest_consume_month }
                         </div>
                      </div>
                   </div>
                </div>
             </div>
+
+            <div className={ styles.homepage_data }>
+               <div className={ styles.registers_data }>
+                  <h1 className={ styles.tariffs_title }>
+                     Tarifas registradas
+                  </h1>
+
+                  <div className={ `${styles.tariffs_container} ${styles.datas_container}` }>
+                     <div>
+                        <p>
+                           <strong>. Tarifa de energia:</strong>........R${ tariffs?.energy_tariff.toFixed(2) }/Kwh
+                        </p>
+                        <p>
+                           <strong>. Tarifa de água:</strong>..............R${ tariffs?.water_tariff.toFixed(2) }/m3
+                        </p>
+                        <p>
+                           <strong>. Tarifa de gás:</strong>.................R${ tariffs?.gas_tariff.toFixed(2) }/m3
+                        </p>
+                     </div>
+                  </div>
+               </div>
+
+               <div className={ styles.registers_data }>
+                  <h1 className={ styles.monthCons_title }>
+                     Meses de consumo registrados
+                  </h1>
+
+                  <div className={ `${styles.months_container} ${styles.datas_container}` }>
+                     <div>
+                        { monthConsList && monthConsList.map(data => (
+                           <p key={ data.id }>
+                              <strong>. { months[data.month] }/</strong>{ data.year }
+                           </p>
+                        )) }
+                     </div>
+                  </div>
+               </div>
+            </div>
+            */ }
          </div>
       </div>
    );
