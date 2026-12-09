@@ -1,24 +1,4 @@
-
-:root{
-   --color1: #0e1116;
-   --color2: #A7B0CA;
-   --color3: #D5DCF9;
-   --color3b: #d6dcf5;
-   --color4: #DA4167;
-   --color4b: #c10e3bc7;
-   --color4c: #c10e3b55;
-   --color5: #61E294;
-
-   --sidebar: #5339D8;
-   --background: #F5EEFF;
-
-   --energy: #f3f62b;
-   --water: #21aac6;
-   --gas: #9791b9;
-
-   --text: #151618;
-   --text_2: #6f727e;
-}
+@charset "UTF-8";
 
 
 .data_container {

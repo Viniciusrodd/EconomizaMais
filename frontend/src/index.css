@@ -11,10 +11,11 @@
    --color5: #61E294;
 
    --sidebar: #5339D8;
+   --sidebar_2: #6d55e6;
    --background: #F5EEFF;
 
-   --energy: #f3f62b;
-   --water: #21aac6;
+   --energy: #fbba06;
+   --water: #10b1d1;
    --gas: #9791b9;
 
    --text: #151618;
@@ -163,13 +164,13 @@ div::-webkit-scrollbar-track:active {
 }
 div::-webkit-scrollbar-thumb {
    border-radius: 5px;
-   background-color: var(--color4);
+   background-color: var(--sidebar);
 }
 div::-webkit-scrollbar-thumb:hover {
-   background-color: var(--color4b);
+   background-color: var(--sidebar_2);
 }
 div::-webkit-scrollbar-thumb:active {
-   background-color: var(--color4);
+   background-color: var(--sidebar);
 }
 
 

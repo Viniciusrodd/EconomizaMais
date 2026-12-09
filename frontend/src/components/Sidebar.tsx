@@ -28,7 +28,7 @@ const Sidebar = () => {
             Dashboard
          </button>
 
-         <hr />
+         <hr className={ styles.sidebar_hr } />
 
          <button className={ styles.sidebar_button }>
             <span className="material-symbols-outlined">bolt</span>
@@ -45,7 +45,7 @@ const Sidebar = () => {
             Gás
          </button>
 
-         <hr />
+         <hr className={ styles.sidebar_hr } />
 
          <button
             type='button' 

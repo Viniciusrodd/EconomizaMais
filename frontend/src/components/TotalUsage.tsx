@@ -43,7 +43,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
 
          <div className={ styles.data }>
             <div className={ `${styles.usage} ${styles.energy}` }>
-               <p>Energia</p>
+               <p>Energia.</p>
                <div 
                   className={ `${styles.bar} ${styles.energy_bar}` }
                   style={{ width: `${energyVisualPercent()}%` }}
@@ -52,7 +52,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
             </div>
 
             <div className={ `${styles.usage} ${styles.water}` }>
-               <p>Água</p>
+               <p>Água.</p>
                <div 
                   className={ `${styles.bar} ${styles.water_bar}` }
                   style={{ width: `${waterVisualPercent()}%` }}
@@ -61,7 +61,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
             </div>
 
             <div className={ `${styles.usage} ${styles.gas}` }>
-               <p>Gás</p>
+               <p>Gás.</p>
                <div 
                   className={ `${styles.bar} ${styles.gas_bar}` }
                   style={{ width: `${gasVisualPercent()}%` }}
