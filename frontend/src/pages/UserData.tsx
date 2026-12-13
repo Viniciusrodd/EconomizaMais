@@ -1,36 +1,36 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+
+// imports
+import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // import css
-import styles from '@styles/pages/BaseDatas.module.css';
+import styles from '@styles/pages/UserData.module.css';
 
 // import images
-import delete_img from '@images/utils/delete.png';
-import loading_img from '@images/utils/loading.png';
+import profile_img from '@images/utils/user_profile.png';
 
 // import components
 import Navbar from '@components/Navbar';
 import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
+import Loading from '@components/Loading';
 
 // import interfaces
 import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
 import type { UpdateUserDTO } from '@DTOs/User.dtos';
-
-// import hooks
-import { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // import services
 import { userService } from '@services/User.service';
 
 // import context
 import { LoadingContext } from '@contexts/Loading/Loading.context';
+import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 
 
 
 // user data
 const UserData = () => {
-   //// variables
+   // variables
    const navigate = useNavigate();
    const [ modal_display, setModal_display ] = useState<boolean>(false);
    const [ modal_title, setModal_title ] = useState<string>('');
@@ -40,15 +40,10 @@ const UserData = () => {
    const [ name, setName ] = useState<string>('');
    const [ residence_name, setResidence_name ] = useState<string>('');
    const [ number_of_residents, setNumber_of_residents ] = useState<number>(0);
-
-
-   //// context
    const { loading, setLoading } = useContext(LoadingContext);
+   const { setStatus, authUser, setAuthUser } = useContext(AuthUserContext);
 
 
-   //// functions
-   
-   
    // modal config
    const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
       setModal_title(title ?? '');
@@ -66,45 +61,8 @@ const UserData = () => {
       });
    };
 
-   // fetch user - get
-   const fetchUser = async () => {
-      setLoading(true);
-
-      const response = await userService.getUser();
-      if(!response.success || !response.data){
-         console.error('⚠️ Unexpected return from API:', response);
-         setLoading(false);
-         return;
-      }
-
-      setName(response.data.name);
-      setResidence_name(response.data.residence_name);
-      setNumber_of_residents(response.data.number_of_residents);
-      setLoading(false);
-   };
-
-   // get user
-   useEffect(() => {
-      const getUser = async () => {
-         try{
-            await fetchUser();
-         }
-         catch(error){
-            console.error('❌ Error at get user: ', error);
-
-            modal_config({
-               title: 'Erro ❌', 
-               msg: `${ error }`, 
-               btt1: false, btt2: 'Tentar novamente', display: true
-            });
-         }
-      };
-      getUser();
-   }, []);
-
    // edit user
-   const editUser = async (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
+   const editUser = async () => {
       setLoading(true);
 
       const data: UpdateUserDTO = {};
@@ -114,10 +72,9 @@ const UserData = () => {
 
       try{
          const response = await userService.updateUser(data);
-         if(!response){
-            console.error('⚠️ Unexpected return from API:', response);
-         }
-
+         if(!response.success || !response.data) throw new Error(response.errorMessage);
+         
+         setLoading(false);
          modal_config({
             title: 'Sucesso ✔️', 
             msg: `Usuário atualizado com sucesso`, 
@@ -125,24 +82,22 @@ const UserData = () => {
          });
 
          // refresh user data
-         await fetchUser();
+         setAuthUser(response.data);
 
          setTimeout(() => {
             closeModal();
-            setLoading(false);
             navigate('/');
          }, 4000);
       }
       catch(error){
          console.error('❌ Error at update user: ', error);
+         setLoading(false);
 
          modal_config({
             title: 'Erro ❌', 
             msg: `${error}`, 
             btt1: false, btt2: 'Tentar novamente', display: true
          });
-
-         setLoading(false);
       }
    };
 
@@ -155,34 +110,38 @@ const UserData = () => {
       });
    };
 
+
    // delete user
    const deleteUser = async () => {
+      setLoading(true);
+
       try{
-         setLoading(true);
          await userService.deleteUser();
 
+         setLoading(false);
          modal_config({
             title: 'Sucesso ✔️', 
             msg: `Usuário deletado com sucesso`, 
             btt1: false, btt2: false, display: true
          });
 
-         setTimeout(async () => {
+         
+         // refresh user data
+         setTimeout(() => {
             closeModal();
-            setLoading(false);
-            navigate('/registro');
+            setAuthUser({ id: '', name: '', number_of_residents: 0, residence_name: '' });
+            setStatus('unauthenticated');
          }, 4000);
       }
       catch(error){
          console.error('❌ Error at delete monthly consumption: ', error);
+         setLoading(false);
 
          modal_config({
             title: 'Erro ❌', 
             msg: `${ error }`, 
             btt1: false, btt2: 'Tentar novamente', display: true
          });
-
-         setLoading(false);
       }
    };
 
@@ -199,8 +158,8 @@ const UserData = () => {
             btt1={ modal_btt }
             btt2={ modal_btt_2 }
             display={ modal_display }
-            onClose={ closeModal }
             modalEvent={ deleteUser }
+            onClose={ closeModal }
          />                     
          
          {/* navbar */}
@@ -211,6 +170,57 @@ const UserData = () => {
             <Sidebar />
             
             <div className={ styles.data_container }>
+               <div className={ styles.profile }>
+                  <img src={ profile_img } alt="profile_img" />
+               </div>
+
+               <div
+                  className={ styles.container }
+               >
+                  <h1 className={ styles.title }>Seus dados pessoais</h1>
+
+                  <label htmlFor="name">Nome de usuário:</label>
+                  <input 
+                     type="text" name="name" 
+                     placeholder={ authUser.name }
+                     autoComplete='off'
+                     onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value) }
+                  />
+
+                  <label htmlFor="residence_name">Nome de residência:</label>
+                  <input 
+                     type="text" name="residence_name"
+                     placeholder={ authUser.residence_name } 
+                     autoComplete='off' 
+                     onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setResidence_name(e.target.value) } 
+                  />
+                  
+                  <label htmlFor="number_of_residents">Número de residentes:</label>
+                  <input 
+                     type="number" name="number_of_residents" 
+                     placeholder={ `${authUser.number_of_residents}` }                         
+                     autoComplete='off'
+                     onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setNumber_of_residents(Number(e.target.value)) } 
+                  />
+
+                  { loading ? (
+                     <Loading />
+                  ) : (
+                     <div className={ styles.buttons }>
+                        <button type='submit' className={ `${styles.edit_btt} ${styles.edit}` } onClick={ editUser }>
+                           <span className="material-symbols-outlined">edit_square</span>
+                           Editar
+                        </button>
+
+                        <button type='submit' className={ `${styles.edit_btt} ${styles.delete}` } onClick={ deleteConfirm }>
+                           <span className="material-symbols-outlined">delete</span>
+                           Deletar
+                        </button>
+                     </div>
+                  ) }
+               </div>
+
+               { /*
                <div className={ styles.data_register_container }>
                   <form
                      method="post"
@@ -266,6 +276,7 @@ const UserData = () => {
 
                   </form>
                </div>
+               */ }
             </div>
          </div>
       </div>

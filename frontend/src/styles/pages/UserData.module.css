@@ -1,0 +1,124 @@
+@charset "UTF-8";
+
+.data_container {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   height: 80vh;
+   width: 76vw;
+   margin-left: 15px;
+   border: 0px solid red;
+}
+
+.profile {
+   height: 100px;
+   width: 100px;
+   border-radius: 100%;
+   position: absolute;
+   transform: translate(0%, -260%);
+   z-index: 2;
+   border: 0px solid var(--sidebar);
+
+   & img {
+      height: 100%;
+      width: 100%;
+      border-radius: 100%;
+      background-color: transparent;
+      z-index: 3;
+   }
+}
+
+.container {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   height: 70vh;
+   width: 60vw;
+   margin-left: 15px;
+   background-color: #5439d814;
+   border: 0px solid var(--sidebar);
+   border-radius: 20px;
+   position: relative;
+   z-index: 1;
+
+   & .title {
+      font-weight: 450;
+      font-size: 30px;
+      margin: 20px 0px 30px 0px;
+   }
+
+   & label {
+      width: 60%;
+      text-align: left;
+      font-weight: 450;
+      margin-bottom: 2px;
+   }
+
+   & input {
+      height: 50px;
+      width: 58%;
+      padding: 0px 15px;
+      font-size: 16px;
+      text-align: left;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 15px;
+   }
+   & input:focus {
+      border: 2px solid var(--sidebar);
+   }
+
+   & .buttons {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 8vh;
+      width: 60%;
+      margin-top: 30px;
+      border: 0px solid red;
+
+      & button {
+         display: flex;
+         flex-direction: row;
+         justify-content: center;
+         align-items: center;
+         height: 50px;
+         width: 30%;
+         margin: 0px 10px;
+         border: none;
+         border-radius: 10px;
+         font-size: 15px;
+         font-weight: bold;
+         color: black;
+         background-color: white;
+
+         & span {
+            font-size: 22px;
+            margin-right: 3px;
+            color: black;
+         }
+      }
+
+      .edit:hover {
+         background-color: var(--sidebar);
+         color: white;
+
+         & span {
+            color: white;
+         }
+      }
+
+      .delete:hover {
+         background-color: var(--color4);
+         color: white;
+         
+         & span {
+            color: white;
+         }
+      }
+   }
+
+}
