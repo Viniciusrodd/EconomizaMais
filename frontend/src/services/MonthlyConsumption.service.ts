@@ -11,7 +11,7 @@ import type {
 } from '@DTOs/monthlyConsumption.dtos';
 
 // import routes
-import { monthConsRoutes } from "@routes/routes";
+import { monthConsRoutes } from "@routes/Routes";
 
 
 // utils

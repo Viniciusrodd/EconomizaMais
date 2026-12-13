@@ -13,7 +13,7 @@ import {
    historyRoutesCreate,
    historyRoutesGet,
    historyRoutesDownload
-} from "@routes/routes";
+} from "@routes/Routes";
 
 
 

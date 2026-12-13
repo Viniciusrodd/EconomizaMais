@@ -10,7 +10,7 @@ import type {
 } from '@DTOs/Tariffs.dtos';
 
 // import routes
-import { tariffRoutes } from "@routes/routes";
+import { tariffRoutes } from "@routes/Routes";
 
 
 

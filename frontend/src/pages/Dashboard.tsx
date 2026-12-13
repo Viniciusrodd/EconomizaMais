@@ -28,7 +28,6 @@ import { useNavigate } from 'react-router-dom';
 // import services
 import { tariffService } from '@services/Tariffs.service';
 import { monthlyConsumptionService } from '@services/MonthlyConsumption.service';
-import { userService } from '@services/User.service';
 
 // import context
 import { LoadingContext } from '@contexts/Loading/Loading.context';
@@ -56,7 +55,6 @@ const Dashboard = () => {
    const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ gasSummary, setGasSummary ] = useState<MonthlyConsumptionSummaryDTO>();
    //const months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
-   const [ redirect, setRedirect ] = useState<boolean>(false);
 
 
    //// contexts
@@ -87,30 +85,6 @@ const Dashboard = () => {
    const modalEventHandler = () => {
       if(modal_event === 'tariffs_notfound') navigate('/tarifas');
       if(modal_event === 'monthCons_notfound') navigate('/consumosMensais');
-   };
-
-   // redirect
-   useEffect(() =>{
-      if(redirect){
-         const clearMessage = setTimeout(() =>{
-            modal_config({
-               title: '', msg: '', btt1: false, 
-               btt2: false, display: false
-            });
-
-            navigate('/registro');       
-         }, 4000);
-
-         return () =>{
-            clearTimeout(clearMessage);
-         };
-      }
-   }, [redirect, navigate]);
-
-   // fetch user
-   const fetchUser = async () => {
-      const response = await userService.getUser();
-      if(!response) throw new Error('❌ Usuário não encontrado');
    };
 
    // fetch tariffs
@@ -164,14 +138,6 @@ const Dashboard = () => {
    };
 
    // fetch safes
-   const fetchUserSafe = async () => {
-      try{
-         await fetchUser();
-         return { ok: true };
-      }catch(error){
-         return { ok: false, error };
-      }
-   };
    const fetchTariffsSafe = async () => {
       try{
          await fetchTariffs();
@@ -201,22 +167,6 @@ const Dashboard = () => {
    useEffect(() => {
       const loadData = async () => {
          setLoading(true);
-
-         // user
-         const user = await fetchUserSafe();
-         if(!user.ok){
-            console.error('❌ Error at check user: ', user.error);
-            setLoading(false);
-            
-            modal_config({
-               title: 'Erro ❌', 
-               msg: `${ user.error }, \n você será redirecionado...`, 
-               btt1: false, btt2: false, display: true
-            });
-
-            setRedirect(true);
-            return;
-         }
 
          // tariffs
          const tariffs = await fetchTariffsSafe();
@@ -303,9 +253,6 @@ const Dashboard = () => {
       else return 100;
    };
 
-   useEffect(() => {
-      if (monthConsList.length > 0) console.log(monthConsList)
-   }, [monthConsList])
 
    //// jsx
 

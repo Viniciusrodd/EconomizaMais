@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 // import css
-import styles from '@styles/pages/Signin.module.css';
+import styles from '@styles/pages/Register.module.css';
 
 // import images
 import desc_img from '@images/signin/desc_img.jpg';
@@ -26,8 +26,7 @@ import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 
 
-// sign in
-const SignIn = () => {
+const Register = () => {
    //// variables
    const navigate = useNavigate();
    const [ modal_display, setModal_display ] = useState<boolean>(false);
@@ -39,9 +38,6 @@ const SignIn = () => {
    const [ residence_name, setResidence_name ] = useState<string>('');
    const [ number_of_residents, setNumber_of_residents ] = useState<string>('');
    const [ redirect, setRedirect ] = useState<boolean>(false);
-
-
-   //// context
    const { loading, setLoading } = useContext(LoadingContext);
 
 
@@ -57,6 +53,7 @@ const SignIn = () => {
       setModal_display(display ?? false);
    };   
 
+
    // close modal
    const closeModal = () =>{
       modal_config({
@@ -65,6 +62,7 @@ const SignIn = () => {
       });
       setLoading(false);
    };
+
 
    // redirect
    useEffect(() =>{
@@ -85,36 +83,6 @@ const SignIn = () => {
       }
    }, [redirect, navigate]);
 
-   // user check
-   useEffect(() => {
-      const getUser = async () => {
-         setLoading(true);
-
-         try{
-            const response = await userService.getUser();
-            if(!response){
-               console.error('⚠️ Unexpected return from API:', response);
-               setLoading(false);
-               return;
-            }
-
-            modal_config({
-               title: 'Espere ❕', 
-               msg: `Usuário já registrado, \n você será redirecionado...`, 
-               btt1: false, btt2: false, display: true
-            });
-
-            setLoading(false);
-            setRedirect(true);
-         }
-         catch(error){
-            console.error('❌ Error at get user: ', error);
-            setLoading(false);
-         }
-      };
-
-      getUser();
-   }, []);
 
    // sign in request
    const handleForm = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -246,4 +214,4 @@ const SignIn = () => {
 };
 
 
-export default SignIn;
+export default Register;

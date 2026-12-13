@@ -9,7 +9,7 @@ import type {
 } from '@DTOs/Simulations.dtos';
 
 // import routes
-import { simulationsRoutes } from "@routes/routes";
+import { simulationsRoutes } from "@routes/Routes";
 
 
 

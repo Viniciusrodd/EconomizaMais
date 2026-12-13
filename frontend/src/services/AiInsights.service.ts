@@ -12,7 +12,7 @@ import type {
 import { 
    aiInsightsRoutes,
    aiInsightsRoutesGet
-} from "@routes/routes";
+} from "@routes/Routes";
 
 
 
