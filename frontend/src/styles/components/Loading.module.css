@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+
+.loading_container {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   height: 8vh;
+   width: 10vw;
+   border: 1px solid black;
+   
+   & .loading_img {
+      height: 60%;
+      width: 20%;
+      margin: 0px;
+      animation: spin 1s linear infinite;
+   }
+   
+   & .loading_message {
+      color: var(--text);
+      font-size: 15px;
+      font-style: italic;
+      margin: 0px;
+   }
+}
+
+/* animations */
+
+@keyframes spin {
+   0% {
+      transform: rotate(0deg);
+   }
+   100% {
+      transform: rotate(360deg);
+   }
+}
