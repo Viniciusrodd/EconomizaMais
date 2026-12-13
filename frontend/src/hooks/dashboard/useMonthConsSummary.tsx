@@ -51,12 +51,6 @@ const useMonthConsSummary = () => {
             setEnergySummary(energy_response.data);
             setWaterSummary(water_response.data);
             setGasSummary(gas_response.data);
-
-            console.log({
-               energy_response: energy_response.success,
-               water_response: water_response.success,
-               gas_response: gas_response.success
-            })
          }
          catch (error) {
             console.error('❌ Error at check monthly consumptions summary: ', error);

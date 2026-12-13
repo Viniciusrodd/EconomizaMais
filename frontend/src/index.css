@@ -48,13 +48,22 @@ select:focus{
 button{
    text-transform: uppercase;
    cursor: pointer;
-   transition: transform ease-in-out 0.2s, color ease-in-out 0.2s, background-color ease-in-out 0.2s;
+   transition: 
+      transform ease-in-out 0.2s, 
+      color ease-in-out 0.2s, 
+      background-color ease-in-out 0.2s,
+      color ease-in-out 0.2s;
 }
 button:hover{
    transform: scale(1.02);
 }
 button:focus-visible {
    outline: 3px solid black;
+}
+
+span {
+   transition:
+      color ease-in-out 0.2s;
 }
 
 a{

@@ -100,9 +100,9 @@ const Register = () => {
 
       try{
          const response = await userService.signIn(data);
-         if (!response) console.error('⚠️ Unexpected return from API:', response);
          if (!response.success || !response.data) throw new Error(response.errorMessage);
 
+         setLoading(false);
          modal_config({
             title: 'Sucesso ✔️', 
             msg: `Registro feito com sucesso \n você será redirecionado...`, 
@@ -113,19 +113,17 @@ const Register = () => {
          setStatus('authenticated');
          setAuthUser(response.data);
 
-         setLoading(false);
          setRedirect(true);
       }
       catch(error){
          console.error('❌ Error at sign in: ', error);
+         setLoading(false);
 
          modal_config({
             title: 'Erro ❌', 
             msg: `${ error }`, 
             btt1: false, btt2: 'Tentar novamente', display: true
          });
-
-         setLoading(false);
       }
    };
 

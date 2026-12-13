@@ -54,7 +54,7 @@ const useTariffs = () => {
 
             setTariffsAdvice({
                title: 'Espere ❕', 
-               msg: `Registre agora suas Tarifas de consumo`, 
+               msg: `Para começar, registre suas Tarifas de consumo`, 
                btt1: 'Registrar', btt2: false, 
                display: true,
                onClose: () => {},
