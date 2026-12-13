@@ -5,11 +5,14 @@ import '@root/App.css';
 // import hooks
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+// import routes
+import PublicRoutes from '@routes/PublicRoutes';
+import ProtectedRoutes from '@routes/ProtectedRoutes';
+
 // import pages
-import SignIn from '@pages/Signin';
+import Register from '@pages/Register';
 import NotFound from '@pages/NotFound';
 import Dashboard from '@pages/Dashboard';
-
 import Tariffs from '@pages/Tariffs';
 import Simulations from '@pages/Simulations';
 import MonthlyConsumption from '@pages/MonthlyConsumption';
@@ -24,15 +27,21 @@ function App() {
       <div className='app'>
          <BrowserRouter>
             <Routes>
-               {/* pages */}
-               <Route path='/registro' element={ <SignIn /> } />
-               <Route path='/' element={ <Dashboard /> } />
-               <Route path='/tarifas' element={ <Tariffs /> } />
-               <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
-               <Route path='/simulacoes' element={ <Simulations /> } />
-               <Route path='/insights' element={ <AiInsight /> } />
-               <Route path='/historico' element={ <ExportHistory /> } />
-               <Route path='/usuario' element={ <UserData /> } />
+               {/* public - unauthenticated */}
+               <Route element={ <PublicRoutes /> }>
+                  <Route path='/registro' element={ <Register /> } />
+               </Route>
+
+               {/* protected - authenticated */}
+               <Route element={ <ProtectedRoutes /> }>
+                  <Route path='/' element={ <Dashboard /> } />
+                  <Route path='/tarifas' element={ <Tariffs /> } />
+                  <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
+                  <Route path='/simulacoes' element={ <Simulations /> } />
+                  <Route path='/insights' element={ <AiInsight /> } />
+                  <Route path='/historico' element={ <ExportHistory /> } />
+                  <Route path='/usuario' element={ <UserData /> } />
+               </Route>
 
                {/* not found page */}
                <Route path='*' element={ <NotFound /> } />
