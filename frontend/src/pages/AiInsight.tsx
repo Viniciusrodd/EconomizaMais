@@ -89,7 +89,7 @@ const AiInsight = () => {
       const response = await aiInsightsService.getAiInsightsService();
 
       // if exist any insight - global
-      const hasAny = !!response && response.length > 0;
+      const hasAny = response.data! && response.data.length > 0;
       setHasAnyInsight(hasAny);
 
       // if there's no insights
@@ -108,7 +108,7 @@ const AiInsight = () => {
       setLoading(false);
 
       // filter insight
-      const filtered = selectedButton ? response.filter(s => s.insight_category === selectedButton) : response;
+      const filtered = selectedButton ? response.data!.filter(s => s.insight_category === selectedButton) : response.data;
       if(!filtered || filtered.length === 0){
          setInsightList([]);
          setCurrentIndex(0);

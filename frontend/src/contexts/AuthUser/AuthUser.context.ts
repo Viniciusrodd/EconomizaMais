@@ -9,12 +9,16 @@ import type { AuthStatus, iAuthUser } from '@interfeces/frontend/AuthUser.interf
 // context interface
 interface iAuthUserContext {
    status: AuthStatus;
+   setStatus: (status: AuthStatus) => void;
    authUser: iAuthUser;
+   setAuthUser: (authUser: iAuthUser) => void;
 }
 
 
 // context creation
 export const AuthUserContext = createContext<iAuthUserContext>({
    status: 'loading',
-   authUser: { id: '', name: '', number_of_residents: 0, residence_name: '' }
+   setStatus: () => {},
+   authUser: { id: '', name: '', number_of_residents: 0, residence_name: '' },
+   setAuthUser: (authUser: iAuthUser) => {}
 });

@@ -90,7 +90,7 @@ const ExportHistory = () => {
       try{
          await pdfCreation();
          const history = await getHistory();
-         await historyDownload(history?.id);
+         await historyDownload(history.data!.id);
 
          modal_config({
             title: 'Sucesso ✔️', 

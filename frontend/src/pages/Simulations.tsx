@@ -89,7 +89,7 @@ const Simulations = () => {
       const response = await simulationsService.getSimulationService();
 
       // if exist any simulation - global
-      const hasAny = !!response && response.length > 0;
+      const hasAny = response.data! && response.data.length > 0;
       setHasAnySimulation(hasAny);
 
       // if there's no simulations
@@ -108,7 +108,7 @@ const Simulations = () => {
       setLoading(false);
 
       // filter simulation
-      const filtered = selectedButton ? response.filter(s => s.target_type === selectedButton) : response;
+      const filtered = selectedButton ? response.data!.filter(s => s.target_type === selectedButton) : response.data;
       if(!filtered || filtered.length === 0){
          setSimulationsList([]);
          setCurrentIndex(0);

@@ -71,7 +71,7 @@ const Tariffs = () => {
    // fetch tariffs - get
    const fetchTariffs = async () => {
       const response = await tariffService.getTariffService();
-      if(!response){
+      if(!response.success || !response.data){
          console.error('⚠️ Unexpected return from API:', response);
          
          setIsTariffs(false);
@@ -81,9 +81,9 @@ const Tariffs = () => {
       
       // set tariffs
       setIsTariffs(true);
-      setEnergy_tariff(response.energy_tariff);
-      setWater_tariff(response.water_tariff);
-      setGas_tariff(response.gas_tariff);
+      setEnergy_tariff(response.data.energy_tariff);
+      setWater_tariff(response.data.water_tariff);
+      setGas_tariff(response.data.gas_tariff);
    };
 
    // check tariffs - get

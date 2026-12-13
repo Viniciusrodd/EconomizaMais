@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 
 // import css
 import styles from '@styles/pages/BaseDatas.module.css';
@@ -86,9 +85,9 @@ const MonthlyConsumption = () => {
    const fetchMonthCons = async () => {
       const response = await monthlyConsumptionService.getMonthConsService();
       
-      if(!response) console.error('⚠️ Unexpected return from API:', response);
+      if(!response.success || !response.data) console.error('⚠️ Unexpected return from API:', response);
       
-      if(response.length === 0){
+      if(response.data && response.data.length === 0){
          setMonthConsList([]);
          setCurrentIndex(0);
          setIsMonthCons(false);
@@ -97,7 +96,7 @@ const MonthlyConsumption = () => {
       }
 
       // sort datas
-      const sortedResponse = [...response].sort((a, b) => {
+      const sortedResponse = [...response.data!].sort((a, b) => {
          const dateA = new Date(a.year, a.month - 1).getTime();
          const dateB = new Date(b.year, b.month - 1).getTime();
          return dateA - dateB; // (older → latest)

@@ -71,15 +71,15 @@ const UserData = () => {
       setLoading(true);
 
       const response = await userService.getUser();
-      if(!response){
+      if(!response.success || !response.data){
          console.error('⚠️ Unexpected return from API:', response);
          setLoading(false);
          return;
       }
 
-      setName(response.name);
-      setResidence_name(response.residence_name);
-      setNumber_of_residents(response.number_of_residents);
+      setName(response.data.name);
+      setResidence_name(response.data.residence_name);
+      setNumber_of_residents(response.data.number_of_residents);
       setLoading(false);
    };
 

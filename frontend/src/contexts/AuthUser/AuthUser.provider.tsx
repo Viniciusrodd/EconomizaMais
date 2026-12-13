@@ -5,9 +5,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 // import interfaces
 import type { AuthStatus, iAuthUser } from '@interfeces/frontend/AuthUser.interface';
 
-// import DTO's
-import type { UserResponseDTO } from '@DTOs/User.dtos';
-
 // import context
 import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 
@@ -30,11 +27,11 @@ export const AuthUserProvider = ({ children }: AuthPropsProvider) => {
    useEffect(() => {
       const getUser = async () => {
          try {
-            const response: UserResponseDTO = await userService.getUser();
+            const response = await userService.getUser();
 
-            if (response) {
+            if (response.success && response.data) {
                setStatus('authenticated');
-               setAuthUser(response);
+               setAuthUser(response.data);
             }
          }
          catch {
@@ -46,7 +43,7 @@ export const AuthUserProvider = ({ children }: AuthPropsProvider) => {
 
 
    return (
-      <AuthUserContext.Provider value={{ status, authUser }}>
+      <AuthUserContext.Provider value={{ status, setStatus, authUser, setAuthUser }}>
          { children }
       </AuthUserContext.Provider>
    )
