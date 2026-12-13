@@ -54,7 +54,7 @@ const MonthlyResume: React.FC<iMonthlyResume> = ({
                   </div>
                   <div>
                      { 
-                     getSummary().variation_last_month < 0 
+                     getSummary().variation_last_month <= 0 
                         ? <span className={`material-symbols-outlined ${styles.saved_variation}`}>sentiment_very_satisfied</span>
                         : <span className={`material-symbols-outlined ${styles.wasted_variation}`}>sentiment_dissatisfied</span>
                      }

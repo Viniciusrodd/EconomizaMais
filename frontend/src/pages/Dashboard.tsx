@@ -1,10 +1,9 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+
+// imports
+import { useState } from 'react';
 
 // import css
 import styles from '@styles/pages/Dashboard.module.css';
-
-// import images
-//import loading_img from '@images/utils/loading.png';
 
 // import components
 import Navbar from '@components/Navbar';
@@ -14,221 +13,51 @@ import MonthlyResume from '@components/MonthlyResume';
 import TotalUsage from '@components/TotalUsage';
 
 // import interfaces
-import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
-import type { 
-   MonthlyConsumptionResponseDTO,
-   MonthlyConsumptionSummaryDTO
-} from '@DTOs/monthlyConsumption.dtos';
-import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
+import type { iModal } from '@interfeces/frontend/Modal.interface';
+import type { MonthlyConsumptionSummaryDTO } from '@DTOs/monthlyConsumption.dtos';
 
 // import hooks
-import { useState, useEffect, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
-
-// import services
-import { tariffService } from '@services/Tariffs.service';
-import { monthlyConsumptionService } from '@services/MonthlyConsumption.service';
-
-// import context
-import { LoadingContext } from '@contexts/Loading/Loading.context';
+import useTariffs from '@hooks/dashboard/useTariffs';
+import useMonthConsumptions from '@hooks/dashboard/useMonthConsumptions';
+import useMonthConsSummary from '@hooks/dashboard/useMonthConsSummary';
 
 
 
 // homepage
 const Dashboard = () => {
-   //// variables
-   const navigate = useNavigate();
-   const [ modal_display, setModal_display ] = useState<boolean>(false);
-   const [ modal_title, setModal_title ] = useState<string>('');
-   const [ modal_msg, setModal_msg ] = useState<string>('');
-   const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
-   const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
-   const [ modal_event, setModal_event ] = useState<string>('');   
-   const [ tariffs, setTariffs ] = useState<TariffResponseDTO>({
-      id: "", energy_tariff: 0, water_tariff: 0, gas_tariff: 0, 
-      created_at: new Date(), updated_at: new Date(),
-   });
-   const [ monthConsList, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
-   const [ consumptionScore, setConsumptionScore ] = useState<number>(0);
+   // variables
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   const [ energySummary, setEnergySummary ] = useState<MonthlyConsumptionSummaryDTO>();
-   const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
-   const [ gasSummary, setGasSummary ] = useState<MonthlyConsumptionSummaryDTO>();
-   //const months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
+   const perso_months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
 
 
-   //// contexts
-   const { /*loading,*/ setLoading } = useContext(LoadingContext);
+   // hooks
+   const { tariffs, tariffsAdvice } = useTariffs();
+   const { monthConsList, consumptionScore, monthConsAdvice } = useMonthConsumptions();
+   const { energySummary, waterSummary, gasSummary, monthConsSummaryAdvice } = useMonthConsSummary();
 
 
-   //// functions
-
-
-   // modal config
-   const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
-      setModal_title(title ?? '');
-      setModal_msg(msg ?? '');
-      setmodal_btt(btt1 ?? false);
-      setModal_btt_2(btt2 ?? false);
-      setModal_display(display ?? false);
-   };   
-
-   // close modal
-   const closeModal = () =>{
-      modal_config({
-         title: '', msg: '', btt1: false, 
-         btt2: false, display: false
-      });
-   };
-
-   // modal event handler
-   const modalEventHandler = () => {
-      if(modal_event === 'tariffs_notfound') navigate('/tarifas');
-      if(modal_event === 'monthCons_notfound') navigate('/consumosMensais');
-   };
-
-   // fetch tariffs
-   const fetchTariffs = async () => {
-      const response = await tariffService.getTariffService();
-      if(!response) throw new Error('❌ Erro ao achar as tarifas');
-
-      // set tariffs
-      setTariffs(response);
-   };
-
-   // fetch monthly consumptions
-   const fetchMonthCons = async () => {
-      const response = await monthlyConsumptionService.getMonthConsService();
-      if(!response) throw new Error('❌ Erro ao achar os meses de consumo');
-
-      // sort datas
-      const sortedResponse = [...response].sort((a, b) => {
-         const dateA = new Date(a.year, a.month - 1).getTime();
-         const dateB = new Date(b.year, b.month - 1).getTime();
-         return dateA - dateB; // (older → latest)
-      });
-
-      // set month cons
-      setMonthConsList(sortedResponse);
-
-      // set consumption score
-      sortedResponse.map(month => {
-         setConsumptionScore(
-            ((month.energy_kwh / 150) + (month.water_m3 / 10) + (month.gas_m3 / 15)) / 3
-         );
-      }); 
-   };
-
-   // fetch monthly consumptions summary
-   const fetchMonthConsSummary = async () => {
-      // energy
-      const energy_response = await monthlyConsumptionService.getMonthConsSummaryService('energy_kwh');
-      if(!energy_response) throw new Error('❌ Erro ao achar o resumo de consumos de energia');
-      setEnergySummary(energy_response);
-
-      // water
-      const water_response = await monthlyConsumptionService.getMonthConsSummaryService('water_m3');
-      if(!water_response) throw new Error('❌ Erro ao achar o resumo de consumos de água');
-      setWaterSummary(water_response);
-
-      // gas
-      const gas_response = await monthlyConsumptionService.getMonthConsSummaryService('gas_m3');
-      if(!gas_response) throw new Error('❌ Erro ao achar o resumo de consumos de gás');
-      setGasSummary(gas_response);
-   };
-
-   // fetch safes
-   const fetchTariffsSafe = async () => {
-      try{
-         await fetchTariffs();
-         return { ok: true };
-      }catch(error){
-         return { ok: false, error };
-      }
-   };
-   const fetchMonthConsSafe = async () => {
-      try{
-         await fetchMonthCons();
-         return { ok: true };
-      }catch(error){
-         return { ok: false, error };
-      }
-   };
-   const fetchMonthConsSummarySafe = async () => {
-      try{
-         await fetchMonthConsSummary();
-         return { ok: true };
-      }catch(error){
-         return { ok: false, error };
-      }
-   };
-
-   // check datas
-   useEffect(() => {
-      const loadData = async () => {
-         setLoading(true);
-
-         // tariffs
-         const tariffs = await fetchTariffsSafe();
-         if(!tariffs.ok){
-            console.error('❌ Error at check tariffs: ', tariffs.error);
-            setLoading(false);
-
-            setModal_event('tariffs_notfound'); // call btt1 event
-
-            modal_config({
-               title: 'Espere ❕', 
-               msg: `${ tariffs.error }, \n Registre agora suas Tarifas de consumo`, 
-               btt1: 'Registrar', btt2: false, display: true
-            });
-
-            return;
-         }
-
-         // month cons
-         const monthCons = await fetchMonthConsSafe();
-         if(!monthCons.ok){
-            console.error('❌ Error at check monthly consumptions: ', monthCons.error);
-            setLoading(false);
-
-            modal_config({
-               title: 'Erro ❌', 
-               msg: `${ monthCons.error }`, 
-               btt1: false, btt2: 'Tentar novamente', display: true
-            });
-
-            return;
-         }
-
-         // month cons summary
-         const monthConsSummary = await fetchMonthConsSummarySafe();
-         if(!monthConsSummary.ok){
-            console.error('❌ Error at check monthly consumptions summary: ', monthConsSummary.error);
-            setLoading(false);
-
-            modal_config({
-               title: 'Erro ❌', 
-               msg: `${ monthConsSummary.error }`, 
-               btt1: false, btt2: 'Tentar novamente', display: true
-            });
-
-            return;
-         }
+   // modal advice
+   const modalAdvice: iModal = 
+      tariffsAdvice.display ? tariffsAdvice :
+      monthConsAdvice.display ? monthConsAdvice :
+      monthConsSummaryAdvice.display ? monthConsSummaryAdvice :
+      {
+         title: "", msg: "", btt1: false, btt2: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
       };
 
-      loadData();
-      setLoading(false);
-   }, []);
 
    // prev month cons
    const goPrev = () => {
       setCurrentIndex(prev => Math.max(0, prev - 1));
    };
 
+
    // next month cons
    const goNext = () => {
       setCurrentIndex(prev => Math.min(2, prev + 1));
    };
+
 
    // get summary
    const getSummary = (): MonthlyConsumptionSummaryDTO => {
@@ -241,6 +70,7 @@ const Dashboard = () => {
          variation_last_month: 0
       };
    };
+
 
    // average - visual percent
    const visualPercent = () => {
@@ -260,15 +90,17 @@ const Dashboard = () => {
    return (
       <div className='container'>
          { /* modal */ }
-         <Modal 
-            title={ modal_title }
-            msg={ modal_msg }
-            btt1={ modal_btt }
-            btt2={ modal_btt_2 }
-            display={ modal_display }
-            onClose={ closeModal }
-            modalEvent={ modalEventHandler }
-         />     
+         { modalAdvice && (
+            <Modal 
+               title={ modalAdvice.title }
+               msg={ modalAdvice.msg }
+               btt1={ modalAdvice.btt1 }
+               btt2={ modalAdvice.btt2 }
+               display={ modalAdvice.display }
+               onClose={ modalAdvice.onClose }
+               modalEvent={ modalAdvice.modalEvent }
+            />
+         )}
      
          {/* navbar */}
          <Navbar />
@@ -364,7 +196,7 @@ const Dashboard = () => {
                         <hr />
 
                         { monthConsList && monthConsList.map(month => (
-                           <p key={ month.id }>{ month.month }</p>
+                           <p key={ month.id }>{ perso_months[month.month] }</p>
                         )) }
                      </div>
 

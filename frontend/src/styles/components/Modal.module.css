@@ -12,7 +12,7 @@
 .modal {
    display: block; /* Modal começa invisível */
    position: fixed;
-   z-index: 1000;
+   z-index: 2000;
    left: 0;
    top: 0;
    width: 100%;
@@ -76,6 +76,8 @@
    margin-top: 20px;
    transition: background-color 0.3s;
    margin-right: 10px;
+   text-transform: none;
+   font-weight: 500;
 }
 
 .modal_button:hover {
@@ -89,9 +91,11 @@
    border: none;
    border-radius: 5px;
    cursor: pointer;
-   font-size: 16px;
+   font-size: 17px;
    margin-top: 20px;
    transition: background-color 0.3s;
+   text-transform: none;
+   font-weight: 500;
 }
 
 .close_modal_button:hover {

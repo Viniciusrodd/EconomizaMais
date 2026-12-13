@@ -23,6 +23,7 @@ import { userService } from '@services/User.service';
 
 // import contexts
 import { LoadingContext } from '@contexts/Loading/Loading.context';
+import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 
 
 
@@ -39,6 +40,7 @@ const Register = () => {
    const [ number_of_residents, setNumber_of_residents ] = useState<string>('');
    const [ redirect, setRedirect ] = useState<boolean>(false);
    const { loading, setLoading } = useContext(LoadingContext);
+   const { setStatus, setAuthUser } = useContext(AuthUserContext);
 
 
    //// functions
@@ -98,15 +100,18 @@ const Register = () => {
 
       try{
          const response = await userService.signIn(data);
-         if(!response){
-            console.error('⚠️ Unexpected return from API:', response);
-         }
+         if (!response) console.error('⚠️ Unexpected return from API:', response);
+         if (!response.success || !response.data) throw new Error(response.errorMessage);
 
          modal_config({
             title: 'Sucesso ✔️', 
             msg: `Registro feito com sucesso \n você será redirecionado...`, 
             btt1: false, btt2: false, display: true
          });
+
+         // set auth user context
+         setStatus('authenticated');
+         setAuthUser(response.data);
 
          setLoading(false);
          setRedirect(true);

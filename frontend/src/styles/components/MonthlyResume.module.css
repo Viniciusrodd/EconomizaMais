@@ -26,6 +26,7 @@
          margin: 0px;
          padding: 0px;
          border-radius: 100%;
+         background-color: white;
          transition: ease-in-out transform 0.2s;
          cursor: pointer;
 
@@ -35,7 +36,6 @@
             margin: 0px;
          }
       }
-      & button:hover { background-color: white; }
 
       & h1{
          font-size: 23px;

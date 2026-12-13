@@ -6,20 +6,19 @@
    justify-content: center;
    align-items: center;
    flex-direction: column;
-   height: 8vh;
-   width: 10vw;
-   border: 1px solid black;
+   height: 10vh;
+   width: 13vw;
    
    & .loading_img {
-      height: 60%;
-      width: 20%;
+      height: 40px;
+      width: 40px;
       margin: 0px;
       animation: spin 1s linear infinite;
    }
    
    & .loading_message {
       color: var(--text);
-      font-size: 15px;
+      font-size: 17px;
       font-style: italic;
       margin: 0px;
    }
