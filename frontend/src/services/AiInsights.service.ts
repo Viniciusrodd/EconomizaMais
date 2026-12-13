@@ -8,6 +8,9 @@ import type {
    CreateAIInsightDTO
 } from '@DTOs/aiInsights.dtos';
 
+// import interfaces
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
 // import routes
 import { 
    aiInsightsRoutes,
@@ -22,10 +25,10 @@ class AIinsightsService {
    // create ai insights
    public async createAiInsightsService(
       data: CreateAIInsightDTO
-   ): Promise<AIInsightResponseDTO> {
+   ): Promise<iApiResponse<AIInsightResponseDTO>> {
       try{
          const res = await axios.post(aiInsightsRoutes, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -37,10 +40,10 @@ class AIinsightsService {
 
 
    // get ai insights
-   public async getAiInsightsService(): Promise<AIInsightResponseDTO[]> {
+   public async getAiInsightsService(): Promise<iApiResponse<AIInsightResponseDTO[]>> {
       try{
          const res = await axios.get(aiInsightsRoutesGet);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -57,7 +60,7 @@ class AIinsightsService {
    ): Promise<void> {
       try{
          const res = await axios.delete(`${aiInsightsRoutes}/${id}`);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

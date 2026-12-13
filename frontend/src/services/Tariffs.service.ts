@@ -8,6 +8,7 @@ import type {
    TariffResponseDTO,
    UpdateTariffDTO
 } from '@DTOs/Tariffs.dtos';
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
 
 // import routes
 import { tariffRoutes } from "@routes/Routes";
@@ -20,10 +21,10 @@ class TariffService {
    // create tariff
    public async createTariffService(
       data: CreateTariffDTO
-   ): Promise<TariffResponseDTO> {
+   ): Promise<iApiResponse<TariffResponseDTO>> {
       try{
          const res = await axios.post(tariffRoutes, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -35,10 +36,10 @@ class TariffService {
 
 
    // get tariffs
-   public async getTariffService(): Promise<TariffResponseDTO> {
+   public async getTariffService(): Promise<iApiResponse<TariffResponseDTO>> {
       try{
          const res = await axios.get(tariffRoutes);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -52,10 +53,10 @@ class TariffService {
    // update tariff
    public async updateTariffService(
       data: UpdateTariffDTO
-   ): Promise<TariffResponseDTO> {
+   ): Promise<iApiResponse<TariffResponseDTO>> {
       try{
          const res = await axios.put(tariffRoutes, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

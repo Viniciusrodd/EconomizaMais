@@ -8,6 +8,9 @@ import type {
    SimulationResponseDTO
 } from '@DTOs/Simulations.dtos';
 
+// import interfaces
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
 // import routes
 import { simulationsRoutes } from "@routes/Routes";
 
@@ -19,10 +22,10 @@ class SimulationsService {
    // create simulations
    public async createSimulationService(
       data: CreateSimulationDTO
-   ): Promise<SimulationResponseDTO> {
+   ): Promise<iApiResponse<SimulationResponseDTO>> {
       try{
          const res = await axios.post(simulationsRoutes, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -34,10 +37,10 @@ class SimulationsService {
 
 
    // get simulations
-   public async getSimulationService(): Promise<SimulationResponseDTO[]> {
+   public async getSimulationService(): Promise<iApiResponse<SimulationResponseDTO[]>> {
       try{
          const res = await axios.get(simulationsRoutes);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

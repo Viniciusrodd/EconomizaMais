@@ -9,6 +9,9 @@ import type {
    UpdateUserDTO
 } from '@DTOs/User.dtos';
 
+// import interfaces
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
 // import routes
 import { userRoute } from "@routes/Routes";
 
@@ -20,10 +23,10 @@ class UserService {
    // register user
    public async signIn(
       data: CreateUserDTO
-   ): Promise<UserResponseDTO> {
+   ): Promise<iApiResponse<UserResponseDTO>> {
       try{
          const res = await axios.post(userRoute, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -35,10 +38,10 @@ class UserService {
 
 
    // get user
-   public async getUser(): Promise<UserResponseDTO> {
+   public async getUser(): Promise<iApiResponse<UserResponseDTO>> {
       try{
          const res = await axios.get(userRoute);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -52,10 +55,10 @@ class UserService {
    // update user
    public async updateUser(
       data: UpdateUserDTO
-   ): Promise<UserResponseDTO> {
+   ): Promise<iApiResponse<UserResponseDTO>> {
       try{
          const res = await axios.put(userRoute, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -67,10 +70,10 @@ class UserService {
 
 
    // delete user
-   public async deleteUser(): Promise<UserResponseDTO> {
+   public async deleteUser(): Promise<iApiResponse<UserResponseDTO>> {
       try{
          const res = await axios.delete(userRoute);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

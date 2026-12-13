@@ -8,6 +8,9 @@ import type {
    PDFResponseDTO
 } from '@DTOs/ExportHistory.dtos';
 
+// import interfaces
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
 // import routes
 import { 
    historyRoutesCreate,
@@ -21,10 +24,10 @@ import {
 class ExportHistoryService {
 
    // create pdf history
-   public async createHistoryService(): Promise<PDFResponseDTO> {
+   public async createHistoryService(): Promise<iApiResponse<PDFResponseDTO>> {
       try{
          const res = await axios.post(historyRoutesCreate);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -36,10 +39,10 @@ class ExportHistoryService {
 
 
    // get export histories
-   public async getHistoricService(): Promise<HistoriesResponseDTO> {
+   public async getHistoricService(): Promise<iApiResponse<HistoriesResponseDTO>> {
       try{
          const res = await axios.get(historyRoutesGet);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

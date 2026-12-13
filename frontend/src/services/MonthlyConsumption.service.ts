@@ -10,6 +10,9 @@ import type {
    UpdateMonthlyConsumptionDTO
 } from '@DTOs/monthlyConsumption.dtos';
 
+// import interfaces
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
 // import routes
 import { monthConsRoutes } from "@routes/Routes";
 
@@ -25,10 +28,10 @@ class MonthlyConsumptionService {
    // create monthly consumption
    public async createMonthConsService(
       data: CreateMonthlyConsumptionDTO
-   ): Promise<MonthlyConsumptionResponseDTO> {
+   ): Promise<iApiResponse<MonthlyConsumptionResponseDTO>> {
       try{
          const res = await axios.post(monthConsRoutes, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -40,10 +43,10 @@ class MonthlyConsumptionService {
 
 
    // get monthly consumption
-   public async getMonthConsService(): Promise<MonthlyConsumptionResponseDTO[]> {
+   public async getMonthConsService(): Promise<iApiResponse<MonthlyConsumptionResponseDTO[]>> {
       try{
          const res = await axios.get(monthConsRoutes);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -58,10 +61,10 @@ class MonthlyConsumptionService {
    public async updateMonthConsService(
       id: string,
       data: UpdateMonthlyConsumptionDTO
-   ): Promise<MonthlyConsumptionResponseDTO> {
+   ): Promise<iApiResponse<MonthlyConsumptionResponseDTO>> {
       try{
          const res = await axios.put(`${monthConsRoutes}/${id}`, data);
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
@@ -91,12 +94,12 @@ class MonthlyConsumptionService {
    // get summary monthly consumption
    public async getMonthConsSummaryService(
       consume: Consume,
-   ): Promise<MonthlyConsumptionSummaryDTO> {
+   ): Promise<iApiResponse<MonthlyConsumptionSummaryDTO>> {
       try{
          const res = await axios.get(`${monthConsRoutes}/consume`, {
             params: { q: consume }
          });
-         return res.data.data;
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
