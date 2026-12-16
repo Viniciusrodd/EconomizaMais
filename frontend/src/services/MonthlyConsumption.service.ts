@@ -45,7 +45,7 @@ class MonthlyConsumptionService {
    // get monthly consumptions
    public async getMonthConsService(): Promise<iApiResponse<MonthlyConsumptionResponseDTO[]>> {
       try{
-         const res = await axios.get(monthConsRoutes);
+         const res = await axios.get('http://localhost:5115/api/monthCons/monthly-consumptions');
          return res.data;
       }
       catch(error){

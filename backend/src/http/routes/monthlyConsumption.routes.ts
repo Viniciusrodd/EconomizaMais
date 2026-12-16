@@ -27,8 +27,17 @@ monthConsRoutes.post(
 
 // get monthlyConsumption - GET
 monthConsRoutes.get(
-   '/monthly-consumption',
+   '/monthly-consumptions',
    monthlyConsumptionController.getMonthCons
+);
+
+
+// get summary monthlyConsumption - GET
+monthConsRoutes.get(
+   '/monthly-consumption/consume',
+   monthlyConsumptionValidations.getMonthlyConsSummaryValidation(),
+   validate,
+   monthlyConsumptionController.getMonthConsSummary
 );
 
 
@@ -54,13 +63,4 @@ monthConsRoutes.delete(
    monthlyConsumptionValidations.deleteMonthlyConsValidation(),
    validate,
    monthlyConsumptionController.deleteMonthCons
-);
-
-
-// get summary monthlyConsumption - GET
-monthConsRoutes.get(
-   '/monthly-consumption/consume',
-   monthlyConsumptionValidations.getMonthlyConsSummaryValidation(),
-   validate,
-   monthlyConsumptionController.getMonthConsSummary
 );
