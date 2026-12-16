@@ -51,56 +51,6 @@ const MonthlyConsumption = () => {
    };
 
    /*
-   // edit month cons
-   const editMonthCons = async (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      setLoading(true);
-
-      // monthCons data setup
-      const data: UpdateMonthlyConsumptionDTO = {};
-      if(energy_kwh !== 0) { data.energy_kwh = energy_kwh } 
-      if(water_m3 !== 0) { data.water_m3 = water_m3 } 
-      if(gas_m3 !== 0) { data.gas_m3 = gas_m3 } 
-
-      try{
-         const response = await monthlyConsumptionService.updateMonthConsService(monthConsID, data);
-         if(!response){
-            console.error('⚠️ Unexpected return from API:', response);
-         }
-
-         modal_config({
-            title: 'Sucesso ✔️', 
-            msg: `Mês de consumo atualizado com sucesso`, 
-            btt1: false, btt2: false, display: true
-         });
-
-         // refresh month cons
-         await fetchMonthCons();
-
-         setTimeout(() => {
-            closeModal();
-            setChangeMonthCons(false);
-            setLoading(false);
-         }, 4000);
-      }
-      catch(error){
-         console.error('❌ Error at update monthly consumption: ', error);
-
-         modal_config({
-            title: 'Erro ❌', 
-            msg: 
-               energy_kwh > 999 || 
-               water_m3 > 999 || 
-               gas_m3 > 999 ? `Valor do mês de consumo muito alto` : `${error}`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
-         });
-
-         setLoading(false);
-      }
-   };
-   */
-
-   /*
    // delete month cons confirmation
    const deleteConfirm = (id: string) => {
       setMonthConsID(id);
@@ -232,7 +182,7 @@ const MonthlyConsumption = () => {
                         Criar consumo
                      </button>
 
-                     <button className={ styles.edit }>
+                     <button className={ styles.edit } onClick={ () => navigate(`/consumosMensais/edicao/${monthConsList[currentIndex].id}`) }>
                         <span className="material-symbols-outlined">edit_square</span>
                         Editar consumo
                      </button>

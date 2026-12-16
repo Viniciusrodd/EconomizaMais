@@ -13,15 +13,6 @@ const NotFound = () => {
    const navigate = useNavigate();
 
 
-   //// functions
-
-
-   // redirect
-   const handleRedirect = () => {
-      navigate('/');
-   };
-
-
    //// jsx
 
 
@@ -29,7 +20,7 @@ const NotFound = () => {
       <div className={ styles.container }>
          <h1>Oops!</h1>
          <h2>404 - Página não encontrada...</h2>
-         <button type='button' onClick={ handleRedirect }>
+         <button type='button' onClick={ () => navigate('/') }>
             PÁGINA PRINCIPAL
          </button>
 

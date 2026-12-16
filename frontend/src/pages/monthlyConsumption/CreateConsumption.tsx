@@ -77,7 +77,12 @@ const CreateConsumption = () => {
 
          setModal({
             title: 'Erro ❌', 
-            msg: `${error}`, 
+            msg: 
+               monthConsumption.energy_kwh > 999 || 
+               monthConsumption.water_m3 > 999 || 
+               monthConsumption.gas_m3 > 999 
+               ? `Valor do mês de consumo muito alto` 
+               : `${error}`,  
             btt1: false, btt2: 'Tentar novamente', 
             display: true,
             onClose: closeModal

@@ -20,6 +20,7 @@ import AiInsight from '@pages/AiInsight';
 import ExportHistory from '@pages/ExportHistory';
 import UserData from '@pages/UserData';
 import CreateConsumption from '@pages/monthlyConsumption/CreateConsumption';
+import EditConsumption from '@pages/monthlyConsumption/EditConsumption';
 
 
 // app
@@ -39,6 +40,7 @@ function App() {
                   <Route path='/tarifas' element={ <Tariffs /> } />
                   <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
                   <Route path='/consumosMensais/criacao' element={ <CreateConsumption /> } />
+                  <Route path='/consumosMensais/edicao/:id' element={ <EditConsumption /> } />
                   <Route path='/simulacoes' element={ <Simulations /> } />
                   <Route path='/insights' element={ <AiInsight /> } />
                   <Route path='/historico' element={ <ExportHistory /> } />

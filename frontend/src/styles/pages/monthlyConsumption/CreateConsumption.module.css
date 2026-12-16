@@ -43,7 +43,7 @@
       }
    }
    & button:hover {
-      background-color: white;
+      border: 1px solid var(--sidebar);
       color: var(--sidebar);
       & span { color: var(--sidebar); }
    }
