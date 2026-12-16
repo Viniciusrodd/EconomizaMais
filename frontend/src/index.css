@@ -15,8 +15,13 @@
    --background: #F5EEFF;
 
    --energy: #fbba06;
+   --background_energy: rgba(251, 186, 6, 0.188);
+
    --water: #10b1d1;
+   --background_water: rgb(16, 177, 209, 0.188);
+   
    --gas: #9791b9;
+   --background_gas: rgb(151, 145, 185, 0.188);
 
    --text: #151618;
    --text_2: #6f727e;

@@ -28,19 +28,37 @@ const Sidebar = () => {
             Dashboard
          </button>
 
+         <button 
+            type='button'
+            onClick={ () => navigate('/consumosMensais') }
+            className={ location.pathname === '/consumosMensais' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
+         >
+            <span className="material-symbols-outlined">calendar_month</span>
+            Meses de consumo
+         </button>
+
          <hr className={ styles.sidebar_hr } />
 
-         <button className={ styles.sidebar_button }>
+         <button 
+            type='button'
+            className={ styles.sidebar_button }
+         >
             <span className="material-symbols-outlined">bolt</span>
             Eletricidade
          </button>
 
-         <button className={ styles.sidebar_button }>
+         <button 
+            type='button'
+            className={ styles.sidebar_button }
+         >
             <span className="material-symbols-outlined">water_drop</span>
             Água
          </button>
 
-         <button className={ styles.sidebar_button }>
+         <button 
+            type='button'
+            className={ styles.sidebar_button }
+         >
             <span className="material-symbols-outlined">propane_tank</span>
             Gás
          </button>

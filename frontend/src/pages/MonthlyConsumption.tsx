@@ -1,7 +1,8 @@
 
 // import css
-import styles from '@styles/pages/BaseDatas.module.css';
+import styles from '@styles/pages/MonthlyConsumption.module.css';
 
+/*
 // import images
 import navigation_img from '@images/utils/navigator.png';
 import leftArrow_img from '@images/utils/left_arrow.png';
@@ -9,6 +10,7 @@ import rightArrow_img from '@images/utils/right_arrow.png';
 import goback_img from '@images/utils/back.png';
 import delete_img from '@images/utils/delete.png';
 import loading_img from '@images/utils/loading.png';
+*/
 
 // import components
 import Navbar from '@components/Navbar';
@@ -19,15 +21,17 @@ import Modal from '@components/Modal';
 import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
 import type { 
    MonthlyConsumptionResponseDTO, 
-   UpdateMonthlyConsumptionDTO
+   //UpdateMonthlyConsumptionDTO
 } from '@DTOs/monthlyConsumption.dtos';
+import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
 
 // import hooks
 import { useState, useEffect, useContext } from 'react';
-import { Link } from 'react-router-dom';
+//import { Link } from 'react-router-dom';
 
 // import services
 import { monthlyConsumptionService } from '@services/MonthlyConsumption.service';
+import { tariffService } from '@services/Tariffs.service';
 
 // import context
 import { LoadingContext } from '@contexts/Loading/Loading.context';
@@ -42,26 +46,27 @@ const MonthlyConsumption = () => {
    const [ modal_msg, setModal_msg ] = useState<string>('');
    const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
    const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
-   const [ isMonthCons, setIsMonthCons ] = useState<boolean>(false);
-   const [ isEditMonthCons, setIsEditMonthCons ] = useState<boolean>(false);
-   const [ changeMonthCons, setChangeMonthCons ] = useState<boolean>(false);
-   const [ monthConsList, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([]);
+   //const [ isMonthCons, setIsMonthCons ] = useState<boolean>(false);
+   //const [ isEditMonthCons, setIsEditMonthCons ] = useState<boolean>(false);
+   //const [ changeMonthCons, setChangeMonthCons ] = useState<boolean>(false);
+   const [ monthConsList, setMonthConsList ] = useState<MonthlyConsumptionResponseDTO[]>([{
+      id: '', year: 0, month: 0, energy_kwh: 0, water_m3: 0, gas_m3: 0,
+      created_at: new Date, updated_at: new Date
+   }]);
+   const [ tariffs, setTariffs ] = useState<TariffResponseDTO>({
+      id: '', energy_tariff: 0, water_tariff: 0, gas_tariff: 0,
+      created_at: new Date, updated_at: new Date,
+   })
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   const currentMonthCons = monthConsList[currentIndex] ?? null;
-   const [ energy_kwh, setEnergy_kwh ] = useState<number>(0);
-   const [ water_m3, setWater_m3 ] = useState<number>(0);
-   const [ gas_m3, setGas_m3 ] = useState<number>(0);
-   const [ month, setMonth ] = useState<number>(0);
-   const [ year, setYear ] = useState<number>(0);
-   const [ monthConsID, setMonthConsID ] = useState<string>('');   
-   const currentData = new Date().getFullYear();
-
-
-   //// contexts
-   const { loading, setLoading } = useContext(LoadingContext);
-
-
-   //// functions
+   //const currentMonthCons = monthConsList[currentIndex] ?? null;
+   //const [ energy_kwh, setEnergy_kwh ] = useState<number>(0);
+   //const [ water_m3, setWater_m3 ] = useState<number>(0);
+   //const [ gas_m3, setGas_m3 ] = useState<number>(0);
+   //const [ month, setMonth ] = useState<number>(0);
+   //const [ year, setYear ] = useState<number>(0);
+   const [ monthConsID, /*setMonthConsID*/ ] = useState<string>('');   
+   //const currentData = new Date().getFullYear();
+   const { /*loading,*/ setLoading } = useContext(LoadingContext);
    
    
    // modal config
@@ -73,6 +78,7 @@ const MonthlyConsumption = () => {
       setModal_display(display ?? false);
    };   
 
+
    // close modal
    const closeModal = () =>{
       modal_config({
@@ -81,17 +87,17 @@ const MonthlyConsumption = () => {
       });
    };
 
+
    // fetch month cons - get
    const fetchMonthCons = async () => {
-      const response = await monthlyConsumptionService.getMonthConsService();
-      
+      const response = await monthlyConsumptionService.getMonthConsService();    
       if(!response.success || !response.data) console.error('⚠️ Unexpected return from API:', response);
       
       if(response.data && response.data.length === 0){
          setMonthConsList([]);
          setCurrentIndex(0);
-         setIsMonthCons(false);
-         setChangeMonthCons(true);
+         //setIsMonthCons(false);
+         //setChangeMonthCons(true);
          return;
       }
 
@@ -105,10 +111,11 @@ const MonthlyConsumption = () => {
       // set month cons
       setMonthConsList(sortedResponse);
       setCurrentIndex(0);
-      setIsMonthCons(true);
-      setChangeMonthCons(false);
+      //setIsMonthCons(true);
+      //setChangeMonthCons(false);
    };
 
+   
    // check month cons - get
    useEffect(() => {
       const getMonthCons = async () => {
@@ -118,11 +125,38 @@ const MonthlyConsumption = () => {
          catch(error){
             console.error('❌ Error at check month cons: ', error);
             
-            setIsMonthCons(false);
-            setChangeMonthCons(true);
+            //setIsMonthCons(false);
+            //setChangeMonthCons(true);
          }
       };
       getMonthCons();
+   }, []);
+
+
+   // fetch tariffs - get
+   const fetchTariffs = async () => {
+      const response = await tariffService.getTariffService();
+      if(!response.success || !response.data) {
+         console.error('⚠️ Unexpected return from API:', response);
+         return;
+      }
+      
+      setTariffs(response.data);
+      return;
+   };
+
+
+   // check fetchTariffs - get
+   useEffect(() => {
+      const getTariffs = async () => {
+         try{
+            await fetchTariffs()
+         }
+         catch(error){
+            console.error('❌ Error at check tariffs: ', error);            
+         }
+      };
+      getTariffs();
    }, []);
 
    // prev month
@@ -135,6 +169,7 @@ const MonthlyConsumption = () => {
       if(currentIndex < monthConsList.length - 1) setCurrentIndex(prev => prev + 1);
    };
    
+   /*
    // create monthCons
    const createMonthCons = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -179,7 +214,9 @@ const MonthlyConsumption = () => {
          setLoading(false);
       }
    };
+   */
 
+   /*
    // edit month cons
    const editMonthCons = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -227,7 +264,9 @@ const MonthlyConsumption = () => {
          setLoading(false);
       }
    };
+   */
 
+   /*
    // delete month cons confirmation
    const deleteConfirm = (id: string) => {
       setMonthConsID(id);
@@ -238,6 +277,7 @@ const MonthlyConsumption = () => {
          btt1: 'Tenho certeza', btt2: 'Voltar', display: true
       });
    };
+   */
 
    // delete month cons
    const deleteMonthCons = async () => {
@@ -274,6 +314,34 @@ const MonthlyConsumption = () => {
       }
    };
 
+
+   // energy visual percent
+   const energyVisualPercent = (energy: number) => {
+      if(energy === 0) return 0;
+      else if(energy < 50) return 30;
+      else if(energy < 100) return 55;
+      else if(energy < 200) return 75;
+      else return 90; // 69% must be the width limit in container
+   }
+
+   // water visual percent
+   const waterVisualPercent = (water: number) => {
+      if(water === 0) return 0;
+      else if(water < 10) return 15;
+      else if(water < 20) return 35;
+      else if(water < 30) return 55;
+      else return 90;
+   }
+
+   // gas visual percent
+   const gasVisualPercent = (gas: number) => {
+      if(gas === 0) return 0;
+      else if(gas < 10) return 15;
+      else if(gas < 20) return 35;
+      else if(gas < 30) return 55;
+      else return 90;
+   }
+
    
    //// jsx
 
@@ -298,6 +366,204 @@ const MonthlyConsumption = () => {
             {/* sidebar */}
             <Sidebar />
             
+            <div className={ styles.data_container }>
+               <div className={ styles.options }>
+                  <div className={ styles.month }>
+                     <button type='button' onClick={ goPrev }>
+                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
+                           arrow_circle_left
+                        </span>
+                     </button>
+
+                     <h1>
+                        Mês de consumo - {
+                           monthConsList[currentIndex].month <= 9 ? `0${monthConsList[currentIndex].month}` : monthConsList[currentIndex].month
+                        }/{monthConsList[currentIndex].year}
+                     </h1>
+                     
+                     <button type='button' onClick={ goNext }>
+                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
+                           arrow_circle_right
+                        </span>
+                     </button>
+                  </div>
+
+                  <div className={ styles.buttons }>
+                     <button className={ styles.create }>
+                        <span className="material-symbols-outlined">add</span>
+                        Criar consumo
+                     </button>
+
+                     <button className={ styles.edit }>
+                        <span className="material-symbols-outlined">edit_square</span>
+                        Editar consumo
+                     </button>
+                     
+                     <button className={ styles.delete }>
+                        <span className="material-symbols-outlined">delete</span>
+                        Excluir consumo
+                     </button>
+                  </div>
+               </div>
+
+               <div className={ styles.consumptions }>
+                  <div className={ `${styles.consumption} ${styles.consumption_energy}` }>
+                     <div className={ styles.infos }>
+                        <div className={ `${styles.span_container} ${styles.energy_container}` }>
+                           <span className="material-symbols-outlined">bolt</span>
+                        </div>
+                     
+                        <h2>Consumo de Energia</h2>
+                     </div>
+                     
+                     <h1>{ monthConsList[currentIndex].energy_kwh.toFixed(2) } Kwh</h1>
+                     
+                     <div 
+                        className={ `${styles.bar} ${styles.energy}` }
+                        style={{ width: `${energyVisualPercent(monthConsList[currentIndex].energy_kwh)}%` }}
+                     ></div>
+                  </div>
+
+                  <div className={ `${styles.consumption} ${styles.consumption_water}` }>
+                     <div className={ styles.infos }>
+                        <div className={ `${styles.span_container} ${styles.water_container}` }>
+                           <span className="material-symbols-outlined">water_drop</span>
+                        </div>
+                     
+                        <h2>Consumo de Água</h2>
+                     </div>
+
+                     <h1>{ monthConsList[currentIndex].water_m3.toFixed(2) } m3</h1>
+
+                     <div 
+                        className={ `${styles.bar} ${styles.water}` }
+                        style={{ width: `${waterVisualPercent(monthConsList[currentIndex].water_m3)}%` }}   
+                     ></div>
+                  </div>
+
+                  <div className={ `${styles.consumption} ${styles.consumption_gas}` }>
+                     <div className={ styles.infos }>
+                        <div className={ `${styles.span_container} ${styles.gas_container}` }>
+                           <span className="material-symbols-outlined">propane_tank</span>
+                        </div>
+
+                        <h2>Consumo de Gás</h2>
+                     </div>
+
+                     <h1>{ monthConsList[currentIndex].gas_m3.toFixed(2) } m3</h1>
+
+                     <div 
+                        className={ `${styles.bar} ${styles.gas}` }
+                        style={{ width: `${gasVisualPercent(monthConsList[currentIndex].gas_m3)}%` }}
+                     ></div>
+                  </div>
+               </div>
+               
+               <div className={ styles.financial_summary }>
+                  <div className={ styles.resumes }>
+                     <h1>Resumo financeiro do mês</h1>
+                     <p>Custo consumo estimado</p>
+
+                     <div className={ styles.costs }>
+                        <h1>
+                           Custo total: R$ {
+                              ((tariffs.energy_tariff * monthConsList[currentIndex].energy_kwh) +
+                              (tariffs.water_tariff * monthConsList[currentIndex].water_m3) +
+                              (tariffs.gas_tariff * monthConsList[currentIndex].gas_m3)).toFixed(2)
+                           }
+                        </h1>
+
+                        <hr />
+
+                        <div className={ `${styles.cost} ${styles.cost_energy}` }>
+                           <div className={ `${styles.span_container} ${styles.energy_container}` }>
+                              <span className="material-symbols-outlined">bolt</span>
+                           </div>
+                           <h2>R$ { (tariffs.energy_tariff * monthConsList[currentIndex].energy_kwh).toFixed(2) }</h2>
+                        </div>
+
+                        <div className={ `${styles.cost} ${styles.cost_water}` }>
+                           <div className={ `${styles.span_container} ${styles.water_container}` }>
+                              <span className="material-symbols-outlined">water_drop</span>
+                           </div>
+                           <h2>R$ { (tariffs.water_tariff * monthConsList[currentIndex].water_m3).toFixed(2) }</h2>
+                        </div>
+
+                        <div className={ `${styles.cost} ${styles.cost_gas}` }>
+                           <div className={ `${styles.span_container} ${styles.gas_container}` }>
+                              <span className="material-symbols-outlined">propane_tank</span>
+                           </div>
+                           <h2>R$ { (tariffs.gas_tariff * monthConsList[currentIndex].gas_m3).toFixed(2) }</h2>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <div className={ styles.historic }>
+                  <div className={ styles.historic_title }>
+                     <h1>Registros e Histórico do mês</h1>
+                     <p>Detalhes do consume</p>
+                  </div>
+
+                  <div className={ styles.columns_container }>
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Conta</h1>
+                        </div>
+                        
+                        <div className={ styles.column_value }>
+                           <p>Energia</p>
+                           <span className={`material-symbols-outlined ${ styles.energy }`}>bolt</span>
+                        </div>
+
+                        <div className={ styles.column_value }>
+                           <p>Água</p>
+                           <span className={`material-symbols-outlined ${ styles.water }`}>water_drop</span>
+                        </div>
+
+                        <div className={ styles.column_value }>
+                           <p>Gás</p>
+                           <span className={`material-symbols-outlined ${ styles.gas }`}>propane_tank</span>
+                        </div>
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Consumo</h1>
+                        </div>
+                        <hr />
+
+                        <p className={ styles.values }>{ monthConsList[currentIndex].energy_kwh.toFixed(2) } Kwh</p>
+                        <p className={ styles.values }>{ monthConsList[currentIndex].water_m3.toFixed(2) } m3</p>
+                        <p className={ styles.values }>{ monthConsList[currentIndex].gas_m3.toFixed(2) } m3</p>
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Tarifa</h1>
+                        </div>
+                        <hr />
+
+                        <p className={ styles.values }>R$ { tariffs.energy_tariff.toFixed(2) }/ Kwh</p>
+                        <p className={ styles.values }>R$ { tariffs.water_tariff.toFixed(2) }/ m3</p>
+                        <p className={ styles.values }>R$ { tariffs.gas_tariff.toFixed(2) }/ m3</p>
+                     </div>
+
+                     <div className={ styles.column }>
+                        <div className={ styles.column_title }>
+                           <h1>Custo</h1>
+                        </div>
+                        <hr />
+
+                        <p className={ styles.values }>R$ { (tariffs.energy_tariff * monthConsList[currentIndex].energy_kwh).toFixed(2) }</p>
+                        <p className={ styles.values }>R$ { (tariffs.water_tariff * monthConsList[currentIndex].water_m3).toFixed(2) }</p>
+                        <p className={ styles.values }>R$ { (tariffs.gas_tariff * monthConsList[currentIndex].gas_m3).toFixed(2) }</p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            { /*
             {
                changeMonthCons ? (
                   <div className={ styles.data_container }>
@@ -500,6 +766,7 @@ const MonthlyConsumption = () => {
                   </div>
                )
             }            
+            */ }
          </div>
       </div>
    );
