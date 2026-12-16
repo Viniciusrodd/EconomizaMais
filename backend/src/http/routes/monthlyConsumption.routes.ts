@@ -30,6 +30,13 @@ monthConsRoutes.get(
    '/monthly-consumption',
    monthlyConsumptionController.getMonthCons
 );
+
+
+// get monthlyConsumption by id - GET
+monthConsRoutes.get(
+   '/monthly-consumption/:id',
+   monthlyConsumptionController.getMonthConsById
+);
    
    
 // update monthlyConsumption - PUT

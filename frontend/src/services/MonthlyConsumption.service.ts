@@ -42,10 +42,27 @@ class MonthlyConsumptionService {
    };
 
 
-   // get monthly consumption
+   // get monthly consumptions
    public async getMonthConsService(): Promise<iApiResponse<MonthlyConsumptionResponseDTO[]>> {
       try{
          const res = await axios.get(monthConsRoutes);
+         return res.data;
+      }
+      catch(error){
+         if(axios.isAxiosError(error)){
+            throw error.response?.data?.data || error.response?.data?.message;
+         }
+         throw error;
+      }
+   };
+
+
+   // get monthly consumption by id
+   public async getMonthConsByIdService(
+      id: string
+   ): Promise<iApiResponse<MonthlyConsumptionResponseDTO>> {
+      try{
+         const res = await axios.get(`${monthConsRoutes}/${id}`);
          return res.data;
       }
       catch(error){

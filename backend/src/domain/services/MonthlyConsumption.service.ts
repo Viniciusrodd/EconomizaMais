@@ -55,12 +55,24 @@ class MonthlyConsumptionService {
    };
 
 
-   // get monthlyConsumption - public
+   // get monthlyConsumptions - public
    public async getMonthConsService(): Promise<MonthlyConsumptionResponseDTO[]> {
       // get monthlyConsumption
       const monthlyConsumptions = await models.MonthlyConsumptionModel.findAll();
 
       return monthlyConsumptions;
+   };
+
+
+   // get monthlyConsumption - public
+   public async getMonthConsByIdService(
+      id: string
+   ): Promise<MonthlyConsumptionResponseDTO> {
+      // get monthlyConsumption
+      const monthlyConsumption = await models.MonthlyConsumptionModel.findByPk(id);
+      if(!monthlyConsumption) throw new Error('Mês de consumo não encontrado');
+
+      return monthlyConsumption;
    };
    
    

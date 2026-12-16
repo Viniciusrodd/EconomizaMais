@@ -63,8 +63,36 @@ class MonthlyConsumptionController {
 
          return res.status(200).json({
             success: true,
-            message: '✔️ Monthly Consumption get successfully',
+            message: '✔️ Monthly Consumptions get successfully',
             data: monthlyConsumptions
+         });
+      }
+      catch(error){
+         console.error('❌ Internal server error at Get Monthly Consumptions: ', error);
+         return res.status(500).json({
+            success: false,
+            message: '❌ Internal server error at Get Monthly Consumptions',
+            data: getErrorMessage(error)
+         });
+      }
+   };
+
+   // get monthlyConsumption by id
+   public async getMonthConsById(
+      req: Request<{id: string}, {}, {}>,
+      res: Response<iApiResponse>
+   ): Promise<Response> {
+      try{
+         // id params
+         const { id } = req.params;
+
+         // get monthlyConsumption - service
+         const monthlyConsumption: MonthlyConsumptionResponseDTO = await monthlyConsumptionService.getMonthConsByIdService(id);
+
+         return res.status(200).json({
+            success: true,
+            message: '✔️ Monthly Consumption get successfully',
+            data: monthlyConsumption
          });
       }
       catch(error){
