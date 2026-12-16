@@ -1,0 +1,65 @@
+
+// imports
+import { useState, useEffect } from 'react';
+
+// import interfaces
+import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
+import type { iModal } from '@interfeces/frontend/Modal.interface';
+import type { iApiResponse } from '@interfeces/ApiResponse.interface';
+
+// import services
+import { tariffService } from '@services/Tariffs.service';
+
+
+const useTariffs = () => {
+   // hook states
+   const [ tariffs, setTariffs ] = useState<TariffResponseDTO>({
+      id: "", energy_tariff: 0, water_tariff: 0, gas_tariff: 0, 
+      created_at: new Date(), updated_at: new Date(),
+   });
+   const [ tariffsAdvice, setTariffsAdvice ] = useState<iModal>({
+      title: "", msg: "", btt1: false, btt2: false, display: false,
+      onClose: () => {}, modalEvent: () => {}
+   });
+
+
+   // clear modal
+   const clear_modal = () => {
+      setTariffsAdvice({
+         title: "", msg: "", btt1: false, btt2: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
+      });
+   };
+
+   
+   // get tariffs
+   useEffect(() => {
+      const fetchTariffs = async () => {
+         try {
+            const response: iApiResponse<TariffResponseDTO> = await tariffService.getTariffService();
+            if(!response.success || !response.data) throw new Error(response.errorMessage);
+   
+            // set tariffs
+            setTariffs(response.data);
+         }
+         catch (error) {
+            console.error('❌ Error at check tariffs: ', error);
+
+            setTariffsAdvice({
+               title: 'Espere ❕', 
+               msg: `${error}`, 
+               btt1: false, btt2: 'Voltar', 
+               display: true,
+               onClose: clear_modal,
+               modalEvent: () => {}
+            });
+         }
+      };
+      fetchTariffs();
+   }, []);
+
+
+   return { tariffs, tariffsAdvice };
+};
+
+export default useTariffs;
