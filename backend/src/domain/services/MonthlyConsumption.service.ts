@@ -38,9 +38,13 @@ class MonthlyConsumptionService {
       const user = await models.UserModel.findOne({
          attributes: ['id']
       });
-      if(!user){
-         throw new Error('Usuário não encontrado');
-      }
+      if(!user) throw new Error('Usuário não encontrado');
+
+      // month cons existence - check
+      const monthExist = await models.MonthlyConsumptionModel.findOne({
+         where: { month }
+      });
+      if(monthExist) throw new Error('Mês de consumo já registrado')
 
       // monthly consumption DB creation
       const monthlyConsumptions = await models.MonthlyConsumptionModel.create({

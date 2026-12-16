@@ -6,17 +6,17 @@ import styles from '@styles/pages/Register.module.css';
 // import images
 import desc_img from '@images/signin/desc_img.jpg';
 import welcome_img from '@images/signin/signin.png';
-import loading_img from '@images/utils/loading.png';
 
 // import hooks
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect, useContext } from 'react';
 
 // import interfaces
-import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
+import type { iModal } from '@interfeces/frontend/Modal.interface';
 
 // import components
 import Modal from '@components/Modal';
+import Loading from '@components/Loading';
 
 // import services
 import { userService } from '@services/User.service';
@@ -30,11 +30,10 @@ import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 const Register = () => {
    //// variables
    const navigate = useNavigate();
-   const [ modal_display, setModal_display ] = useState<boolean>(false);
-   const [ modal_title, setModal_title ] = useState<string>('');
-   const [ modal_msg, setModal_msg ] = useState<string>('');
-   const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
-   const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
+   const [ modal, setModal ] = useState<iModal>({
+      title: "", msg: "", btt1: false, btt2: false, display: false,
+      onClose: () => {}, modalEvent: () => {}
+   });
    const [ name, setName ] = useState<string>('');
    const [ residence_name, setResidence_name ] = useState<string>('');
    const [ number_of_residents, setNumber_of_residents ] = useState<string>('');
@@ -43,25 +42,13 @@ const Register = () => {
    const { setStatus, setAuthUser } = useContext(AuthUserContext);
 
 
-   //// functions
-
-
-   // modal config
-   const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
-      setModal_title(title ?? '');
-      setModal_msg(msg ?? '');
-      setmodal_btt(btt1 ?? false);
-      setModal_btt_2(btt2 ?? false);
-      setModal_display(display ?? false);
-   };   
-
-
    // close modal
    const closeModal = () =>{
-      modal_config({
-         title: '', msg: '', btt1: false, 
-         btt2: false, display: false
+      setModal({
+         title: "", msg: "", btt1: false, btt2: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
       });
+
       setLoading(false);
    };
 
@@ -70,9 +57,9 @@ const Register = () => {
    useEffect(() =>{
       if(redirect){
          const clearMessage = setTimeout(() =>{
-            modal_config({
-               title: '', msg: '', btt1: false, 
-               btt2: false, display: false
+            setModal({
+               title: "", msg: "", btt1: false, btt2: false, display: false,
+               onClose: () => {}, modalEvent: () => {}
             });
 
             navigate('/');       
@@ -103,10 +90,12 @@ const Register = () => {
          if (!response.success || !response.data) throw new Error(response.errorMessage);
 
          setLoading(false);
-         modal_config({
+         setModal({
             title: 'Sucesso ✔️', 
             msg: `Registro feito com sucesso \n você será redirecionado...`, 
-            btt1: false, btt2: false, display: true
+            btt1: false, btt2: false, 
+            display: true,
+            onClose: () => {}
          });
 
          // set auth user context
@@ -119,10 +108,13 @@ const Register = () => {
          console.error('❌ Error at sign in: ', error);
          setLoading(false);
 
-         modal_config({
+         setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
+            btt1: false, btt2: 'Tentar novamente', 
+            display: true,
+            onClose: () => {},
+            modalEvent: closeModal
          });
       }
    };
@@ -135,13 +127,14 @@ const Register = () => {
       <div className={ styles.container }>
          { /* modal */ }
          <Modal 
-            title={ modal_title }
-            msg={ modal_msg }
-            btt1={ modal_btt }
-            btt2={ modal_btt_2 }
-            display={ modal_display }
-            onClose={ closeModal }
-         />
+            title={ modal.title }
+            msg={ modal.msg }
+            btt1={ modal.btt1 }
+            btt2={ modal.btt2 }
+            display={ modal.display }
+            modalEvent={ modal.modalEvent }
+            onClose={ modal.onClose }
+         />   
 
          <div className={ styles.desc_img }>
             <img src={ desc_img } alt="money_img" />
@@ -192,16 +185,7 @@ const Register = () => {
             />
 
             { loading ? (
-               <>
-                  <img 
-                     src={ loading_img } 
-                     alt="loading_png"
-                     className='loading_img' 
-                  />
-                  <p className='loading_msg'>
-                     Carregando...
-                  </p>
-               </>
+               <Loading />
             ) : (
                <button type='submit'>
                   CADASTRAR

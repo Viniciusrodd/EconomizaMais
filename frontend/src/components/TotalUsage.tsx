@@ -14,8 +14,8 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
       if(energy === 0) return 0;
       else if(energy < 50) return 25;
       else if(energy < 150) return 55;
-      else if(energy < 350) return 65;
-      else return 69; // 69% must be the width limit in container
+      else if(energy < 350) return 60;
+      else return 64; // 69% must be the width limit in container
    }
 
    // water visual percent
@@ -23,8 +23,8 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
       if(water === 0) return 0;
       else if(water < 50) return 25;
       else if(water < 150) return 55;
-      else if(water < 300) return 65;
-      else return 69;
+      else if(water < 300) return 60;
+      else return 64;
    }
 
    // gas visual percent
@@ -32,8 +32,8 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
       if(gas === 0) return 0;
       else if(gas < 50) return 25;
       else if(gas < 150) return 55;
-      else if(gas < 300) return 65;
-      else return 69;
+      else if(gas < 300) return 60;
+      else return 64;
    }
 
 
@@ -48,7 +48,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
                   className={ `${styles.bar} ${styles.energy_bar}` }
                   style={{ width: `${energyVisualPercent()}%` }}
                ></div>
-               <p>{ energy } Kwh</p>
+               <p>{ energy.toFixed(2) } Kwh</p>
             </div>
 
             <div className={ `${styles.usage} ${styles.water}` }>
@@ -57,7 +57,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
                   className={ `${styles.bar} ${styles.water_bar}` }
                   style={{ width: `${waterVisualPercent()}%` }}
                ></div>
-               <p>{ water } m3</p>
+               <p>{ water.toFixed(2) } m3</p>
             </div>
 
             <div className={ `${styles.usage} ${styles.gas}` }>
@@ -66,7 +66,7 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
                   className={ `${styles.bar} ${styles.gas_bar}` }
                   style={{ width: `${gasVisualPercent()}%` }}
                ></div>
-               <p>{ gas } m3</p>
+               <p>{ gas.toFixed(2) } m3</p>
             </div>
          </div>
       </div>

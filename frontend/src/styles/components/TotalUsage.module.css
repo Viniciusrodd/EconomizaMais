@@ -37,7 +37,7 @@
 
          & p {
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14px;
          }
       }
       .usage:hover { transform: scale(1.01); }

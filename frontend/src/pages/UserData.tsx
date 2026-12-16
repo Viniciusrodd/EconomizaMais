@@ -16,7 +16,7 @@ import Modal from '@components/Modal';
 import Loading from '@components/Loading';
 
 // import interfaces
-import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
+import type { iModal } from '@interfeces/frontend/Modal.interface';
 import type { UpdateUserDTO } from '@DTOs/User.dtos';
 
 // import services
@@ -32,11 +32,10 @@ import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 const UserData = () => {
    // variables
    const navigate = useNavigate();
-   const [ modal_display, setModal_display ] = useState<boolean>(false);
-   const [ modal_title, setModal_title ] = useState<string>('');
-   const [ modal_msg, setModal_msg ] = useState<string>('');
-   const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
-   const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
+   const [ modal, setModal ] = useState<iModal>({
+      title: "", msg: "", btt1: false, btt2: false, display: false,
+      onClose: () => {}, modalEvent: () => {}
+   });
    const [ name, setName ] = useState<string>('');
    const [ residence_name, setResidence_name ] = useState<string>('');
    const [ number_of_residents, setNumber_of_residents ] = useState<number>(0);
@@ -44,22 +43,14 @@ const UserData = () => {
    const { setStatus, authUser, setAuthUser } = useContext(AuthUserContext);
 
 
-   // modal config
-   const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
-      setModal_title(title ?? '');
-      setModal_msg(msg ?? '');
-      setmodal_btt(btt1 ?? false);
-      setModal_btt_2(btt2 ?? false);
-      setModal_display(display ?? false);
-   };   
-
    // close modal
    const closeModal = () =>{
-      modal_config({
-         title: '', msg: '', btt1: false, 
-         btt2: false, display: false
+      setModal({
+         title: "", msg: "", btt1: false, btt2: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
       });
    };
+
 
    // edit user
    const editUser = async () => {
@@ -75,10 +66,12 @@ const UserData = () => {
          if(!response.success || !response.data) throw new Error(response.errorMessage);
          
          setLoading(false);
-         modal_config({
+         setModal({
             title: 'Sucesso ✔️', 
             msg: `Usuário atualizado com sucesso`, 
-            btt1: false, btt2: false, display: true
+            btt1: false, btt2: false, 
+            display: true,
+            onClose: () => {}
          });
 
          // refresh user data
@@ -93,20 +86,26 @@ const UserData = () => {
          console.error('❌ Error at update user: ', error);
          setLoading(false);
 
-         modal_config({
+         setModal({
             title: 'Erro ❌', 
             msg: `${error}`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
+            btt1: false, btt2: 'Tentar novamente', 
+            display: true,
+            onClose: closeModal
          });
       }
    };
 
+   
    // delete user confirmation
    const deleteConfirm = () => {
-      modal_config({
+      setModal({
          title: 'Espere ❕', 
          msg: `Tem certeza que deseja \n deletar o usuário ?`, 
-         btt1: 'Tenho certeza', btt2: 'Voltar', display: true
+         btt1: 'Tenho certeza', btt2: 'Voltar', 
+         display: true,
+         onClose: closeModal,
+         modalEvent: deleteUser
       });
    };
 
@@ -119,10 +118,12 @@ const UserData = () => {
          await userService.deleteUser();
 
          setLoading(false);
-         modal_config({
+         setModal({
             title: 'Sucesso ✔️', 
             msg: `Usuário deletado com sucesso`, 
-            btt1: false, btt2: false, display: true
+            btt1: false, btt2: false, 
+            display: true,
+            onClose: () => {}
          });
 
          
@@ -137,10 +138,12 @@ const UserData = () => {
          console.error('❌ Error at delete monthly consumption: ', error);
          setLoading(false);
 
-         modal_config({
+         setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
+            btt1: false, btt2: 'Tentar novamente', 
+            display: true,
+            onClose: closeModal
          });
       }
    };
@@ -153,13 +156,13 @@ const UserData = () => {
       <div className='container'>
          { /* modal */ }
          <Modal 
-            title={ modal_title }
-            msg={ modal_msg }
-            btt1={ modal_btt }
-            btt2={ modal_btt_2 }
-            display={ modal_display }
-            modalEvent={ deleteUser }
-            onClose={ closeModal }
+            title={ modal.title }
+            msg={ modal.msg }
+            btt1={ modal.btt1 }
+            btt2={ modal.btt2 }
+            display={ modal.display }
+            modalEvent={ modal.modalEvent }
+            onClose={ modal.onClose }
          />                     
          
          {/* navbar */}
@@ -219,64 +222,6 @@ const UserData = () => {
                      </div>
                   ) }
                </div>
-
-               { /*
-               <div className={ styles.data_register_container }>
-                  <form
-                     method="post"
-                     onSubmit={ editUser }
-                     className={ styles.form_without_instructions }
-                  >
-                     <h1>Dados do usuário</h1>
-                  
-                     <input 
-                        type="text" name="name" 
-                        placeholder={`Nome: ${ name }`}
-                        autoComplete='off'
-                        onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value) }
-                     />
-                     <input 
-                        type="text" name="residence_name"
-                        placeholder={`Nome de residência: ${ residence_name }`} 
-                        autoComplete='off' 
-                        onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setResidence_name(e.target.value) } 
-                     />
-                     <input 
-                        type="number" name="number_of_residents" 
-                        placeholder={`Número de residentes: ${ number_of_residents }`}                         
-                        autoComplete='off'
-                        onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setNumber_of_residents(Number(e.target.value)) } 
-                     />
-
-                     { loading ? (
-                        <>
-                           <img 
-                              src={ loading_img } 
-                              alt="loading_png"
-                              className='loading_img' 
-                           />
-                           <p className='loading_msg'>
-                              Carregando...
-                           </p>
-                        </>
-                     ) : (
-                        <>
-                           <button type='submit' className={ styles.btt_edit }>
-                              EDITAR
-                           </button>
-                           <div 
-                              className={ `${styles.data_delete} tooltip tooltip_btt` } 
-                              data-tooltip="Deletar"
-                              onClick={ deleteConfirm }
-                           >
-                              <img src={ delete_img } alt="delete_img" />
-                           </div>
-                        </>
-                     ) }
-
-                  </form>
-               </div>
-               */ }
             </div>
          </div>
       </div>
