@@ -18,7 +18,7 @@ const useMonthConsumptions = () => {
       gas_m3: 0, created_at: new Date(), updated_at: new Date(),
    }]);
    const [ monthConsAdvice, setMonthConsAdvice ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
 
@@ -26,7 +26,7 @@ const useMonthConsumptions = () => {
    // clear modal
    const clear_modal = () => {
       setMonthConsAdvice({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
    };
@@ -55,10 +55,9 @@ const useMonthConsumptions = () => {
             setMonthConsAdvice({
                title: 'Espere ❕', 
                msg: `${ error }`, 
-               btt1: false, btt2: 'Tentar novamente', 
+               bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal,
-               modalEvent: () => {}
+               onClose: clear_modal
             });
          }
       };

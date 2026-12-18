@@ -205,17 +205,17 @@ const MonthlyConsumption = () => {
                      <Loading />
                   ) : (
                      <div className={ styles.buttons }>
-                        <button className={ styles.create } onClick={ () => navigate('/consumosMensais/criacao') }>
+                        <button type='button' className={ styles.create } onClick={ () => navigate('/consumosMensais/criacao') }>
                            <span className="material-symbols-outlined">add</span>
                            Criar consumo
                         </button>
 
-                        <button className={ styles.edit } onClick={ () => navigate(`/consumosMensais/edicao/${monthConsList[currentIndex].id}`) }>
+                        <button type='button' className={ styles.edit } onClick={ () => navigate(`/consumosMensais/edicao/${monthConsList[currentIndex].id}`) }>
                            <span className="material-symbols-outlined">edit_square</span>
                            Editar consumo
                         </button>
                         
-                        <button className={ styles.delete } onClick={ () => deleteConfirm(monthConsList[currentIndex].id) }>
+                        <button type='button' className={ styles.delete } onClick={ () => deleteConfirm(monthConsList[currentIndex].id) }>
                            <span className="material-symbols-outlined">delete</span>
                            Excluir consumo
                         </button>

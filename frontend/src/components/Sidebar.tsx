@@ -28,42 +28,20 @@ const Sidebar = () => {
             Dashboard
          </button>
 
+         <hr className={ styles.sidebar_hr } />
+
          <button 
             type='button'
             onClick={ () => navigate('/consumosMensais') }
-            className={ location.pathname === '/consumosMensais' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
+            className={ 
+               location.pathname === '/consumosMensais' || location.pathname === '/consumosMensais/criacao' || location.pathname.includes('/consumosMensais/edicao')
+               ? `${styles.sidebar_button} ${styles.active}` 
+               : styles.sidebar_button 
+            }
          >
             <span className="material-symbols-outlined">calendar_month</span>
             Meses de consumo
          </button>
-
-         <hr className={ styles.sidebar_hr } />
-
-         <button 
-            type='button'
-            className={ styles.sidebar_button }
-         >
-            <span className="material-symbols-outlined">bolt</span>
-            Eletricidade
-         </button>
-
-         <button 
-            type='button'
-            className={ styles.sidebar_button }
-         >
-            <span className="material-symbols-outlined">water_drop</span>
-            Água
-         </button>
-
-         <button 
-            type='button'
-            className={ styles.sidebar_button }
-         >
-            <span className="material-symbols-outlined">propane_tank</span>
-            Gás
-         </button>
-
-         <hr className={ styles.sidebar_hr } />
 
          <button
             type='button' 
@@ -81,6 +59,17 @@ const Sidebar = () => {
          >
             <span className="material-symbols-outlined">globe</span>
             Sustentabilidade
+         </button>
+
+         <hr className={ styles.sidebar_hr } />
+
+         <button
+            type='button' 
+            onClick={ () => navigate('/historico') }
+            className={ location.pathname === '/historico' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
+         >
+            <span className="material-symbols-outlined">download</span>
+            Histórico
          </button>
       </div>
    );

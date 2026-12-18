@@ -70,15 +70,15 @@
          width: 30px;
          border-radius: 100%;
          background-color: transparent;
-      }
-
-      & span {
-         cursor: pointer;
-         font-size: 35px;
-         transition: transform ease-in-out 0.2s;
-      }
-      & span:hover {
-         transform: scale(1.05);
+         
+         & span {
+            cursor: pointer;
+            font-size: 35px;
+            transition: transform ease-in-out 0.2s;
+         }
+         & span:hover {
+            transform: scale(1.05);
+         }
       }
    }
 

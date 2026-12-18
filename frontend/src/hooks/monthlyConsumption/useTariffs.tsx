@@ -18,7 +18,7 @@ const useTariffs = () => {
       created_at: new Date(), updated_at: new Date(),
    });
    const [ tariffsAdvice, setTariffsAdvice ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
 
@@ -26,7 +26,7 @@ const useTariffs = () => {
    // clear modal
    const clear_modal = () => {
       setTariffsAdvice({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
    };
@@ -48,10 +48,9 @@ const useTariffs = () => {
             setTariffsAdvice({
                title: 'Espere ❕', 
                msg: `${error}`, 
-               btt1: false, btt2: 'Voltar', 
+               bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal,
-               modalEvent: () => {}
+               onClose: clear_modal
             });
          }
       };

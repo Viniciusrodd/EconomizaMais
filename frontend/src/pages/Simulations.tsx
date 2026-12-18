@@ -1,14 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
-// import css
-import styles from '@styles/pages/BaseDatas.module.css';
+// imports
+import { useState, useEffect, /*useContext*/ } from 'react';
 
-// import images
-import leftArrow_img from '@images/utils/left_arrow.png';
-import rightArrow_img from '@images/utils/right_arrow.png';
-import goback_img from '@images/utils/back.png';
-import delete_img from '@images/utils/delete.png';
-import loading_img from '@images/utils/loading.png';
+// import css
+import styles from '@styles/pages/simulations/Simulations.module.css';
 
 // import components
 import Navbar from '@components/Navbar';
@@ -17,54 +13,67 @@ import Modal from '@components/Modal';
 import DonutChart from '@components/DonutChart';
 
 // import interfaces
-import type { iModalConfig } from '@interfeces/frontend/Modal.interface';
-import type { 
-   SimulationResponseDTO,
-   targetType
-} from '@DTOs/Simulations.dtos';
-
-// import hooks
-import { useState, useEffect, useContext } from 'react';
+import type { iModal } from '@interfeces/frontend/Modal.interface';
+import type { SimulationResponseDTO, targetType } from '@DTOs/Simulations.dtos';
 
 // import services
 import { simulationsService } from '@services/Simulations.service';
 
 // import context
-import { LoadingContext } from '@contexts/Loading/Loading.context';
-
+//import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 // utils
-type ButtonType = 'energy' | 'water' | 'gas' | 'all' | null;
+//type ButtonType = 'energy' | 'water' | 'gas' | 'all' | null;
 
 
 
 // simulations
 const Simulations = () => {
-   //// variables
-   const [ modal_display, setModal_display ] = useState<boolean>(false);
-   const [ modal_title, setModal_title ] = useState<string>('');
-   const [ modal_msg, setModal_msg ] = useState<string>('');
-   const [ modal_btt, setmodal_btt ] = useState<boolean | string>(false);
-   const [ modal_btt_2, setModal_btt_2 ] = useState<boolean | string>(false);
-   const [ isSimulation, setIsSimulation ] = useState<boolean>(false);
-   const [ changeSimulation, setChangeSimulation ] = useState<boolean>(false);
-   const [ simulationsList, setSimulationsList ] = useState<SimulationResponseDTO[]>([]);
+   // variables
+   //const [ isSimulation, setIsSimulation ] = useState<boolean>(false);
+   //const [ changeSimulation, setChangeSimulation ] = useState<boolean>(false);
+   const [ targetTypeButton, setTargetTypeButton ] = useState<targetType>('all');
+   const simulationEmpty: SimulationResponseDTO = {
+      id: '', target_type: targetTypeButton, reduction_percent: 0, monthly_saving: 0, 
+      annual_saving: 0, environmental_impact: 0, feedback: '', created_at: new Date()
+   }
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   const currentSimulation = simulationsList[currentIndex] ?? null;
-   const [ simulationID, setSimulationID ] = useState<string>('');
-   const [ selectedButton, setSelectedButton ] = useState<ButtonType>('energy');
-   const [ hasAnySimulation, setHasAnySimulation ] = useState<boolean>(false);
-   const [ target_type, setTargetType ] = useState<targetType>('all');
-   const [ reduction_percent, setReductionPercent ] = useState<number>(0);
+   const [ simulationsList, setSimulationsList ] = useState<SimulationResponseDTO[]>([simulationEmpty]);
+   const [ simulationsFilteredList, setSimulationsFilteredList ] = useState<SimulationResponseDTO[]>([simulationEmpty]);
+   //const [ currentIndex, setCurrentIndex ] = useState<number>(0);
+   //const currentSimulation = simulationsList[currentIndex] ?? null;
+   //const [ simulationID, setSimulationID ] = useState<string>('');
+   //const [ hasAnySimulation, setHasAnySimulation ] = useState<boolean>(false);
+   //const [ target_type, setTargetType ] = useState<targetType>('all');
+   //const [ reduction_percent, setReductionPercent ] = useState<number>(0);
+   const [ modal, setModal ] = useState<iModal>({
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+      onClose: () => {}, modalEvent: () => {}
+   });
+
+   // context
+   //const { loading setLoading } = useContext(LoadingContext);
 
 
-   //// context
-   const { loading, setLoading } = useContext(LoadingContext);
+   // modal advice
+   const modalAdvice: iModal = 
+      modal.display ? modal :
+      {
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
+      };
 
-
-   //// functions
    
+   // close modal
+   const closeModal = () =>{
+      setModal({
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
+      });
+   };
+
    
+   /*
    // modal config
    const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
       setModal_title(title ?? '');
@@ -81,71 +90,98 @@ const Simulations = () => {
          btt2: false, display: false
       });
    };
+   */
 
-   // fetch simulations - get
-   const fetchSimulations = async () => {
-      setLoading(true);
-
-      const response = await simulationsService.getSimulationService();
-
-      // if exist any simulation - global
-      const hasAny = response.data! && response.data.length > 0;
-      setHasAnySimulation(hasAny);
-
-      // if there's no simulations
-      if(!hasAny){
-         setSimulationsList([]);
-         setCurrentIndex(0);
-         setIsSimulation(false);
-         setChangeSimulation(true);
-         setLoading(false);
-         return;
-      }
-
-      // if exist some simulation
-      setIsSimulation(true);
-      setChangeSimulation(false);
-      setLoading(false);
-
-      // filter simulation
-      const filtered = selectedButton ? response.data!.filter(s => s.target_type === selectedButton) : response.data;
-      if(!filtered || filtered.length === 0){
-         setSimulationsList([]);
-         setCurrentIndex(0);
-         return;
-      }
-      
-      setSimulationsList(filtered);
-      setCurrentIndex(0);
-      setIsSimulation(true);
-      setChangeSimulation(false);
-   };
-
-   // filter simulations
-   useEffect(() => {
-      const filterSimulations = async () => {
-         await fetchSimulations();
-      };
-      filterSimulations();
-      setCurrentIndex(0);
-   }, [selectedButton]);
 
    // check simulations - get
    useEffect(() => {
       const getSimulations = async () => {
          try{
-            await fetchSimulations();
+            const response = await simulationsService.getSimulationService();
+            if (!response.success || !response.data) throw new Error(response.errorMessage);
+            if (response.data.length == 0) return;
+
+            /*
+            // if exist any simulation - global
+            const hasAny = response.data! && response.data.length > 0;
+            setHasAnySimulation(hasAny);
+
+            // if there's no simulations
+            if(!hasAny){
+               setSimulationsList([]);
+               setCurrentIndex(0);
+               setIsSimulation(false);
+               setChangeSimulation(true);
+               setLoading(false);
+               return;
+            }
+
+            // if exist some simulation
+            setIsSimulation(true);
+            setChangeSimulation(false);
+            setLoading(false);
+
+            
+            setSimulationsList(filtered);
+            setCurrentIndex(0);
+            setIsSimulation(true);
+            setChangeSimulation(false);
+            */
+
+            setSimulationsList(response.data);
+
+            /*
+            // filter simulation
+            const filtered = response.data.filter(s => s.target_type === targetTypeSelected);
+            if(!filtered || filtered.length === 0) return;
+           
+            setSimulationsFilteredList(filtered);
+            */   
          }
          catch(error){
             console.error('❌ Error at check simulations: ', error);
-            
-            setIsSimulation(false);
-            setChangeSimulation(true);
+
+            setModal({
+               title: 'Espere ❕', 
+               msg: `${error}`, 
+               bttClose: 'Tentar novamente', bttEvent: false, 
+               display: true,
+               onClose: closeModal
+            });
          }
       };
       getSimulations();
    }, []);
 
+
+   // target type select change - check
+   useEffect(() => {
+      let simulations: SimulationResponseDTO[];
+      setCurrentIndex(0);
+      
+      if (targetTypeButton === 'energy') {
+         simulations = simulationsList.filter(s => s.target_type == 'energy');
+         setSimulationsFilteredList(simulations.length > 0 ? simulations : [simulationEmpty]);
+      };
+
+      if (targetTypeButton === 'water') {
+         simulations = simulationsList.filter(s => s.target_type == 'water');
+         setSimulationsFilteredList(simulations.length > 0 ? simulations : [simulationEmpty]);
+      }
+      
+      if (targetTypeButton === 'gas') {
+         simulations = simulationsList.filter(s => s.target_type == 'gas');
+         setSimulationsFilteredList(simulations.length > 0 ? simulations : [simulationEmpty]);
+      }
+      
+      if (targetTypeButton === 'all') {
+         simulations = simulationsList.filter(s => s.target_type == 'all');
+         setSimulationsFilteredList(simulations.length > 0 ? simulations : [simulationEmpty]);
+      }
+   }, [targetTypeButton, setTargetTypeButton, simulationsList, setSimulationsList]);
+
+
+   /*
    // create simulation
    const createSimulation = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -190,17 +226,22 @@ const Simulations = () => {
          setLoading(false);
       }
    };
+   */
+
 
    // prev simulation
    const goPrev = () => {
-      if(currentIndex > 0) setCurrentIndex(prev => prev - 1);
+      if(simulationsFilteredList.length > 0 && currentIndex > 0) setCurrentIndex(prev => prev - 1);
    };
+
 
    // next simulation
    const goNext = () => {
-      if(currentIndex < simulationsList.length - 1) setCurrentIndex(prev => prev + 1);
+      if(simulationsFilteredList.length > 0 && currentIndex < simulationsFilteredList.length - 1) setCurrentIndex(prev => prev + 1);
    };
 
+
+   /*
    // delete simulation confirmation
    const deleteConfirm = (id: string) => {
       setSimulationID(id);
@@ -211,6 +252,7 @@ const Simulations = () => {
          btt1: 'Tenho certeza', btt2: 'Voltar', display: true
       });
    };
+
 
    // delete simulation
    const deleteSimulation = async () => {
@@ -245,7 +287,10 @@ const Simulations = () => {
          setLoading(false);
       }
    };
+   */
 
+
+   /*
    // consume check
    const consumeCheck = () => {
       return selectedButton == 'energy' ? 'energia' 
@@ -253,6 +298,16 @@ const Simulations = () => {
       : selectedButton == 'gas' ? 'gás' 
       : selectedButton == 'all' ? 'todas as contas' 
       : 'sem conta'
+   };
+   */
+
+
+   const targetTypeCheck = (targetType: targetType): string => {
+      if (targetType == 'energy') return 'energia';
+      if (targetType == 'water') return 'água';
+      if (targetType == 'gas') return 'gás';
+      if (targetType == 'all') return 'todas';
+      else return '';
    };
 
 
@@ -262,15 +317,17 @@ const Simulations = () => {
    return (
       <div className='container'>
          { /* modal */ }
-         <Modal 
-            title={ modal_title }
-            msg={ modal_msg }
-            btt1={ modal_btt }
-            btt2={ modal_btt_2 }
-            display={ modal_display }
-            onClose={ closeModal }
-            modalEvent={ deleteSimulation }
-         />   
+         { modalAdvice && (
+            <Modal 
+               title={ modalAdvice.title }
+               msg={ modalAdvice.msg }
+               bttClose={ modalAdvice.bttClose }
+               bttEvent={ modalAdvice.bttEvent }
+               display={ modalAdvice.display }
+               onClose={ modalAdvice.onClose }
+               modalEvent={ modalAdvice.modalEvent }
+            />
+         )} 
 
          {/* navbar */}
          <Navbar />
@@ -278,190 +335,126 @@ const Simulations = () => {
          <div className='homepage'>
             {/* sidebar */}
             <Sidebar />
-            
-            {
-               changeSimulation || !hasAnySimulation ? (
-                  <div className={ styles.data_container }>
-                     <div className={ styles.data_register_container }>
-                        <form
-                           method="post"
-                           onSubmit={ createSimulation }
-                        >
-                           <h1>Crie uma simulação</h1>
-                        
-                           <input
-                              type="number" name="reduction_percent"
-                              placeholder='Porcentagem de redução (ex: 10%)'
-                              autoComplete='off'
-                              min="1" max="100"
-                              onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setReductionPercent(Number(e.target.value)) }
-                           />
 
-                           <select 
-                              title='target_type'
-                              name='target_type'
-                              onChange={ (e: React.ChangeEvent<HTMLSelectElement>) => setTargetType(e.target.value as targetType) }
-                           >
-                              <option value="">Selecione um tipo de conta</option>
-                              <option value="energy">Energia</option>
-                              <option value="water">Água</option>
-                              <option value="gas">Gás</option>
-                              <option value="all">Todos</option>
-                           </select>
+            <div className={ styles.data_container }>
+               <div className={ styles.simulations_header }>
+                  <span className={ `${styles.symbol} material-symbols-outlined` }>
+                     insert_chart
+                  </span>
 
-                           { loading ? (
-                              <>
-                                 <img 
-                                    src={ loading_img } 
-                                    alt="loading_png"
-                                    className='loading_img' 
-                                 />
-                                 <p className='loading_msg'>
-                                    Carregando...
-                                 </p>
-                              </>
-                           ) : (
-                              <button type='submit'>
-                                 ENVIAR
-                              </button>
-                           )}
-                        </form>
-
-                        <div className={ styles.instructions }>
-                           <h1>Regra para criar uma simulação: </h1>
-                           
-                           <ul>
-                              <li>. Escolha uma porcentagem de redução: (Ex: 10%)</li>
-                              <li>. Selecione um tipo de conta: (Energia, água, gás ou todas)</li>
-                              <li>. Não é permitido repetir simulações já existentes (ex: 10% de redução sobre energia)</li>
-                           </ul>
-                        </div>
-                     </div>
-
-                     { isSimulation && (
-                        <div 
-                           className={ styles.goBack }
-                           onClick={ () => setChangeSimulation(false) }
-                        >
-                           <img src={ goback_img } alt="goback_img" />
-                           <h2>Voltar</h2>                        
-                        </div>
-                     ) }
+                  <div className={ styles.title }>
+                     <h1>Simulações de economia</h1>
+                     <p>Simule reduções de consumo e veja o impacto financeiro e ambiental</p>
                   </div>
-               ) : (
-                  <div className={ styles.data_container }>
-                     <div className={ styles.btts_container_2 }>
-                        <button
-                           type='button'
-                           onClick={ () => setChangeSimulation(true) }
-                           className={ styles.create_btt }
-                        >
-                           CRIAR SIMULAÇÃO
-                        </button>
-                      
-                        <div className={ styles.buttons }>
-                           <button 
-                              type='button'
-                              onClick={() => setSelectedButton(selectedButton === 'energy' ? null : 'energy')} 
-                              className={selectedButton === 'energy' ? styles.btt_clicked : ''}
-                           >
-                              ENERGIA
-                           </button>
-                           <button 
-                              type='button'
-                              onClick={() => setSelectedButton(selectedButton === 'water' ? null : 'water')} 
-                              className={selectedButton === 'water' ? styles.btt_clicked : ''}
-                           >
-                              ÁGUA
-                           </button>
-                           <button 
-                              type='button'
-                              onClick={() => setSelectedButton(selectedButton === 'gas' ? null : 'gas')} 
-                              className={selectedButton === 'gas' ? styles.btt_clicked : ''}
-                           >
-                              GÁS
-                           </button>
-                           <button 
-                              type='button'
-                              onClick={() => setSelectedButton(selectedButton === 'all' ? null : 'all')} 
-                              className={selectedButton === 'all' ? styles.btt_clicked : ''}
-                           >
-                              TODOS
-                           </button>
-                        </div>
-                     </div>
 
-                     <div className={ styles.data }>
-                        <div className={ styles.data_navigate }>
-                           { simulationsList.length > 1 && (
-                              <span className="tooltip tooltip_btt" data-tooltip="Anterior" onClick={goPrev}>
-                                 <img
-                                    src={ leftArrow_img }
-                                    alt="left_arrow"
-                                 />
-                              </span>
-                           ) }
-                           
-                           <h1>
-                              Simulação sobre { (currentSimulation?.reduction_percent ?? 0) }% 
-                              de redução no consumo de { consumeCheck() }
-                           </h1>
-                           
-                           { simulationsList.length > 1 && (
-                              <span className="tooltip tooltip_btt" data-tooltip="Próximo" onClick={ goNext }>
-                                 <img
-                                    src={ rightArrow_img }
-                                    alt="right_arrow"
-                                 />
-                              </span>
-                           ) }
-                        </div>
+                  <button type='button'>
+                     <span className="material-symbols-outlined">add</span>
+                     Criar simulação
+                  </button>
+               </div>  
 
-                        <div className={ styles.data_registers_2 }>
-                           <div className="chart-wrapper">
-                              <DonutChart 
-                                 key={ currentSimulation?.id ?? 'no-simulation' }
-                                 percent={ (currentSimulation?.reduction_percent ?? 0) }
-                              />
+               <div className={ styles.options }>
+                  <button 
+                     onClick={ () => setTargetTypeButton('all') }
+                     className={ targetTypeButton == 'all' ? styles.active : '' }
+                  >
+                     <span className="material-symbols-outlined">clear_all</span>
+                     Todos
+                  </button>
 
-                              <div className="legend">
-                                 <div>
-                                    <span className="color reduction" /> 
-                                    Redução de: { (currentSimulation?.reduction_percent ?? 0) }%
-                                 </div>
-                                 <div>
-                                    <span className="color annual" /> 
-                                    Economia anual: R${ (currentSimulation?.annual_saving ?? 0).toFixed(2) }
-                                 </div>
-                                 <div>
-                                    <span className="color month" /> 
-                                    Economia mensal: R${ (currentSimulation?.monthly_saving ?? 0).toFixed(2) }
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
+                  <button 
+                     onClick={ () => setTargetTypeButton('energy') }
+                     className={ targetTypeButton == 'energy' ? styles.active : '' }
+                  >
+                     <span className="material-symbols-outlined">bolt</span>
+                     Energia
+                  </button>
 
-                        <div className={ styles.desc }>
-                           <p>{ (currentSimulation?.feedback ?? '') }</p>
-                        </div>
+                  <button 
+                     onClick={ () => setTargetTypeButton('water') }
+                     className={ targetTypeButton == 'water' ? styles.active : '' }
+                  >
+                     <span className="material-symbols-outlined">water_drop</span>
+                     Água
+                  </button>
 
-                        { simulationsList.length > 0 && (
-                           <div 
-                              className={ `${styles.data_delete} tooltip tooltip_btt` }
-                              data-tooltip="Deletar"
-                              onClick={ () => deleteConfirm(currentSimulation?.id) }
-                           >
-                              <img src={ delete_img } alt="delete_img" />
-                           </div>
-                        ) }
-                     </div>
+                  <button 
+                     onClick={ () => setTargetTypeButton('gas') }
+                     className={ targetTypeButton == 'gas' ? styles.active : '' }
+                  >
+                     <span className="material-symbols-outlined">propane_tank</span>
+                     Gás
+                  </button>
+               </div>
 
-                     <p className='advice'>
-                        *As recomendações da IA são estimativas educativas, não substituem orientação técnica.
-                     </p>
+               <div className={ styles.simulations_container }>
+                  <div className={ styles.simulations }>
+                     <button type='button' onClick={ goPrev }>
+                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
+                           arrow_circle_left
+                        </span>
+                     </button>
+
+                     <h1>
+                        Simulação sobre { simulationsFilteredList[currentIndex].reduction_percent }% 
+                        de redução no consumo de { targetTypeCheck(simulationsFilteredList[currentIndex].target_type) }
+                     </h1>
+
+                     <button type='button' onClick={ goNext }>
+                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
+                           arrow_circle_right
+                        </span>
+                     </button>
                   </div>
-               )
-            }
+
+                  <div className={ styles.chart_wrapper }>
+                     <DonutChart
+                        percent={ simulationsFilteredList[currentIndex].reduction_percent }
+                     />
+
+                     <div className={ styles.legend }>
+                        <div>
+                           <span className={`material-symbols-outlined ${styles.reduction}`}>trending_down</span>
+                           <p>Redução de: { simulationsFilteredList[currentIndex].reduction_percent }%</p>
+                        </div>
+                        <div>
+                           <span className={`material-symbols-outlined ${styles.annual_economy}`}>calendar_month</span>
+                           <p>Economia anual: R$ { simulationsFilteredList[currentIndex].annual_saving }</p>
+                        </div>
+                        <div>
+                           <span className={`material-symbols-outlined ${styles.month_economy}`}>calendar_month</span>
+                           <p>Economia mensal: R$ { simulationsFilteredList[currentIndex].monthly_saving }</p>
+                        </div>
+                        <div>
+                           <span className={`material-symbols-outlined ${
+                              targetTypeButton == 'energy' 
+                              ? styles.energy : targetTypeButton == 'water'
+                              ? styles.water : targetTypeButton == 'gas'
+                              ? styles.gas :
+                              styles.all 
+                           }`}>
+                              {
+                                 targetTypeButton == 'energy' 
+                                 ? 'bolt' : targetTypeButton == 'water'
+                                 ? 'water_drop' : targetTypeButton == 'gas'
+                                 ? 'propane_tank' :
+                                 'clear_all'
+                              }
+                           </span>
+                           <p>Impacto estimado: -{ simulationsFilteredList[currentIndex].environmental_impact }kg CO₂ /{ 
+                              targetTypeButton == 'energy' 
+                              ? 'Kwh' : targetTypeButton == 'water' || targetTypeButton == 'gas'
+                              ? 'm3' : 'Kwh e m3' 
+                           }</p>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div className={ styles.feedback }>
+                     <p>{ simulationsFilteredList[currentIndex].feedback }</p>
+                  </div>
+               </div>
+            </div>
          </div>
       </div>   
    );
