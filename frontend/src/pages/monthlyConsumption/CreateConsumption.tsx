@@ -27,7 +27,7 @@ const CreateConsumption = () => {
    // variables
    const navigate = useNavigate();
    const [ modal, setModal ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
    const [ monthConsumption, setMonthConsumption ] = useState<CreateMonthlyConsumptionDTO>({
@@ -42,7 +42,7 @@ const CreateConsumption = () => {
    // close modal
    const closeModal = () =>{
       setModal({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
    };
@@ -61,7 +61,7 @@ const CreateConsumption = () => {
          setModal({
             title: 'Sucesso ✔️', 
             msg: `Mês de consumo registrado com sucesso`, 
-            btt1: false, btt2: false, 
+            bttClose: false, bttEvent: false, 
             display: true,
             onClose: () => {}
          });
@@ -83,7 +83,7 @@ const CreateConsumption = () => {
                monthConsumption.gas_m3 > 999 
                ? `Valor do mês de consumo muito alto` 
                : `${error}`,  
-            btt1: false, btt2: 'Tentar novamente', 
+            bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
             onClose: closeModal
          });
@@ -100,8 +100,8 @@ const CreateConsumption = () => {
          <Modal 
             title={ modal.title }
             msg={ modal.msg }
-            btt1={ modal.btt1 }
-            btt2={ modal.btt2 }
+            bttClose={ modal.bttClose }
+            bttEvent={ modal.bttEvent }
             display={ modal.display }
             modalEvent={ modal.modalEvent }
             onClose={ modal.onClose }

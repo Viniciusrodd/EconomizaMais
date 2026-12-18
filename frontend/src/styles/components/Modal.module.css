@@ -68,18 +68,16 @@
 .modal_button {
    background-color: #3498db;
    color: #fff;
-   padding: 10px 20px;
+   height: 45px;
+   width: 11vw;
    border: none;
    border-radius: 5px;
    cursor: pointer;
    font-size: 16px;
    margin-top: 20px;
-   transition: background-color 0.3s;
-   margin-right: 10px;
    text-transform: none;
    font-weight: 500;
 }
-
 .modal_button:hover {
    background-color: #2980b9;
 }
@@ -87,17 +85,17 @@
 .close_modal_button {
    background-color: #db3434;
    color: #fff;
-   padding: 10px 20px;
+   height: 45px;
+   width: 11vw;
    border: none;
    border-radius: 5px;
    cursor: pointer;
    font-size: 17px;
    margin-top: 20px;
-   transition: background-color 0.3s;
+   margin-right: 10px;
    text-transform: none;
    font-weight: 500;
 }
-
 .close_modal_button:hover {
    background-color: #b92929;
 }

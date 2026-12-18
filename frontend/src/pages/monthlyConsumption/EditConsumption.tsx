@@ -34,7 +34,7 @@ const EditConsumption = () => {
       energy_kwh: 0, water_m3: 0, gas_m3: 0
    });
    const [ modal, setModal ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
    
@@ -53,7 +53,7 @@ const EditConsumption = () => {
       monthConsAdvice.display ? monthConsAdvice :
       modal.display ? modal :
       {
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       };
 
@@ -61,7 +61,7 @@ const EditConsumption = () => {
    // close modal
    const closeModal = () =>{
       setModal({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
    };
@@ -86,7 +86,7 @@ const EditConsumption = () => {
          setModal({
             title: 'Sucesso ✔️', 
             msg: `Mês de consumo atualizado com sucesso`, 
-            btt1: false, btt2: false, 
+            bttClose: false, bttEvent: false, 
             display: true,
             onClose: () => {}
          });
@@ -108,7 +108,7 @@ const EditConsumption = () => {
                updateMonthCons.gas_m3 !== undefined && updateMonthCons.gas_m3 > 999 
                ? `Valor do mês de consumo muito alto` 
                : `${error}`, 
-            btt1: false, btt2: 'Tentar novamente', 
+            bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
             onClose: closeModal
          });
@@ -126,8 +126,8 @@ const EditConsumption = () => {
             <Modal 
                title={ modalAdvice.title }
                msg={ modalAdvice.msg }
-               btt1={ modalAdvice.btt1 }
-               btt2={ modalAdvice.btt2 }
+               bttClose={ modalAdvice.bttClose }
+               bttEvent={ modalAdvice.bttEvent }
                display={ modalAdvice.display }
                onClose={ modalAdvice.onClose }
                modalEvent={ modalAdvice.modalEvent }

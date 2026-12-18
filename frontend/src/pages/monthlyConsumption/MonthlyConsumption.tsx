@@ -1,6 +1,6 @@
 
 // imports
-import { useState } from 'react';
+import { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // import css
@@ -10,9 +10,16 @@ import styles from '@styles/pages/monthlyConsumption/MonthlyConsumption.module.c
 import Navbar from '@components/Navbar';
 import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
+import Loading from '@components/Loading';
 
 // import interfaces
 import type { iModal } from '@interfeces/frontend/Modal.interface';
+
+// import services
+import { monthlyConsumptionService } from '@services/MonthlyConsumption.service';
+
+// import contexts
+import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 // import hooks
 import useTariffs from '@hooks/monthlyConsumption/useTariffs';
@@ -24,7 +31,14 @@ const MonthlyConsumption = () => {
    // variables
    const navigate = useNavigate();
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   
+   const [ modal, setModal ] = useState<iModal>({
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+      onClose: () => {}, modalEvent: () => {}
+   });
+
+   // contexts
+   const { loading, setLoading } = useContext(LoadingContext);
+
    // hooks
    const { tariffs, tariffsAdvice } = useTariffs();
    const { monthConsList, monthConsAdvice } = useMonthConsumptions();
@@ -34,10 +48,20 @@ const MonthlyConsumption = () => {
    const modalAdvice: iModal = 
       tariffsAdvice.display ? tariffsAdvice :
       monthConsAdvice.display ? monthConsAdvice :
+      modal.display ? modal :
       {
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       };
+
+   
+   // close modal
+   const closeModal = () =>{
+      setModal({
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         onClose: () => {}, modalEvent: () => {}
+      });
+   };
 
 
    // prev month
@@ -45,60 +69,61 @@ const MonthlyConsumption = () => {
       if(currentIndex > 0) setCurrentIndex(prev => prev - 1);
    };
 
+
    // next month
    const goNext = () => {
       if(currentIndex < monthConsList.length - 1) setCurrentIndex(prev => prev + 1);
    };
 
-   /*
+
    // delete month cons confirmation
    const deleteConfirm = (id: string) => {
-      setMonthConsID(id);
-
-      modal_config({
+      setModal({
          title: 'Espere ❕', 
          msg: `Tem certeza que deseja \n deletar o mês de consumo ?`, 
-         btt1: 'Tenho certeza', btt2: 'Voltar', display: true
+         bttClose: 'Voltar', bttEvent: 'Tenho certeza', 
+         display: true,
+         onClose: closeModal,
+         modalEvent: () => deleteMonthCons(id)
       });
    };
-   */
 
-   /*
+
    // delete month cons
-   const deleteMonthCons = async () => {
+   const deleteMonthCons = async (id: string) => {
       setLoading(true);
 
       try{
-         await monthlyConsumptionService.deleteMonthConsService(monthConsID);
-
-         // refresh data
-         await fetchMonthCons();
-
-         modal_config({
+         await monthlyConsumptionService.deleteMonthConsService(id);
+         
+         setLoading(false);    
+         setModal({
             title: 'Sucesso ✔️', 
             msg: `Mês de consumo deletado com sucesso`, 
-            btt1: false, btt2: false, display: true
+            bttClose: false, bttEvent: false, 
+            display: true,
+            onClose: () => {}
          });
 
          setTimeout(async () => {
             closeModal();
-            setLoading(false);    
+            navigate('/');
          }, 4000);
 
       }
       catch(error){
          console.error('❌ Error at delete monthly consumption: ', error);
 
-         modal_config({
+         setLoading(false);
+         setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
+            bttClose: 'Tentar novamente', bttEvent: false, 
+            display: true,
+            onClose: closeModal
          });
-
-         setLoading(false);
       }
    };
-   */
 
 
    // energy visual percent
@@ -139,8 +164,8 @@ const MonthlyConsumption = () => {
             <Modal 
                title={ modalAdvice.title }
                msg={ modalAdvice.msg }
-               btt1={ modalAdvice.btt1 }
-               btt2={ modalAdvice.btt2 }
+               bttClose={ modalAdvice.bttClose }
+               bttEvent={ modalAdvice.bttEvent }
                display={ modalAdvice.display }
                onClose={ modalAdvice.onClose }
                modalEvent={ modalAdvice.modalEvent }
@@ -176,22 +201,26 @@ const MonthlyConsumption = () => {
                      </button>
                   </div>
 
-                  <div className={ styles.buttons }>
-                     <button className={ styles.create } onClick={ () => navigate('/consumosMensais/criacao') }>
-                        <span className="material-symbols-outlined">add</span>
-                        Criar consumo
-                     </button>
+                  { loading ? (
+                     <Loading />
+                  ) : (
+                     <div className={ styles.buttons }>
+                        <button className={ styles.create } onClick={ () => navigate('/consumosMensais/criacao') }>
+                           <span className="material-symbols-outlined">add</span>
+                           Criar consumo
+                        </button>
 
-                     <button className={ styles.edit } onClick={ () => navigate(`/consumosMensais/edicao/${monthConsList[currentIndex].id}`) }>
-                        <span className="material-symbols-outlined">edit_square</span>
-                        Editar consumo
-                     </button>
-                     
-                     <button className={ styles.delete }>
-                        <span className="material-symbols-outlined">delete</span>
-                        Excluir consumo
-                     </button>
-                  </div>
+                        <button className={ styles.edit } onClick={ () => navigate(`/consumosMensais/edicao/${monthConsList[currentIndex].id}`) }>
+                           <span className="material-symbols-outlined">edit_square</span>
+                           Editar consumo
+                        </button>
+                        
+                        <button className={ styles.delete } onClick={ () => deleteConfirm(monthConsList[currentIndex].id) }>
+                           <span className="material-symbols-outlined">delete</span>
+                           Excluir consumo
+                        </button>
+                     </div>
+                  ) }
                </div>
 
                <div className={ styles.consumptions }>

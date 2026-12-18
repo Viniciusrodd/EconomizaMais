@@ -16,16 +16,16 @@ const useMonthConsSummary = () => {
    const [ waterSummary, setWaterSummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ gasSummary, setGasSummary ] = useState<MonthlyConsumptionSummaryDTO>();
    const [ monthConsSummaryAdvice, setMonthConsSummaryAdvice ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
-      onClose: () => {}, modalEvent: () => {}
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+      modalEvent: () => {}, onClose: () => {}
    });
 
 
    // clear modal
    const clear_modal = () => {
       setMonthConsSummaryAdvice({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
-         onClose: () => {}, modalEvent: () => {}
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         modalEvent: () => {}, onClose: () => {}
       });
    };
 
@@ -58,10 +58,9 @@ const useMonthConsSummary = () => {
             setMonthConsSummaryAdvice({
                title: 'Espere ❕', 
                msg: `${ error }`, 
-               btt1: false, btt2: 'Tentar novamente', 
+               bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal,
-               modalEvent: () => {}
+               onClose: clear_modal
             });
          }
       };

@@ -42,8 +42,8 @@ const Dashboard = () => {
       monthConsAdvice.display ? monthConsAdvice :
       monthConsSummaryAdvice.display ? monthConsSummaryAdvice :
       {
-         title: "", msg: "", btt1: false, btt2: false, display: false,
-         onClose: () => {}, modalEvent: () => {}
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         modalEvent: () => {}, onClose: () => {}
       };
 
 
@@ -94,8 +94,8 @@ const Dashboard = () => {
             <Modal 
                title={ modalAdvice.title }
                msg={ modalAdvice.msg }
-               btt1={ modalAdvice.btt1 }
-               btt2={ modalAdvice.btt2 }
+               bttClose={ modalAdvice.bttClose }
+               bttEvent={ modalAdvice.bttEvent }
                display={ modalAdvice.display }
                onClose={ modalAdvice.onClose }
                modalEvent={ modalAdvice.modalEvent }

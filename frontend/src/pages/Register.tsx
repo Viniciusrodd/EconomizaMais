@@ -31,7 +31,7 @@ const Register = () => {
    //// variables
    const navigate = useNavigate();
    const [ modal, setModal ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
    const [ name, setName ] = useState<string>('');
@@ -45,7 +45,7 @@ const Register = () => {
    // close modal
    const closeModal = () =>{
       setModal({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
 
@@ -58,7 +58,7 @@ const Register = () => {
       if(redirect){
          const clearMessage = setTimeout(() =>{
             setModal({
-               title: "", msg: "", btt1: false, btt2: false, display: false,
+               title: "", msg: "", bttClose: false, bttEvent: false, display: false,
                onClose: () => {}, modalEvent: () => {}
             });
 
@@ -93,7 +93,7 @@ const Register = () => {
          setModal({
             title: 'Sucesso ✔️', 
             msg: `Registro feito com sucesso \n você será redirecionado...`, 
-            btt1: false, btt2: false, 
+            bttClose: false, bttEvent: false, 
             display: true,
             onClose: () => {}
          });
@@ -111,10 +111,9 @@ const Register = () => {
          setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', 
+            bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
-            onClose: () => {},
-            modalEvent: closeModal
+            onClose: closeModal
          });
       }
    };
@@ -129,8 +128,8 @@ const Register = () => {
          <Modal 
             title={ modal.title }
             msg={ modal.msg }
-            btt1={ modal.btt1 }
-            btt2={ modal.btt2 }
+            bttClose={ modal.bttClose }
+            bttEvent={ modal.bttEvent }
             display={ modal.display }
             modalEvent={ modal.modalEvent }
             onClose={ modal.onClose }

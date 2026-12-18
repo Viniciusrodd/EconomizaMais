@@ -20,7 +20,7 @@ const useTariffs = () => {
       created_at: new Date(), updated_at: new Date(),
    });
    const [ tariffsAdvice, setTariffsAdvice ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
+      title: "", msg: "", bttEvent: false, bttClose: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
 
@@ -31,7 +31,7 @@ const useTariffs = () => {
    // redirect + clear modal
    const redirect = () => {
       setTariffsAdvice({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
+         title: "", msg: "", bttEvent: false, bttClose: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
 
@@ -55,7 +55,7 @@ const useTariffs = () => {
             setTariffsAdvice({
                title: 'Espere ❕', 
                msg: `Para começar, registre suas Tarifas de consumo`, 
-               btt1: 'Registrar', btt2: false, 
+               bttClose: false, bttEvent: 'Registrar', 
                display: true,
                onClose: () => {},
                modalEvent: redirect

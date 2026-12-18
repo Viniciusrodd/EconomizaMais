@@ -11,7 +11,7 @@ import type React from 'react';
 
 
 // modal
-const Modal: React.FC<iModal> = ({ title, msg, btt1, btt2, display, modalEvent, onClose }) => {
+const Modal: React.FC<iModal> = ({ title, msg, bttClose, bttEvent, display, onClose, modalEvent }) => {
    return (
       <div className={ display ? styles.modal : styles.hidden }>
          <div className={ styles.modal_content }>
@@ -22,16 +22,16 @@ const Modal: React.FC<iModal> = ({ title, msg, btt1, btt2, display, modalEvent, 
                { msg }                
             </p>
             {
-               btt1 && (
-                  <button onClick={ modalEvent } type='button' className={ styles.modal_button }>
-                     { btt1 }
+               bttClose && (
+                  <button onClick={ onClose } type='button' className={ styles.close_modal_button }>
+                     { bttClose }
                   </button>
                )
             }
             {
-               btt2 && (
-                  <button onClick={ onClose } type='button' className={ styles.close_modal_button }>
-                     { btt2 }
+               bttEvent && (
+                  <button onClick={ modalEvent } type='button' className={ styles.modal_button }>
+                     { bttEvent }
                   </button>
                )
             }

@@ -33,8 +33,8 @@ const UserData = () => {
    // variables
    const navigate = useNavigate();
    const [ modal, setModal ] = useState<iModal>({
-      title: "", msg: "", btt1: false, btt2: false, display: false,
-      onClose: () => {}, modalEvent: () => {}
+      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+      modalEvent: () => {}, onClose: () => {}
    });
    const [ name, setName ] = useState<string>('');
    const [ residence_name, setResidence_name ] = useState<string>('');
@@ -46,8 +46,8 @@ const UserData = () => {
    // close modal
    const closeModal = () =>{
       setModal({
-         title: "", msg: "", btt1: false, btt2: false, display: false,
-         onClose: () => {}, modalEvent: () => {}
+         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         modalEvent: () => {}, onClose: () => {}
       });
    };
 
@@ -69,7 +69,7 @@ const UserData = () => {
          setModal({
             title: 'Sucesso ✔️', 
             msg: `Usuário atualizado com sucesso`, 
-            btt1: false, btt2: false, 
+            bttClose: false, bttEvent: false, 
             display: true,
             onClose: () => {}
          });
@@ -89,7 +89,7 @@ const UserData = () => {
          setModal({
             title: 'Erro ❌', 
             msg: `${error}`, 
-            btt1: false, btt2: 'Tentar novamente', 
+            bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
             onClose: closeModal
          });
@@ -102,7 +102,7 @@ const UserData = () => {
       setModal({
          title: 'Espere ❕', 
          msg: `Tem certeza que deseja \n deletar o usuário ?`, 
-         btt1: 'Tenho certeza', btt2: 'Voltar', 
+         bttClose: 'Voltar', bttEvent: 'Tenho certeza', 
          display: true,
          onClose: closeModal,
          modalEvent: deleteUser
@@ -121,7 +121,7 @@ const UserData = () => {
          setModal({
             title: 'Sucesso ✔️', 
             msg: `Usuário deletado com sucesso`, 
-            btt1: false, btt2: false, 
+            bttClose: false, bttEvent: false, 
             display: true,
             onClose: () => {}
          });
@@ -141,7 +141,7 @@ const UserData = () => {
          setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', 
+            bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
             onClose: closeModal
          });
@@ -158,11 +158,11 @@ const UserData = () => {
          <Modal 
             title={ modal.title }
             msg={ modal.msg }
-            btt1={ modal.btt1 }
-            btt2={ modal.btt2 }
+            bttClose={ modal.bttClose }
+            bttEvent={ modal.bttEvent }
             display={ modal.display }
-            modalEvent={ modal.modalEvent }
             onClose={ modal.onClose }
+            modalEvent={ modal.modalEvent }
          />                     
          
          {/* navbar */}
@@ -210,14 +210,14 @@ const UserData = () => {
                      <Loading />
                   ) : (
                      <div className={ styles.buttons }>
-                        <button type='submit' className={ `${styles.edit_btt} ${styles.edit}` } onClick={ editUser }>
-                           <span className="material-symbols-outlined">edit_square</span>
-                           Editar
-                        </button>
-
                         <button type='submit' className={ `${styles.edit_btt} ${styles.delete}` } onClick={ deleteConfirm }>
                            <span className="material-symbols-outlined">delete</span>
                            Deletar
+                        </button>
+
+                        <button type='submit' className={ `${styles.edit_btt} ${styles.edit}` } onClick={ editUser }>
+                           <span className="material-symbols-outlined">edit_square</span>
+                           Editar
                         </button>
                      </div>
                   ) }

@@ -2,11 +2,11 @@
 export interface iModal{
    title: string; 
    msg: string; 
-   btt1: boolean | string; 
-   btt2: boolean | string; 
+   bttClose: boolean | string; 
+   bttEvent: boolean | string; 
    display: boolean; 
-   onClose: () => void; 
    modalEvent?: (event: any) => void;
+   onClose: () => void; 
 }
 
 export interface iModalConfig{
