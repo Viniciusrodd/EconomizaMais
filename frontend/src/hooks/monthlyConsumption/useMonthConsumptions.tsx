@@ -23,8 +23,8 @@ const useMonthConsumptions = () => {
    });
 
 
-   // clear modal
-   const clear_modal = () => {
+   // close modal
+   const closeModal = () => {
       setMonthConsAdvice({
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
@@ -57,7 +57,7 @@ const useMonthConsumptions = () => {
                msg: `${ error }`, 
                bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal
+               onClose: closeModal
             });
          }
       };

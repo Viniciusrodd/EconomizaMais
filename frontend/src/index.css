@@ -8,7 +8,8 @@
    --color4: #DA4167;
    --color4b: #c10e3bc7;
    --color4c: #c10e3b55;
-   --color5: #61E294;
+   --color5: #61e294;
+   --background_color5: rgba(97, 226, 148, 0.188);
 
    --sidebar: #5339D8;
    --background_sidebar: rgb(83, 57, 216, 0.188);
@@ -49,6 +50,9 @@ input:focus{
 
 select:focus{
    outline: none;
+}
+option {
+   background-color: white;
 }
 
 button{

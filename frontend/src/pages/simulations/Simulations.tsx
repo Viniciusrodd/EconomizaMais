@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 // imports
-import { useState, useEffect, /*useContext*/ } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // import css
 import styles from '@styles/pages/simulations/Simulations.module.css';
@@ -11,6 +12,10 @@ import Navbar from '@components/Navbar';
 import Sidebar from '@components/Sidebar';
 import Modal from '@components/Modal';
 import DonutChart from '@components/DonutChart';
+import Loading from '@components/Loading';
+
+// import context
+import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 // import interfaces
 import type { iModal } from '@interfeces/frontend/Modal.interface';
@@ -19,51 +24,44 @@ import type { SimulationResponseDTO, targetType } from '@DTOs/Simulations.dtos';
 // import services
 import { simulationsService } from '@services/Simulations.service';
 
-// import context
-//import { LoadingContext } from '@contexts/Loading/Loading.context';
-
-// utils
-//type ButtonType = 'energy' | 'water' | 'gas' | 'all' | null;
+// import hooks
+import useSimulations from '@hooks/simulations/useSimulations';
 
 
 
 // simulations
 const Simulations = () => {
    // variables
-   //const [ isSimulation, setIsSimulation ] = useState<boolean>(false);
-   //const [ changeSimulation, setChangeSimulation ] = useState<boolean>(false);
+   const navigate = useNavigate();
    const [ targetTypeButton, setTargetTypeButton ] = useState<targetType>('all');
    const simulationEmpty: SimulationResponseDTO = {
       id: '', target_type: targetTypeButton, reduction_percent: 0, monthly_saving: 0, 
       annual_saving: 0, environmental_impact: 0, feedback: '', created_at: new Date()
    }
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   const [ simulationsList, setSimulationsList ] = useState<SimulationResponseDTO[]>([simulationEmpty]);
    const [ simulationsFilteredList, setSimulationsFilteredList ] = useState<SimulationResponseDTO[]>([simulationEmpty]);
-   //const [ currentIndex, setCurrentIndex ] = useState<number>(0);
-   //const currentSimulation = simulationsList[currentIndex] ?? null;
-   //const [ simulationID, setSimulationID ] = useState<string>('');
-   //const [ hasAnySimulation, setHasAnySimulation ] = useState<boolean>(false);
-   //const [ target_type, setTargetType ] = useState<targetType>('all');
-   //const [ reduction_percent, setReductionPercent ] = useState<number>(0);
    const [ modal, setModal ] = useState<iModal>({
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
 
+   // hooks
+   const { simulationsList, simulationAdvice } = useSimulations();
+
    // context
-   //const { loading setLoading } = useContext(LoadingContext);
+   const { loading, setLoading } = useContext(LoadingContext);
 
 
    // modal advice
    const modalAdvice: iModal = 
+      simulationAdvice.display ? simulationAdvice :
       modal.display ? modal :
       {
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       };
 
-   
+
    // close modal
    const closeModal = () =>{
       setModal({
@@ -71,87 +69,6 @@ const Simulations = () => {
          onClose: () => {}, modalEvent: () => {}
       });
    };
-
-   
-   /*
-   // modal config
-   const modal_config = ({ title, msg, btt1, btt2, display }: iModalConfig) => {
-      setModal_title(title ?? '');
-      setModal_msg(msg ?? '');
-      setmodal_btt(btt1 ?? false);
-      setModal_btt_2(btt2 ?? false);
-      setModal_display(display ?? false);
-   };   
-
-   // close modal
-   const closeModal = () =>{
-      modal_config({
-         title: '', msg: '', btt1: false, 
-         btt2: false, display: false
-      });
-   };
-   */
-
-
-   // check simulations - get
-   useEffect(() => {
-      const getSimulations = async () => {
-         try{
-            const response = await simulationsService.getSimulationService();
-            if (!response.success || !response.data) throw new Error(response.errorMessage);
-            if (response.data.length == 0) return;
-
-            /*
-            // if exist any simulation - global
-            const hasAny = response.data! && response.data.length > 0;
-            setHasAnySimulation(hasAny);
-
-            // if there's no simulations
-            if(!hasAny){
-               setSimulationsList([]);
-               setCurrentIndex(0);
-               setIsSimulation(false);
-               setChangeSimulation(true);
-               setLoading(false);
-               return;
-            }
-
-            // if exist some simulation
-            setIsSimulation(true);
-            setChangeSimulation(false);
-            setLoading(false);
-
-            
-            setSimulationsList(filtered);
-            setCurrentIndex(0);
-            setIsSimulation(true);
-            setChangeSimulation(false);
-            */
-
-            setSimulationsList(response.data);
-
-            /*
-            // filter simulation
-            const filtered = response.data.filter(s => s.target_type === targetTypeSelected);
-            if(!filtered || filtered.length === 0) return;
-           
-            setSimulationsFilteredList(filtered);
-            */   
-         }
-         catch(error){
-            console.error('❌ Error at check simulations: ', error);
-
-            setModal({
-               title: 'Espere ❕', 
-               msg: `${error}`, 
-               bttClose: 'Tentar novamente', bttEvent: false, 
-               display: true,
-               onClose: closeModal
-            });
-         }
-      };
-      getSimulations();
-   }, []);
 
 
    // target type select change - check
@@ -178,55 +95,7 @@ const Simulations = () => {
          simulations = simulationsList.filter(s => s.target_type == 'all');
          setSimulationsFilteredList(simulations.length > 0 ? simulations : [simulationEmpty]);
       }
-   }, [targetTypeButton, setTargetTypeButton, simulationsList, setSimulationsList]);
-
-
-   /*
-   // create simulation
-   const createSimulation = async (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      setLoading(true);
-
-      // simulations data setup
-      const data = {
-         target_type,
-         reduction_percent
-      };
-
-      try{
-         const response = await simulationsService.createSimulationService(data);
-         if(!response){
-            console.error('⚠️ Unexpected return from API:', response);
-         }
-         
-         modal_config({
-            title: 'Sucesso ✔️', 
-            msg: `Simulação registrada com sucesso`, 
-            btt1: false, btt2: false, display: true
-         });
-
-         // refresh simulations
-         await fetchSimulations();
-
-         setTimeout(() => {
-            closeModal();
-            setChangeSimulation(false);
-            setLoading(false);
-         }, 4000);
-      }
-      catch(error){
-         console.error('❌ Error at create simulation: ', error);
-
-         modal_config({
-            title: 'Erro ❌', 
-            msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
-         });
-
-         setLoading(false);
-      }
-   };
-   */
+   }, [targetTypeButton, setTargetTypeButton, simulationsList]);
 
 
    // prev simulation
@@ -241,66 +110,54 @@ const Simulations = () => {
    };
 
 
-   /*
    // delete simulation confirmation
    const deleteConfirm = (id: string) => {
-      setSimulationID(id);
-
-      modal_config({
+      setModal({
          title: 'Espere ❕', 
          msg: `Tem certeza que deseja \n deletar a simulação ?`, 
-         btt1: 'Tenho certeza', btt2: 'Voltar', display: true
+         bttClose: 'Voltar', bttEvent: 'Tenho certeza', 
+         display: true,
+         onClose: closeModal,
+         modalEvent: () => deleteSimulation(id)
       });
    };
 
 
    // delete simulation
-   const deleteSimulation = async () => {
+   const deleteSimulation = async (id: string) => {
       setLoading(true);
 
       try{
-         await simulationsService.deleteSimulationService(simulationID);
+         await simulationsService.deleteSimulationService(id);
 
-         // refresh data
-         await fetchSimulations();
-
-         modal_config({
+         setLoading(false);
+         setModal({
             title: 'Sucesso ✔️', 
             msg: `Simulação deletada com sucesso`, 
-            btt1: false, btt2: false, display: true
+            bttClose: false, bttEvent: false, 
+            display: true,
+            onClose: () => {}
          });
 
          setTimeout(async () => {
             closeModal();
-            setLoading(false);
+            navigate('/');
          }, 4000);
       }
       catch(error){
          console.error('❌ Error at delete simulations: ', error);
 
-         modal_config({
+         setLoading(false);
+         setModal({
             title: 'Erro ❌', 
             msg: `${ error }`, 
-            btt1: false, btt2: 'Tentar novamente', display: true
+            bttClose: 'Tentar novamente', bttEvent: false, 
+            display: true,
+            onClose: closeModal
          });
-
-         setLoading(false);
       }
    };
-   */
-
-
-   /*
-   // consume check
-   const consumeCheck = () => {
-      return selectedButton == 'energy' ? 'energia' 
-      : selectedButton == 'water' ? 'água' 
-      : selectedButton == 'gas' ? 'gás' 
-      : selectedButton == 'all' ? 'todas as contas' 
-      : 'sem conta'
-   };
-   */
-
+   
 
    const targetTypeCheck = (targetType: targetType): string => {
       if (targetType == 'energy') return 'energia';
@@ -347,10 +204,14 @@ const Simulations = () => {
                      <p>Simule reduções de consumo e veja o impacto financeiro e ambiental</p>
                   </div>
 
-                  <button type='button'>
-                     <span className="material-symbols-outlined">add</span>
-                     Criar simulação
-                  </button>
+                  { loading ? (
+                     <Loading />
+                  ) : (
+                     <button type='button' onClick={ () => navigate('/simulacoes/criacao') }>
+                        <span className="material-symbols-outlined">add</span>
+                        Criar simulação
+                     </button>
+                  ) }
                </div>  
 
                <div className={ styles.options }>
@@ -453,6 +314,15 @@ const Simulations = () => {
                   <div className={ styles.feedback }>
                      <p>{ simulationsFilteredList[currentIndex].feedback }</p>
                   </div>
+                  
+                  { loading ? (
+                     <Loading />
+                  ) : (
+                     <button type='button' className={ styles.delete_btt } onClick={ () => deleteConfirm(simulationsFilteredList[currentIndex].id) }>
+                        <span className="material-symbols-outlined">delete</span>
+                        Excluir simulação
+                     </button>
+                  ) }
                </div>
             </div>
          </div>

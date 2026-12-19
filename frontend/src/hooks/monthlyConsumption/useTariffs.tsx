@@ -23,8 +23,8 @@ const useTariffs = () => {
    });
 
 
-   // clear modal
-   const clear_modal = () => {
+   // close modal
+   const closeModal = () => {
       setTariffsAdvice({
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
@@ -50,7 +50,7 @@ const useTariffs = () => {
                msg: `${error}`, 
                bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal
+               onClose: closeModal
             });
          }
       };

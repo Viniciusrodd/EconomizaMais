@@ -21,8 +21,8 @@ const useMonthConsSummary = () => {
    });
 
 
-   // clear modal
-   const clear_modal = () => {
+   // close modal
+   const closeModal = () => {
       setMonthConsSummaryAdvice({
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          modalEvent: () => {}, onClose: () => {}
@@ -60,7 +60,7 @@ const useMonthConsSummary = () => {
                msg: `${ error }`, 
                bttClose: 'Tentar novamente', bttEvent: false, 
                display: true,
-               onClose: clear_modal
+               onClose: closeModal
             });
          }
       };

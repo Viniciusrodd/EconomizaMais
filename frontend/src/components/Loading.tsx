@@ -14,10 +14,6 @@ const Loading = () => {
             alt="loading_png"
             className={ styles.loading_img }
          />
-
-         <p className={ styles.loading_message }>
-            carregando...
-         </p>
       </div>
    );
 };

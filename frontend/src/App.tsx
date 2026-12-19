@@ -14,7 +14,8 @@ import Register from '@pages/Register';
 import NotFound from '@pages/NotFound';
 import Dashboard from '@pages/Dashboard';
 import Tariffs from '@pages/Tariffs';
-import Simulations from '@pages/Simulations';
+import Simulations from '@pages/simulations/Simulations';
+import CreateSimulations from '@pages/simulations/CreateSimulations';
 import MonthlyConsumption from '@pages/monthlyConsumption/MonthlyConsumption';
 import AiInsight from '@pages/AiInsight';
 import ExportHistory from '@pages/ExportHistory';
@@ -37,13 +38,20 @@ function App() {
                {/* protected - authenticated */}
                <Route element={ <ProtectedRoutes /> }>
                   <Route path='/' element={ <Dashboard /> } />
+                  
                   <Route path='/tarifas' element={ <Tariffs /> } />
+                  
                   <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
                   <Route path='/consumosMensais/criacao' element={ <CreateConsumption /> } />
                   <Route path='/consumosMensais/edicao/:id' element={ <EditConsumption /> } />
+                  
                   <Route path='/simulacoes' element={ <Simulations /> } />
+                  <Route path='/simulacoes/criacao' element={ <CreateSimulations /> } />
+                  
                   <Route path='/insights' element={ <AiInsight /> } />
+                  
                   <Route path='/historico' element={ <ExportHistory /> } />
+                  
                   <Route path='/usuario' element={ <UserData /> } />
                </Route>
 

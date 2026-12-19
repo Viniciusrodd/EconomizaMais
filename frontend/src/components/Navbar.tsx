@@ -12,6 +12,7 @@ import logo_img from '@images/logo/logo_economizaMais.jpg';
 
 // import context
 import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
+import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 
 
@@ -21,6 +22,15 @@ const Navbar = () => {
    const location = useLocation();
    const navigate = useNavigate();
    const { authUser } = useContext(AuthUserContext);
+   const { loading } = useContext(LoadingContext);
+
+
+   // redirect
+   const redirect = (path: string) => {
+      if (loading) return;
+      
+      navigate(path);
+   };
 
 
    //// jsx
@@ -34,7 +44,7 @@ const Navbar = () => {
          
          <button 
             className={ location.pathname === '/usuario' ? `${styles.nav_account} ${styles.selected}` : styles.nav_account }
-            onClick={ () => navigate('/usuario') }   
+            onClick={ () => redirect('/usuario') }   
          >
             <img src={ handshake_img } alt="user_img" />
 

@@ -1,10 +1,15 @@
 
+// imports
+import { useContext } from 'react';
+
 // import css
 import styles from '@styles/components/Sidebar.module.css';
 
 // import hooks
 import { useNavigate, useLocation } from 'react-router-dom';
 
+// import context 
+import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 
 // sidebar
@@ -12,6 +17,15 @@ const Sidebar = () => {
    //// variables
    const navigate = useNavigate();
    const location = useLocation();
+   const { loading } = useContext(LoadingContext);
+
+
+   // redirect
+   const redirect = (path: string) => {
+      if (loading) return;
+      
+      navigate(path);
+   };
 
 
    //// jsx
@@ -21,7 +35,7 @@ const Sidebar = () => {
       <div className={ styles.sidebar_container }>
          <button 
             type='button' 
-            onClick={ () => navigate('/') }
+            onClick={ () => redirect('/') }
             className={ location.pathname === '/' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">space_dashboard</span>
@@ -32,7 +46,7 @@ const Sidebar = () => {
 
          <button 
             type='button'
-            onClick={ () => navigate('/consumosMensais') }
+            onClick={ () => redirect('/consumosMensais') }
             className={ 
                location.pathname === '/consumosMensais' || location.pathname === '/consumosMensais/criacao' || location.pathname.includes('/consumosMensais/edicao')
                ? `${styles.sidebar_button} ${styles.active}` 
@@ -45,7 +59,7 @@ const Sidebar = () => {
 
          <button
             type='button' 
-            onClick={ () => navigate('/simulacoes') }
+            onClick={ () => redirect('/simulacoes') }
             className={ location.pathname === '/simulacoes' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">savings</span>
@@ -54,7 +68,7 @@ const Sidebar = () => {
          
          <button
             type='button' 
-            onClick={ () => navigate('/insights') }
+            onClick={ () => redirect('/insights') }
             className={ location.pathname === '/insights' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">globe</span>
@@ -65,7 +79,7 @@ const Sidebar = () => {
 
          <button
             type='button' 
-            onClick={ () => navigate('/historico') }
+            onClick={ () => redirect('/historico') }
             className={ location.pathname === '/historico' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">download</span>

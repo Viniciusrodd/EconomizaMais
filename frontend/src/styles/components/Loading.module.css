@@ -10,8 +10,8 @@
    width: 13vw;
    
    & .loading_img {
-      height: 40px;
-      width: 40px;
+      height: 30px;
+      width: 30px;
       margin: 0px;
       animation: spin 1s linear infinite;
    }
