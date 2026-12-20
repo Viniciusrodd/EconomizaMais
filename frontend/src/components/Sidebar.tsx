@@ -62,7 +62,7 @@ const Sidebar = () => {
             onClick={ () => redirect('/simulacoes') }
             className={ location.pathname === '/simulacoes' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
-            <span className="material-symbols-outlined">savings</span>
+            <span className="material-symbols-outlined">finance</span>
             Simulações
          </button>
          

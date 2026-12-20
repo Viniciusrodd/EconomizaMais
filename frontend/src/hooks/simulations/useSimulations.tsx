@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 
 // import interfaces
-import type { SimulationResponseDTO, targetType } from '@DTOs/Simulations.dtos';
+import type { SimulationResponseDTO } from '@DTOs/Simulations.dtos';
 import type { iModal } from '@interfeces/frontend/Modal.interface';
 import type { iApiResponse } from '@interfeces/ApiResponse.interface';
 
@@ -17,9 +17,8 @@ const useSimulations = () => {
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
-   const [ targetTypeButton ] = useState<targetType>('all');
    const simulationEmpty: SimulationResponseDTO = {
-      id: '', target_type: targetTypeButton, reduction_percent: 0, monthly_saving: 0, 
+      id: '', target_type: 'all', reduction_percent: 0, monthly_saving: 0, 
       annual_saving: 0, environmental_impact: 0, feedback: '', created_at: new Date()
    }
    const [ simulationsList, setSimulationsList ] = useState<SimulationResponseDTO[]>([simulationEmpty]);

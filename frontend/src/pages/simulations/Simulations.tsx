@@ -159,6 +159,7 @@ const Simulations = () => {
    };
    
 
+   // target type - check
    const targetTypeCheck = (targetType: targetType): string => {
       if (targetType == 'energy') return 'energia';
       if (targetType == 'water') return 'água';
@@ -196,7 +197,7 @@ const Simulations = () => {
             <div className={ styles.data_container }>
                <div className={ styles.simulations_header }>
                   <span className={ `${styles.symbol} material-symbols-outlined` }>
-                     insert_chart
+                     finance
                   </span>
 
                   <div className={ styles.title }>
@@ -250,22 +251,26 @@ const Simulations = () => {
 
                <div className={ styles.simulations_container }>
                   <div className={ styles.simulations }>
-                     <button type='button' onClick={ goPrev }>
-                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
-                           arrow_circle_left
-                        </span>
-                     </button>
+                     { simulationsFilteredList.length > 1 && (
+                        <button type='button' onClick={ goPrev }>
+                           <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
+                              arrow_circle_left
+                           </span>
+                        </button>
+                     ) }
 
-                     <h1>
+                     <h1 className={ simulationsFilteredList.length == 1 ? `${styles.no_navigate}` : ''  }>
                         Simulação sobre { simulationsFilteredList[currentIndex].reduction_percent }% 
                         de redução no consumo de { targetTypeCheck(simulationsFilteredList[currentIndex].target_type) }
                      </h1>
 
-                     <button type='button' onClick={ goNext }>
-                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
-                           arrow_circle_right
-                        </span>
-                     </button>
+                     { simulationsFilteredList.length > 1 && (
+                        <button type='button' onClick={ goNext }>
+                           <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
+                              arrow_circle_right
+                           </span>
+                        </button>
+                     ) }
                   </div>
 
                   <div className={ styles.chart_wrapper }>

@@ -1,0 +1,212 @@
+@charset "UTF-8";
+
+
+.data_container{
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+   align-items: center;
+   height: 80vh;
+   width: 76vw;
+   margin-left: 15px;
+   border: 0px solid red;
+}
+
+
+.insights_header {
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   align-items: center;
+   height: 8vh;
+   width: 100%;
+   border: 0px solid black;
+
+   & .symbol {
+      font-size: 32px;
+      padding: 8px;
+      border-radius: 10px;
+      color: var(--sidebar);
+      background-color: var(--background_sidebar);
+   }
+
+   & .title {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100%;
+      width: 45%;
+      border: 0px solid green;
+      margin: 0px 35% 0px 10px;
+
+      & h1 { font-size: 24px; }
+
+      & p {
+         font-size: 14px;
+         font-weight: 500;
+         color: var(--text_2);
+      }
+   }
+
+   & button {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 45px;
+      width: 12vw;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: white;
+      background-color: var(--sidebar);
+      border: 0px solid var(--sidebar);
+
+      & span {
+         font-size: 22px;
+         margin-right: 5px;
+         color: white;
+      }
+   }
+}
+
+
+.options {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   align-items: center;
+   height: 7vh;
+   width: 45%;
+   padding: 2px 5px;
+   background-color: white;
+   border-radius: 10px;
+   margin: 10px 0px;
+
+   & button {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 90%;
+      width: 32%;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: black;
+      background-color: transparent;
+      border: 0px solid var(--sidebar);
+
+      & span {
+         font-size: 24px;
+         margin-right: 5px;
+         color: black;
+      }
+   }
+   & button:hover {
+      color: white;
+      background-color: var(--sidebar);
+      & span { color: white; }
+   }
+
+   & .active {
+      background-color: var(--sidebar);
+      color: white;
+      & span { color: white; }
+   }
+}
+
+
+.insights_container {
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: center;
+   min-height: 72%;
+   max-height: 72%;
+   padding: 20px 0px;
+   width: 100%;
+   background-color: white;
+   border-radius: 20px;
+
+   & .insights {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      height: 5vh;
+      width: 70%;
+      border: 0px solid black;
+
+      & h1 { font-size: 25px; }
+
+      & button {
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         height: 30px;
+         width: 30px;
+         border-radius: 100%;
+         background-color: transparent;
+       
+         & span {
+            cursor: pointer;
+            font-size: 35px;
+            transition: transform ease-in-out 0.2s;
+         }
+         & span:hover { transform: scale(1.05); }
+      }
+   }
+
+   & .no_navigate { width: 100%; }
+
+   & .feedback {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      height: 60%;
+      width: 65%;
+      padding: 30px 60px;
+      background-color: var(--background);
+      border-radius: 10px;
+      overflow-y: auto;
+
+      & p {
+         text-align: left;
+         font-size: 16px;
+         font-weight: 450;
+         white-space: pre-line;
+      }
+   }
+
+   & .delete_btt {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 48px;
+      width: 18%;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--color4);
+      background-color: white;
+      border: 2px solid var(--color4);
+
+      & span {
+         font-size: 23px;
+         margin-right: 5px;
+         color: var(--color4);
+      }
+   }
+   & .delete_btt:hover {
+      color: white;
+      background-color: var(--color4);
+      & span { color: white; }
+   }
+}

@@ -161,6 +161,8 @@
       }
    }
 
+   & .no_navigate { width: 100%; }
+
    & .chart_wrapper {
       display: flex;
       flex-direction: row;
@@ -222,13 +224,13 @@
       align-items: center;
       height: 30%;
       width: 70%;
-      padding: 20px 20px;
+      padding: 20px 40px;
       background-color: var(--background);
       border-radius: 10px;
       overflow-y: auto;
 
       & p {
-         text-align: center;
+         text-align: left;
          font-size: 14px;
          font-weight: 450;
          white-space: pre-line;
