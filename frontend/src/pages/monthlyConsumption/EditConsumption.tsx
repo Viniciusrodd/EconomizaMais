@@ -66,6 +66,14 @@ const EditConsumption = () => {
       });
    };
 
+
+   // redirect
+   const redirect = (path: string) => {
+      if (loading) return;
+      
+      navigate(path);
+   };
+
    
    // edit month consumption
    const handleForm = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -101,7 +109,7 @@ const EditConsumption = () => {
          setLoading(false);
 
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: 
                updateMonthCons.energy_kwh !== undefined && updateMonthCons.energy_kwh > 999 || 
                updateMonthCons.water_m3 !== undefined && updateMonthCons.water_m3 > 999 || 
@@ -143,7 +151,7 @@ const EditConsumption = () => {
 
             <div className={ styles.data_container }>
                <div className={ styles.data_header }>
-                  <button onClick={ () => navigate('/consumosMensais') }>
+                  <button onClick={ () => redirect('/consumosMensais') }>
                      <span className="material-symbols-outlined">
                         arrow_back
                      </span>

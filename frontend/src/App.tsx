@@ -17,6 +17,7 @@ import Tariffs from '@pages/Tariffs';
 import Simulations from '@pages/simulations/Simulations';
 import CreateSimulations from '@pages/simulations/CreateSimulations';
 import MonthlyConsumption from '@pages/monthlyConsumption/MonthlyConsumption';
+import CreateInsights from '@pages/insights/CreateInsights';
 import Insights from '@pages/insights/Insights';
 import ExportHistory from '@pages/ExportHistory';
 import UserData from '@pages/UserData';
@@ -49,6 +50,7 @@ function App() {
                   <Route path='/simulacoes/criacao' element={ <CreateSimulations /> } />
                   
                   <Route path='/insights' element={ <Insights /> } />
+                  <Route path='/insights/criacao' element={ <CreateInsights /> } />
                   
                   <Route path='/historico' element={ <ExportHistory /> } />
                   

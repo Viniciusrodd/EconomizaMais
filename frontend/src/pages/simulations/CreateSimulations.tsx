@@ -48,6 +48,14 @@ const CreateSimulations = () => {
    };
 
 
+   // redirect
+   const redirect = (path: string) => {
+      if (loading) return;
+      
+      navigate(path);
+   };
+
+
    // create simulation
    const handleForm = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -76,7 +84,7 @@ const CreateSimulations = () => {
          
          setLoading(false);
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: `${ error }`, 
             bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
@@ -84,6 +92,9 @@ const CreateSimulations = () => {
          });
       }
    };
+
+
+   //// jsx
 
 
    return (
@@ -108,16 +119,12 @@ const CreateSimulations = () => {
 
             <div className={ styles.data_container }>
                <div className={ styles.data_header }>
-                  { loading ? (
-                     <Loading />
-                  ) : (
-                     <button onClick={ () => navigate('/simulacoes') }>
-                        <span className="material-symbols-outlined">
-                           arrow_back
-                        </span>
-                        Voltar para simulações
-                     </button>
-                  ) }
+                  <button onClick={ () => redirect('/simulacoes') }>
+                     <span className="material-symbols-outlined">
+                        arrow_back
+                     </span>
+                     Voltar para simulações
+                  </button>
 
                   <div className={ styles.title }>
                      <h1>Novo registro de simulação</h1>
@@ -154,25 +161,40 @@ const CreateSimulations = () => {
 
                         <div className={ styles.values }>
                            <label htmlFor="target_type">Tipo de conta</label>
-                           <div className={ `${styles.input_container} ${styles.target_type}` }>
-                              <span className="material-symbols-outlined">clear_all</span>
-                                 <select 
-                                    required
-                                    title='target_type'
-                                    name="target_type"
-                                    value={ simulation.target_type }
-                                    onChange={ (e: React.ChangeEvent<HTMLSelectElement>) => setSimulation((prev) => ({
-                                       ...prev,
-                                       target_type: e.target.value as targetType
-                                    })) }
-                                 >
-                                    <option value="energy">Energia</option>
-                                    <option value="water">Água</option>
-                                    <option value="gas">Gás</option>
-                                    <option value="all">Todas</option>
-                                 </select>
+                           <div className={ 
+                              `${styles.input_container} 
+                              ${ 
+                                 simulation.target_type == 'energy' 
+                                 ? styles.energy : simulation.target_type == 'water'
+                                 ? styles.water : simulation.target_type == 'gas'
+                                 ? styles.gas : 
+                                 styles.target_type
+                              }` 
+                           }>
+                              <span className="material-symbols-outlined">receipt_long</span>
+                              <select 
+                                 required
+                                 title='target_type'
+                                 name="target_type"
+                                 value={ simulation.target_type }
+                                 onChange={ (e: React.ChangeEvent<HTMLSelectElement>) => setSimulation((prev) => ({
+                                    ...prev,
+                                    target_type: e.target.value as targetType
+                                 })) }
+                              >
+                                 <option value="energy">Energia</option>
+                                 <option value="water">Água</option>
+                                 <option value="gas">Gás</option>
+                                 <option value="all">Todas</option>
+                              </select>
                               <div>
-                                 !
+                                 {
+                                    simulation.target_type == 'energy' 
+                                    ? <span className="material-symbols-outlined">bolt</span> : simulation.target_type == 'water'
+                                    ? <span className="material-symbols-outlined">water_drop</span> : simulation.target_type == 'gas'
+                                    ? <span className="material-symbols-outlined">propane_tank</span> :
+                                    <span className="material-symbols-outlined">done_all</span>
+                                 }
                               </div>
                            </div>
                         </div>
@@ -204,8 +226,8 @@ const CreateSimulations = () => {
                      <h1>Regra para criar uma simulação</h1>
                      <ul>
                         <li>Escolha uma porcentagem de redução: (Ex: 10%)</li>
-                        <li>Selecione um tipo de conta: (Energia, água, gás ou todas)</li>
-                        <li>Não é permitido repetir simulações já existentes (ex: 10% de redução sobre energia)</li>
+                        <li>Selecione um tipo de conta: (Energia, Água, Gás ou Todas)</li>
+                        <li>Não é permitido repetir simulações já existentes (ex: "10% de redução sobre energia")</li>
                      </ul>
                   </div>
                </div>

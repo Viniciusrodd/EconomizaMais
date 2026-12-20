@@ -155,6 +155,21 @@
                & span { color: var(--color5); }
                & div { border: 1px solid var(--color5); background-color: var(--background_color5); }
             }
+            & .energy { 
+               border: 1px solid var(--energy);
+               & span { color: var(--energy); }
+               & div { border: 1px solid var(--energy); background-color: var(--background_energy); }
+            }
+            & .water { 
+               border: 1px solid var(--water);
+               & span { color: var(--water); }
+               & div { border: 1px solid var(--water); background-color: var(--background_water); }
+            }
+            & .gas { 
+               border: 1px solid var(--gas);
+               & span { color: var(--gas); }
+               & div { border: 1px solid var(--gas); background-color: var(--background_gas); }
+            }
             & .target_type { 
                border: 1px solid var(--sidebar);
                & span { color: var(--sidebar); }

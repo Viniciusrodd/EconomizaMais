@@ -60,7 +60,7 @@ const Sidebar = () => {
          <button
             type='button' 
             onClick={ () => redirect('/simulacoes') }
-            className={ location.pathname === '/simulacoes' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
+            className={ location.pathname === '/simulacoes' || location.pathname === '/simulacoes/criacao' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">finance</span>
             Simulações
@@ -69,7 +69,7 @@ const Sidebar = () => {
          <button
             type='button' 
             onClick={ () => redirect('/insights') }
-            className={ location.pathname === '/insights' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
+            className={ location.pathname === '/insights' || location.pathname === '/insights/criacao' ? `${styles.sidebar_button} ${styles.active}` : styles.sidebar_button }
          >
             <span className="material-symbols-outlined">globe</span>
             Sustentabilidade

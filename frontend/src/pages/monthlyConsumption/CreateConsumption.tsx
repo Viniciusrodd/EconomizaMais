@@ -48,6 +48,14 @@ const CreateConsumption = () => {
    };
 
 
+   // redirect
+   const redirect = (path: string) => {
+      if (loading) return;
+      
+      navigate(path);
+   };
+
+
    // create month consumption
    const handleForm = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
@@ -76,7 +84,7 @@ const CreateConsumption = () => {
          setLoading(false);
 
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: 
                monthConsumption.energy_kwh > 999 || 
                monthConsumption.water_m3 > 999 || 
@@ -116,7 +124,7 @@ const CreateConsumption = () => {
 
             <div className={ styles.data_container }>
                <div className={ styles.data_header }>
-                  <button onClick={ () => navigate('/consumosMensais') }>
+                  <button onClick={ () => redirect('/consumosMensais') }>
                      <span className="material-symbols-outlined">
                         arrow_back
                      </span>

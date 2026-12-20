@@ -149,7 +149,7 @@ const Simulations = () => {
 
          setLoading(false);
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: `${ error }`, 
             bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,

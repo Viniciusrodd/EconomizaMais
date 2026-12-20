@@ -87,7 +87,7 @@ const UserData = () => {
          setLoading(false);
 
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: `${error}`, 
             bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
@@ -139,7 +139,7 @@ const UserData = () => {
          setLoading(false);
 
          setModal({
-            title: 'Erro ❌', 
+            title: 'Espere ❕', 
             msg: `${ error }`, 
             bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
