@@ -1,6 +1,7 @@
 
 // imports
 import { useState, useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // import css
 import styles from '@styles/pages/tariffs/Tariffs.module.css';
@@ -29,6 +30,7 @@ const Tariffs = () => {
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
+   const navigate = useNavigate();
 
    // contexts
    const { loading } = useContext(LoadingContext);
@@ -86,7 +88,7 @@ const Tariffs = () => {
                   { loading ? (
                      <Loading />
                   ) : (
-                     <button type='button'>
+                     <button type='button' onClick={ () => navigate('/tarifas/edicao') }>
                         <span className="material-symbols-outlined">edit_square</span>
                         Editar tarifas
                      </button>

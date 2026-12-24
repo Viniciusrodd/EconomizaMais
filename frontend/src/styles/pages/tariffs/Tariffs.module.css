@@ -169,7 +169,7 @@
          background-color: var(--color4);
       }
    }
-   & .cards_energy:hover { border: 3px solid var(--background_energy); transform: scale(1.01); }
-   & .cards_water:hover { border: 3px solid var(--background_water); transform: scale(1.01); }
-   & .cards_gas:hover { border: 3px solid var(--background_gas); transform: scale(1.01); }
+   & .cards_energy:hover { border: 2px solid var(--energy); transform: scale(1.01); }
+   & .cards_water:hover { border: 2px solid var(--water); transform: scale(1.01); }
+   & .cards_gas:hover { border: 2px solid var(--gas); transform: scale(1.01); }
 }

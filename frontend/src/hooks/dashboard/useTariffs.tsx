@@ -35,7 +35,7 @@ const useTariffs = () => {
          onClose: () => {}, modalEvent: () => {}
       });
 
-      navigate('/tarifas');
+      navigate('/tarifas/criacao');
    };
 
    

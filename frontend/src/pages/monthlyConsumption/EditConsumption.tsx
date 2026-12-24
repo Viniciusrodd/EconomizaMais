@@ -82,9 +82,9 @@ const EditConsumption = () => {
 
       // monthCons data setup
       const data: UpdateMonthlyConsumptionDTO = {};
-      if(updateMonthCons.energy_kwh !== 0) { data.energy_kwh = updateMonthCons.energy_kwh } 
-      if(updateMonthCons.water_m3 !== 0) { data.water_m3 = updateMonthCons.water_m3 } 
-      if(updateMonthCons.gas_m3 !== 0) { data.gas_m3 = updateMonthCons.gas_m3 } 
+      if (updateMonthCons.energy_kwh !== 0) data.energy_kwh = updateMonthCons.energy_kwh;
+      if (updateMonthCons.water_m3 !== 0) data.water_m3 = updateMonthCons.water_m3;
+      if (updateMonthCons.gas_m3 !== 0) data.gas_m3 = updateMonthCons.gas_m3;
 
       try{
          const response = await monthlyConsumptionService.updateMonthConsService(id!, data);

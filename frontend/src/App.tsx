@@ -15,6 +15,7 @@ import NotFound from '@pages/NotFound';
 import Dashboard from '@pages/Dashboard';
 import Tariffs from '@pages/tariffs/Tariffs';
 import CreateTariffs from '@pages/tariffs/CreateTariffs';
+import EditTariffs from '@pages/tariffs/EditTariffs';
 import Simulations from '@pages/simulations/Simulations';
 import CreateSimulations from '@pages/simulations/CreateSimulations';
 import MonthlyConsumption from '@pages/monthlyConsumption/MonthlyConsumption';
@@ -43,6 +44,7 @@ function App() {
                   
                   <Route path='/tarifas' element={ <Tariffs /> } />
                   <Route path='/tarifas/criacao' element={ <CreateTariffs /> } />
+                  <Route path='/tarifas/edicao' element={ <EditTariffs /> } />
                   
                   <Route path='/consumosMensais' element={ <MonthlyConsumption /> } />
                   <Route path='/consumosMensais/criacao' element={ <CreateConsumption /> } />

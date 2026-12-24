@@ -85,7 +85,12 @@ const CreateTariffs = () => {
 
          setModal({
             title: 'Espere ❕', 
-            msg: `${error}`,  
+            msg: 
+               tariffs.energy_tariff !== undefined && tariffs.energy_tariff > 999 || 
+               tariffs.water_tariff !== undefined && tariffs.water_tariff > 999 || 
+               tariffs.gas_tariff !== undefined && tariffs.gas_tariff > 999 
+               ? `Valor de tarifa muito alto` 
+               : `${error}`,  
             bttClose: 'Tentar novamente', bttEvent: false, 
             display: true,
             onClose: closeModal
