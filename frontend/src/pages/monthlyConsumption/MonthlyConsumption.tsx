@@ -22,7 +22,7 @@ import { monthlyConsumptionService } from '@services/MonthlyConsumption.service'
 import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 // import hooks
-import useTariffs from '@hooks/monthlyConsumption/useTariffs';
+import useTariffs from '@hooks/tariffs/useTariffs';
 import useMonthConsumptions from '@hooks/monthlyConsumption/useMonthConsumptions';
 
 

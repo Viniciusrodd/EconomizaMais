@@ -20,5 +20,6 @@ export const AuthUserContext = createContext<iAuthUserContext>({
    status: 'loading',
    setStatus: () => {},
    authUser: { id: '', name: '', number_of_residents: 0, residence_name: '' },
+   // eslint-disable-next-line @typescript-eslint/no-unused-vars
    setAuthUser: (authUser: iAuthUser) => {}
 });
