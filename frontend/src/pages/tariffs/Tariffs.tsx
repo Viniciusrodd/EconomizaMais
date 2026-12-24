@@ -3,7 +3,7 @@
 import { useState, useContext } from 'react';
 
 // import css
-import styles from '@styles/pages/Tariffs.module.css';
+import styles from '@styles/pages/tariffs/Tariffs.module.css';
 
 // import components
 import Navbar from '@components/Navbar';
