@@ -1,6 +1,7 @@
 
 // imports
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // import css
 import styles from '@styles/pages/Dashboard.module.css';
@@ -28,6 +29,7 @@ const Dashboard = () => {
    // variables
    const [ currentIndex, setCurrentIndex ] = useState<number>(0);
    const perso_months = [ '', 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro' ];
+   const navigate = useNavigate();
 
 
    // hooks
@@ -155,7 +157,7 @@ const Dashboard = () => {
                               Sugestões sustentáveis
                            </h1>
                            <span className="material-symbols-outlined">globe</span>
-                           <button>
+                           <button type='button' onClick={ () => navigate('/insights') }>
                               Veja mais
                               <span className="material-symbols-outlined">arrow_forward_ios</span>
                            </button>

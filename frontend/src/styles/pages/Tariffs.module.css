@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+
+.data_container{
+   display: flex;
+   flex-direction: column;
+   justify-content: flex-start;
+   align-items: center;
+   height: 80vh;
+   width: 76vw;
+   margin-left: 15px;
+   border: 0px solid red;
+}
+
+
+.tariffs_header {
+   display: flex;
+   flex-direction: row;
+   justify-content: center;
+   align-items: center;
+   height: 8vh;
+   width: 100%;
+   border: 0px solid black;
+
+   & .symbol {
+      font-size: 32px;
+      padding: 8px;
+      border-radius: 10px;
+      color: var(--sidebar);
+      background-color: var(--background_sidebar);
+   }
+
+   & .title {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100%;
+      width: 45%;
+      border: 0px solid green;
+      margin: 0px 35% 0px 10px;
+
+      & h1 { font-size: 24px; }
+
+      & p {
+         font-size: 14px;
+         font-weight: 500;
+         color: var(--text_2);
+      }
+   }
+
+   & button {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      height: 48px;
+      width: 12vw;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: white;
+      background-color: var(--sidebar);
+      border: 0px solid var(--sidebar);
+
+      & span {
+         font-size: 22px;
+         margin-right: 5px;
+         color: white;
+      }
+   }
+}
+
+
+.tariffs_container {
+   display: flex;
+   flex-direction: row;
+   justify-content: space-between;
+   align-items: center;
+   min-height: 60%;
+   max-height: 60%;
+   margin-top: 30px;
+   width: 100%;
+   border: 0px solid black;
+
+   & .cards {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 90%;
+      width: 30%;
+      padding: 15px;
+      background-color: white;
+      border-radius: 10px;
+      transition: 
+         border ease-in-out 0.2s,
+         transform ease-in-out 0.2s;
+      
+      & .cards_header {
+         display: flex;
+         flex-direction: row;
+         justify-content: space-between;
+         align-items: flex-start;
+         height: 55%;
+         width: 100%;
+         border: 0px solid red;
+
+         & span {
+            font-size: 40px;
+            padding: 10px;
+            border-radius: 10px;
+            color: white;
+            background-color: var(--sidebar);
+         }
+         & .energy { color: var(--energy); background-color: var(--background_energy); }
+         & .water { color: var(--water); background-color: var(--background_water); }
+         & .gas { color: var(--gas); background-color: var(--background_gas); }
+
+         & .title_container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            height: 100%;
+            width: 77%;
+            border: 0px solid green;
+
+            & h1 { font-size: 22px; margin-bottom: 5px; }
+            & p { color: var(--text_2); font-size: 14px; text-align: left; }
+         }
+      }
+
+      & .cards_data {
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+         align-items: flex-start;
+         height: 25%;
+         width: 80%;
+         padding: 20px;
+         border-radius: 10px;
+         background-color: var(--background);
+
+         & h1 {
+            font-size: 30px;
+            margin-bottom: 3px;
+         }
+
+         & p {
+            color: var(--text_2);
+            font-weight: 450;
+            font-size: 16px;
+         }
+      }
+      & .cards_data_energy { border: 3px solid var(--background_energy); }
+      & .cards_data_water { border: 3px solid var(--background_water); }
+      & .cards_data_gas { border: 3px solid var(--background_gas); }
+
+      & button {
+         height: 48px;
+         width: 95%;
+         border: none;
+         border-radius: 10px;
+         font-size: 14px;
+         font-weight: bold;
+         color: white;
+         background-color: var(--color4);
+      }
+   }
+   & .cards_energy:hover { border: 3px solid var(--background_energy); transform: scale(1.01); }
+   & .cards_water:hover { border: 3px solid var(--background_water); transform: scale(1.01); }
+   & .cards_gas:hover { border: 3px solid var(--background_gas); transform: scale(1.01); }
+}

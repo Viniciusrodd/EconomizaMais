@@ -46,6 +46,19 @@ const Sidebar = () => {
 
          <button 
             type='button'
+            onClick={ () => redirect('/tarifas') }
+            className={ 
+               location.pathname === '/tarifas' || location.pathname === '/tarifas/criacao' || location.pathname.includes('/tarifas/edicao')
+               ? `${styles.sidebar_button} ${styles.active}` 
+               : styles.sidebar_button 
+            }
+         >
+            <span className="material-symbols-outlined">receipt_long</span>
+            Tarifas
+         </button>
+
+         <button 
+            type='button'
             onClick={ () => redirect('/consumosMensais') }
             className={ 
                location.pathname === '/consumosMensais' || location.pathname === '/consumosMensais/criacao' || location.pathname.includes('/consumosMensais/edicao')
@@ -56,6 +69,8 @@ const Sidebar = () => {
             <span className="material-symbols-outlined">calendar_month</span>
             Meses de consumo
          </button>
+
+         <hr className={ styles.sidebar_hr } />
 
          <button
             type='button' 

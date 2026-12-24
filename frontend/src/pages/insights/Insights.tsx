@@ -201,7 +201,7 @@ const Insights = () => {
 
                   <div className={ styles.title }>
                      <h1>Insights de sustentabilidade</h1>
-                     <p>Acompanhe anomalias, padrões e dicas de comsumo para sustentabilidade</p>
+                     <p>Acompanhe anomalias, padrões e dicas de consumo para sustentabilidade</p>
                   </div>
 
                   { loading ? (
