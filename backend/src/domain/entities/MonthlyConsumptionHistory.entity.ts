@@ -93,9 +93,11 @@ export class MonthlyConsumptionHistoryEntity {
       const prevValue = Number(prev[consume]);
       if (!prevValue || prevValue === 0) return 0;
 
-      return Number(
-         (((lastValue - prevValue) / prevValue) * 100).toFixed(2)
-      );
+      /*
+      return Number((((lastValue - prevValue) / prevValue) * 100).toFixed(2));
+      */
+
+      return Number((lastValue - prevValue).toFixed(2));
    };
 
 

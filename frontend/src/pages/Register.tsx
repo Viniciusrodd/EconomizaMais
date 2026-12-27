@@ -177,7 +177,7 @@ const Register = () => {
             <input 
                type="number" name="number_of_residents" 
                placeholder='Número de residentes'
-               autoComplete='off' value={userData.number_of_residents} 
+               autoComplete='off'
                onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setUserData(prev => ({
                   ...prev,
                   number_of_residents: Number(e.target.value)
