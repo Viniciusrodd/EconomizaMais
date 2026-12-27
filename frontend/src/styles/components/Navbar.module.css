@@ -18,7 +18,6 @@
    border-radius: 20px;
    background-color: transparent;
    transition: ease-in-out transform 0.2s;
-   cursor: pointer;
 
    & img {
       height: 100%;

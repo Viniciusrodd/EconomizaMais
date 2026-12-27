@@ -43,7 +43,7 @@ const Insights = () => {
    });
 
    // hooks
-   const { insightsList, insightsAdvice } = useInsights();
+   const { insightsList, setInsightsList, insightsAdvice } = useInsights();
    
    // context
    const { loading, setLoading } = useContext(LoadingContext);
@@ -132,7 +132,9 @@ const Insights = () => {
 
          setTimeout(async () => {
             closeModal();
-            navigate('/');
+            setCurrentIndex(0);
+            setCategoryButton('anomalies');
+            setInsightsList((prev) => prev.filter(i => i.id !== id));
          }, 4000);
       }
       catch(error){
@@ -269,7 +271,7 @@ const Insights = () => {
                   
                   { loading ? (
                      <Loading />
-                  ) : (
+                  ) : insightsFilteredList[currentIndex].id !== "" && (
                      <button type='button' className={ styles.delete_btt } onClick={ () => deleteConfirm(insightsFilteredList[currentIndex].id) }>
                         <span className="material-symbols-outlined">delete</span>
                         Excluir

@@ -280,5 +280,8 @@
       & .good_consumption:hover, .bad_consumption:hover {
          transform: scale(1.02);
       }
+
+      & .good_consumption { color: var(--color5); }
+      & .bad_consumption { color: var(--color4); }
    }
 }

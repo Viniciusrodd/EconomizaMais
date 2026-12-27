@@ -41,7 +41,7 @@ const useInsights = () => {
             if (!response.success || !response.data) throw new Error(response.errorMessage);
             if (response.data.length == 0) return;
 
-            setInsightsList(response.data);
+            if (response.data.length > 0) setInsightsList(response.data);
          }
          catch(error){
             console.error('❌ Error at check insights: ', error);
@@ -59,7 +59,7 @@ const useInsights = () => {
    }, []);
    
    
-   return { insightsList, insightsAdvice };
+   return { insightsList, setInsightsList, insightsAdvice };
 };
 
 export default useInsights;

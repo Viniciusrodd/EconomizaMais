@@ -187,7 +187,7 @@ const CreateTariffs = () => {
                               <input 
                                  required
                                  type="number" name="gas" 
-                                 placeholder={ `ex: R$ 6.50 /m3` }
+                                 placeholder={ `ex: R$ 25.00 /m3` }
                                  autoComplete='off'
                                  step="0.01" min="0"
                                  onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setTariffs(prev => ({

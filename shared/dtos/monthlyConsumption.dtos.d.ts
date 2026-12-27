@@ -33,3 +33,11 @@ export interface MonthlyConsumptionSummaryDTO {
    highest_consume_month: string | null;
    variation_last_month: number;
 }
+
+// consumption score - max consume p/ month national recommedation: 150kwh, 10m3, 15m3
+export interface iConsumptionScore {
+   id: string;
+   year: number;
+   month: number;
+   consumption: number;
+}

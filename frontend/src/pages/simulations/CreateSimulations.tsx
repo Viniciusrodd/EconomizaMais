@@ -216,7 +216,7 @@ const CreateSimulations = () => {
                               className={ styles.save }
                               type='submit'
                               >
-                              Salvar consumo
+                              Salvar simulação
                            </button>
                         </div>
                      ) }

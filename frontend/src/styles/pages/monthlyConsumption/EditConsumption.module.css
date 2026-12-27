@@ -216,7 +216,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      height: 60%;
+      height: 50%;
       width: 20%;
       padding: 0px 22px;
       background-color: white;
@@ -234,6 +234,7 @@
          & li {
             text-align: left;
             margin-bottom: 5px;
+            font-size: 14px;
          }
       }
    }

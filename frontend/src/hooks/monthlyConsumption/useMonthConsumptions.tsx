@@ -47,7 +47,7 @@ const useMonthConsumptions = () => {
             });
       
             // set month cons
-            setMonthConsList(sortedResponse);
+            if (response.data.length > 0) setMonthConsList(sortedResponse);
          }
          catch (error) {
             console.error('❌ Error at check monthly consumptions: ', error);
@@ -65,7 +65,7 @@ const useMonthConsumptions = () => {
    }, []);
 
 
-   return { monthConsList, monthConsAdvice }
+   return { monthConsList, setMonthConsList, monthConsAdvice }
 };
 
 export default useMonthConsumptions;

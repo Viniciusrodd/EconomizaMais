@@ -13,6 +13,7 @@ import React, { useState, useEffect, useContext } from 'react';
 
 // import interfaces
 import type { iModal } from '@interfeces/frontend/Modal.interface';
+import type { CreateUserDTO } from '@DTOs/User.dtos';
 
 // import components
 import Modal from '@components/Modal';
@@ -34,9 +35,7 @@ const Register = () => {
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       onClose: () => {}, modalEvent: () => {}
    });
-   const [ name, setName ] = useState<string>('');
-   const [ residence_name, setResidence_name ] = useState<string>('');
-   const [ number_of_residents, setNumber_of_residents ] = useState<string>('');
+   const [ userData, setUserData ] = useState<CreateUserDTO>({ name: '', residence_name: '', number_of_residents: 0 });
    const [ redirect, setRedirect ] = useState<boolean>(false);
    const { loading, setLoading } = useContext(LoadingContext);
    const { setStatus, setAuthUser } = useContext(AuthUserContext);
@@ -78,15 +77,8 @@ const Register = () => {
       e.preventDefault();
       setLoading(true);
 
-      // user data setup
-      const data = {
-         name,
-         residence_name,
-         number_of_residents: Number(number_of_residents)
-      };
-
       try{
-         const response = await userService.signIn(data);
+         const response = await userService.signIn(userData);
          if (!response.success || !response.data) throw new Error(response.errorMessage);
 
          setLoading(false);
@@ -167,20 +159,29 @@ const Register = () => {
             <input 
                type="text" name="name" 
                placeholder='Nome'
-               autoComplete='off' value={ name } 
-               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value) }
+               autoComplete='off' value={ userData.name } 
+               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setUserData(prev => ({
+                  ...prev,
+                  name: e.target.value
+               })) }
             />
             <input 
                type="text" name="residence_name" 
                placeholder='Nome de residência'
-               autoComplete='off' value={ residence_name } 
-               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setResidence_name(e.target.value) } 
+               autoComplete='off' value={ userData.residence_name } 
+               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setUserData(prev => ({
+                  ...prev,
+                  residence_name: e.target.value
+               })) } 
             />
             <input 
                type="number" name="number_of_residents" 
                placeholder='Número de residentes'
-               autoComplete='off' value={number_of_residents} 
-               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setNumber_of_residents(e.target.value) } 
+               autoComplete='off' value={userData.number_of_residents} 
+               onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setUserData(prev => ({
+                  ...prev,
+                  number_of_residents: Number(e.target.value)
+               })) } 
             />
 
             { loading ? (

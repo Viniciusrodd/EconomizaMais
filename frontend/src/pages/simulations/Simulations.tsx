@@ -46,7 +46,7 @@ const Simulations = () => {
    });
 
    // hooks
-   const { simulationsList, simulationAdvice } = useSimulations();
+   const { simulationsList, setSimulationsList, simulationAdvice } = useSimulations();
 
    // context
    const { loading, setLoading } = useContext(LoadingContext);
@@ -141,7 +141,9 @@ const Simulations = () => {
 
          setTimeout(async () => {
             closeModal();
-            navigate('/');
+            setCurrentIndex(0);
+            setTargetTypeButton('all');
+            setSimulationsList((prev) => prev.filter(s => s.id !== id));
          }, 4000);
       }
       catch(error){
@@ -320,14 +322,14 @@ const Simulations = () => {
                      <p>{ simulationsFilteredList[currentIndex].feedback }</p>
                   </div>
                   
-                  { loading ? (
+                  { loading ? ( 
                      <Loading />
-                  ) : (
+                  ) : simulationsFilteredList[currentIndex].id !== "" && (
                      <button type='button' className={ styles.delete_btt } onClick={ () => deleteConfirm(simulationsFilteredList[currentIndex].id) }>
                         <span className="material-symbols-outlined">delete</span>
                         Excluir simulação
                      </button>
-                  ) }
+                  ) } 
                </div>
             </div>
          </div>

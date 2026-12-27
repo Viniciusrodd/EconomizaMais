@@ -1,6 +1,8 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 
 // imports
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 // import interfaces
 import type { TariffResponseDTO } from '@DTOs/Tariffs.dtos';
@@ -13,6 +15,7 @@ import { tariffService } from '@services/Tariffs.service';
 
 const useTariffs = () => {
    // hook states
+   const navigate = useNavigate();
    const [ tariffs, setTariffs ] = useState<TariffResponseDTO>({
       id: "", energy_tariff: 0, water_tariff: 0, gas_tariff: 0, 
       created_at: new Date(), updated_at: new Date(),
@@ -23,12 +26,14 @@ const useTariffs = () => {
    });
 
 
-   // close modal
-   const closeModal = () => {
+   // redirect + clear modal
+   const redirect = () => {
       setTariffsAdvice({
-         title: "", msg: "", bttClose: false, bttEvent: false, display: false,
+         title: "", msg: "", bttEvent: false, bttClose: false, display: false,
          onClose: () => {}, modalEvent: () => {}
       });
+
+      navigate('/tarifas/criacao');
    };
 
    
@@ -48,9 +53,10 @@ const useTariffs = () => {
             setTariffsAdvice({
                title: 'Espere ❕', 
                msg: `${error}`, 
-               bttClose: 'Tentar novamente', bttEvent: false, 
+               bttClose: false, bttEvent: 'Registrar Tarifas', 
                display: true,
-               onClose: closeModal
+               onClose: () => {},
+               modalEvent: redirect
             });
          }
       };

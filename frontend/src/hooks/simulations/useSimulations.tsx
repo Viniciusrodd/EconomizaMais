@@ -41,7 +41,7 @@ const useSimulations = () => {
             if (!response.success || !response.data) throw new Error(response.errorMessage);
             if (response.data.length == 0) return;
 
-            setSimulationsList(response.data);
+            if (response.data.length > 0) setSimulationsList(response.data);
          }
          catch(error){
             console.error('❌ Error at check simulations: ', error);
@@ -59,7 +59,7 @@ const useSimulations = () => {
    }, []);
    
    
-   return { simulationsList, simulationAdvice };
+   return { simulationsList, setSimulationsList, simulationAdvice };
 };
 
 export default useSimulations;

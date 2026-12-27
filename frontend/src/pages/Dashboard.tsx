@@ -173,7 +173,7 @@ const Dashboard = () => {
                <div className={ styles.months_statistics }>
                   <div className={ styles.statistics_header }>
                      <h1>Registros de consumo</h1>
-                     <button>
+                     <button type='button' onClick={ () => navigate('/consumosMensais') }>
                         Veja mais
                         <span className="material-symbols-outlined">arrow_forward_ios</span>
                      </button>
@@ -245,14 +245,14 @@ const Dashboard = () => {
                         <hr />
 
                         { /* max consume p/ month national recommedation: 150kwh, 10m3, 15m3 */ }
-                        { monthConsList && monthConsList.map(month => (
-                           consumptionScore > 1 ? (
-                              <span key={month.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
-                                 thumb_down
+                        { consumptionScore && consumptionScore.map(c => (
+                           c.consumption > 1 ? (
+                              <span key={c.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
+                                 sentiment_dissatisfied
                               </span>
                            ) : (
-                              <span key={month.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
-                                 thumb_up
+                              <span key={c.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
+                                 sentiment_very_satisfied
                               </span>
                            )              
                         )) }

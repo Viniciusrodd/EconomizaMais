@@ -32,9 +32,9 @@ const useUserData = () => {
    };
 
    
-   // get tariffs
+   // get user data
    useEffect(() => {
-      const fetchTariffs = async () => {
+      const fetchUser = async () => {
          try {
             const response: iApiResponse<UserResponseDTO> = await userService.getUser();
             if(!response.success || !response.data) throw new Error(response.errorMessage);
@@ -54,7 +54,7 @@ const useUserData = () => {
             });
          }
       };
-      fetchTariffs();
+      fetchUser();
    }, []);
 
 

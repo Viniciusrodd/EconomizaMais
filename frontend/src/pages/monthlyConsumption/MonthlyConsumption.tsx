@@ -41,7 +41,7 @@ const MonthlyConsumption = () => {
 
    // hooks
    const { tariffs, tariffsAdvice } = useTariffs();
-   const { monthConsList, monthConsAdvice } = useMonthConsumptions();
+   const { monthConsList, setMonthConsList, monthConsAdvice } = useMonthConsumptions();
 
 
    // modal advice
@@ -107,7 +107,17 @@ const MonthlyConsumption = () => {
 
          setTimeout(async () => {
             closeModal();
-            navigate('/');
+            setCurrentIndex(0);
+
+            if (monthConsList.length == 1) { 
+               setMonthConsList([{
+                  id: "", year: 0, month: 0, energy_kwh: 0, water_m3: 0, gas_m3: 0, 
+                  created_at: new Date(), updated_at: new Date()
+               }]);
+            }
+            else { 
+               setMonthConsList((prev) => prev.filter(m => m.id !== id)); 
+            }
          }, 4000);
 
       }
@@ -182,28 +192,34 @@ const MonthlyConsumption = () => {
             <div className={ styles.data_container }>
                <div className={ styles.options }>
                   <div className={ styles.month }>
-                     <button type='button' onClick={ goPrev }>
-                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
-                           arrow_circle_left
-                        </span>
-                     </button>
+                     { monthConsList.length > 1 && (
+                        <button type='button' onClick={ goPrev }>
+                           <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
+                              arrow_circle_left
+                           </span>
+                        </button>
+                     ) }
 
-                     <h1>
+                     <h1 className={ monthConsList.length == 1 ? `${styles.no_navigate}` : ''  }>
                         Mês de consumo - {
-                           monthConsList[currentIndex].month <= 9 ? `0${monthConsList[currentIndex].month}` : monthConsList[currentIndex].month
+                           monthConsList[currentIndex].month > 0 && monthConsList[currentIndex].month <= 9 ? 
+                           `0${monthConsList[currentIndex].month}` : 
+                           monthConsList[currentIndex].month
                         }/{monthConsList[currentIndex].year}
                      </h1>
                      
-                     <button type='button' onClick={ goNext }>
-                        <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
-                           arrow_circle_right
-                        </span>
-                     </button>
+                     { monthConsList.length > 1 && (
+                        <button type='button' onClick={ goNext }>
+                           <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
+                              arrow_circle_right
+                           </span>
+                        </button>
+                     ) }
                   </div>
 
                   { loading ? (
                      <Loading />
-                  ) : (
+                  ) : monthConsList[currentIndex].id !== "" ? (
                      <div className={ styles.buttons }>
                         <button type='button' className={ styles.create } onClick={ () => navigate('/consumosMensais/criacao') }>
                            <span className="material-symbols-outlined">add</span>
@@ -220,6 +236,11 @@ const MonthlyConsumption = () => {
                            Excluir consumo
                         </button>
                      </div>
+                  ) : (
+                     <button type='button' className={ `${styles.single_create_btt} ${styles.create}` } onClick={ () => navigate('/consumosMensais/criacao') }>
+                        <span className="material-symbols-outlined">add</span>
+                        Criar consumo
+                     </button>
                   ) }
                </div>
 
