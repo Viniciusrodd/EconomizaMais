@@ -58,12 +58,14 @@ describe('Navbar tests', () => {
       expect(screen.getByAltText('logo')).toBeInTheDocument();
    });
 
+
    // welcome message
    it('should render welcome message', () => {
       render(<Navbar />);
       expect(screen.getByText('Olá, Vinícius')).toBeInTheDocument();
    });
 
+   
    // user account redirect
    it('should redirect to "/usuario" at button click', () => {
       render(<Navbar />);
@@ -73,13 +75,40 @@ describe('Navbar tests', () => {
       expect(navigateMock).toHaveBeenCalledWith('/usuario');
    });
 
+
    // selected button
    it('should apply "selected" class when in "/usuario" route', () => {
       pathname = '/usuario';
       render(<Navbar />);
 
-      const button = screen.getByRole('button');
-      expect(button.className).toMatch(/selected/);
+      expect(screen.getByRole('button').className).toMatch(/selected/);
+   });
+
+
+   // user name < 30
+   it('should render user lesser than 30 characteres', () => {
+      render(<Navbar />);
+      expect(screen.getByText(`Olá, ${ authUser.name }`)).toBeInTheDocument();
+   });
+
+
+   // user name > 30
+   it('should render user greater than 30 characteres', () => {
+      authUser.name = 'Pedro de Alcântara João Carlos';
+      
+      render(<Navbar />);
+      expect(screen.getByText(`Olá, ${ authUser.name }`)).toBeInTheDocument();
+   });
+
+
+   // loading true
+   it('should not navigate when loading is true', () => {
+      loading = true;
+      render(<Navbar />);
+
+      fireEvent.click(screen.getByRole('button'));
+
+      expect(navigateMock).not.toHaveBeenCalled();
    });
 
 });
