@@ -18,9 +18,11 @@ import { LoadingContext } from '@contexts/Loading/Loading.context';
 
 // navbar
 const Navbar = () => {
-   //// variables
+   // variables
    const location = useLocation();
    const navigate = useNavigate();
+   
+   // contexts
    const { authUser } = useContext(AuthUserContext);
    const { loading } = useContext(LoadingContext);
 
@@ -49,7 +51,7 @@ const Navbar = () => {
             <img src={ handshake_img } alt="user_img" />
 
             <h2>
-               { authUser.name.length > 18 ? `Olá, ${ authUser.name }...` : `Olá, ${ authUser.name }` }
+               { authUser.name.length > 30 ? `Olá, ${ authUser.name.slice(0, 30) }...` : `Olá, ${ authUser.name }` }
             </h2>            
          </button>
       </div>

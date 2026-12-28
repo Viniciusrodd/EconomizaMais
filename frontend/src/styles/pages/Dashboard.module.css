@@ -180,13 +180,13 @@
       align-items: center;
       height: 5vh;
       width: 90%;
-      margin: 10px 0px 10px 0px;
+      margin: 10px 0px 5px 0px;
       border: 0px solid red;
-
+         
       & h1 {
          font-size: 20px;
          color: var(--text_2);
-      }
+      }   
 
       & button {
          display: flex;
@@ -222,6 +222,7 @@
       height: 19vh;
       width: 85%;
       padding: 0px 25px;
+      margin-bottom: 5px;
       overflow-y: auto;
       border: 0px solid green;
    }
@@ -272,16 +273,27 @@
          transform: scale(1.02);
       }
 
-      & .good_consumption, .bad_consumption {
-         font-size: 22px; 
+      .score_container {
+         display: flex;
+         flex-direction: row;
+         align-items: flex-start;
+         justify-content: flex-start;
          margin-bottom: 10px;
-         transition: transform ease-in-out 0.3s;
-      }
-      & .good_consumption:hover, .bad_consumption:hover {
-         transform: scale(1.02);
-      }
+         width: 70%;
+         border: 0px solid red;
+         
+         & p { margin: 0px 0px 0px 5px; font-style: italic; }
+         & p:hover { transform: none; }
 
-      & .good_consumption { color: var(--color5); }
-      & .bad_consumption { color: var(--color4); }
+         & .good_consumption, .bad_consumption { font-size: 22px; }
+         & .good_consumption { color: var(--color5); }
+         & .bad_consumption { color: var(--color4); }
+      }
+   }
+
+   & .info {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text_2);
    }
 }

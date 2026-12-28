@@ -32,9 +32,9 @@
 .nav_account{
    display: flex;
    align-items: center;
-   justify-content: space-around;
+   justify-content: flex-end;
    height: 70%;
-   max-width: 18vw;
+   max-width: 70%;
    text-transform: none;
    font-size: 16px;
    padding: 0px 10px;
@@ -43,10 +43,12 @@
    background-color: transparent;
    cursor: pointer;
    transition: ease-in-out transform 0.2s;
+   border: 0px solid red;
 
    & img{
       height: 40px;
       width: 40px;
+      margin-right: 5px;
    }
 
    & h2{

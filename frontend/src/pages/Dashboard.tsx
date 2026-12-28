@@ -179,7 +179,6 @@ const Dashboard = () => {
                      </button>
                   </div>
 
-                  
                   <div className={ styles.columns_container }>
                      <div className={ styles.column }>
                         <div className={ styles.column_title }>
@@ -247,17 +246,27 @@ const Dashboard = () => {
                         { /* max consume p/ month national recommedation: 150kwh, 10m3, 15m3 */ }
                         { consumptionScore && consumptionScore.map(c => (
                            c.consumption > 1 ? (
-                              <span key={c.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
-                                 sentiment_dissatisfied
-                              </span>
+                              <div className={ styles.score_container }>
+                                 <span key={c.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
+                                    sentiment_dissatisfied
+                                 </span>
+                                 <p>alto</p>
+                              </div>
                            ) : (
-                              <span key={c.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
-                                 sentiment_very_satisfied
-                              </span>
+                              <div className={ styles.score_container }>
+                                 <span key={c.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
+                                    sentiment_very_satisfied
+                                 </span>
+                                 <p>baixo</p>
+                              </div>
                            )              
                         )) }
                      </div>
                   </div>
+
+                  <p className={ styles.info }>
+                     *Recomendação nacional de consumo máximo por mês: 150kwh, 10m3, 15m3*
+                  </p>
                </div>
             </div>
          </div>
