@@ -1,6 +1,6 @@
 
 // imports
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path';
 
@@ -24,5 +24,22 @@ export default defineConfig({
 
          '@root': path.resolve(__dirname, 'src')
       }
+   },
+   test: {
+      globals: true, // to use describe/it/expect without import
+      environment: 'jsdom', // simulates DOM
+      setupFiles: ['./src/setupTests.ts'], // global setup file
+      css: true, // process CSS in tests
+      coverage: {
+         provider: 'v8',
+         reporter: ['text', 'html', 'lcov'],
+         include: ['src/**/*.{ts,tsx}'],
+         exclude: [
+            'src/main.tsx',
+            'src/**/*.d.ts',
+            'src/**/*.stories.{ts,tsx}',
+            'src/types/**',
+         ]
+      },
    }
 });
