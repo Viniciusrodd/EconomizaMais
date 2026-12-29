@@ -5,18 +5,12 @@ import styles from '@styles/components/DonutChart.module.css';
 // import hooks
 import type React from 'react';
 
-// utils
-type DonutChartProps = {
-   percent: number;
-   summary?: {
-      average?: number;
-      visualPercent: number;
-   };
-};
+// import interfaces
+import type { iDonutChartProps } from '@interfeces/frontend/DonutChart.interface';
 
 
 // donut chart 
-const DonutChart: React.FC<DonutChartProps> = ({ percent, summary }) => {
+const DonutChart: React.FC<iDonutChartProps> = ({ percent, summary }) => {
    const safePercent = Math.min(Math.max(percent, 0), 100);
 
    // style set
@@ -29,13 +23,13 @@ const DonutChart: React.FC<DonutChartProps> = ({ percent, summary }) => {
 
 
    return (
-      <div className={ styles.donut } style={ dynamic_style }>
+      <div className={ styles.donut } style={ dynamic_style } data-testid="donut">
          { summary?.average ? (
-            <div className={ styles.donut_hole }>
+            <div className={ styles.donut_hole } data-testid="donut_hole_average">
                { summary?.average }
             </div>
          ) : (
-            <div className={ styles.donut_hole }>
+            <div className={ styles.donut_hole } data-testid="donut_hole_safePercent">
                { safePercent }%
             </div>
          ) }

@@ -7,9 +7,6 @@ import { describe, it, expect } from 'vitest';
 // import components
 import Modal from '@components/Modal';
 
-// import css
-import styles from '@styles/components/Modal.module.css';
-
 
 // tests
 describe('Modal tests', () => {
@@ -24,7 +21,7 @@ describe('Modal tests', () => {
          />
       );
 
-      expect(screen.getByTestId('display')).toHaveClass(styles.modal);
+      expect(screen.getByTestId('display')).toBeVisible();
    });
 
 
@@ -38,7 +35,7 @@ describe('Modal tests', () => {
          />
       );
 
-      expect(screen.getByTestId('display')).toHaveClass(styles.hidden);
+      expect(screen.getByTestId('display')).not.toBeVisible();
    });
 
 
@@ -55,8 +52,8 @@ describe('Modal tests', () => {
          />
       );
 
-      expect(screen.getByText(title)).toHaveTextContent(title);
-      expect(screen.getByText(message)).toHaveTextContent(message);
+      expect(screen.getByText(title)).toBeInTheDocument();
+      expect(screen.getByText(message)).toBeInTheDocument();
    });
 
 
@@ -78,10 +75,10 @@ describe('Modal tests', () => {
       };
       
       render(<Wrapper />);
-      expect(screen.getByTestId('display')).toHaveClass(styles.modal);
+      expect(screen.getByTestId('display')).toBeVisible();
 
       fireEvent.click(screen.getByText(bttClose));
-      expect(screen.getByTestId('display')).toHaveClass(styles.hidden);
+      expect(screen.getByTestId('display')).not.toBeVisible();
    });
 
 
