@@ -8,7 +8,7 @@ import loading_img from '@images/utils/loading.png';
 
 const Loading = () => {
    return (
-      <div className={ styles.loading_container }>
+      <div className={ styles.loading_container } data-testid="loading_container">
          <img 
             src={ loading_img } 
             alt="loading_png"
