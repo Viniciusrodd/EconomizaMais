@@ -13,7 +13,7 @@ import type React from 'react';
 // modal
 const Modal: React.FC<iModal> = ({ title, msg, bttClose, bttEvent, display, onClose, modalEvent }) => {
    return (
-      <div className={ display ? styles.modal : styles.hidden }>
+      <div className={ display ? styles.modal : styles.hidden } data-testid="display">
          <div className={ styles.modal_content }>
             <h2 className={styles.h2_modal }>
                { title }
