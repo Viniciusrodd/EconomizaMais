@@ -94,10 +94,10 @@ describe('Navbar tests', () => {
 
    // user name > 30
    it('should render user greater than 30 characteres', () => {
-      authUser.name = 'Pedro de Alcântara João Carlos';
+      authUser.name = 'Pedro de Alcântara João Carlos Pereira';
       
       render(<Navbar />);
-      expect(screen.getByText(`Olá, ${ authUser.name }`)).toBeInTheDocument();
+      expect(screen.getByText(`Olá, ${ authUser.name.slice(0, 30) }...`)).toBeInTheDocument();
    });
 
 
