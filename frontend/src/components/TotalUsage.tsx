@@ -38,35 +38,44 @@ const TotalUsage: React.FC<iTotalUsage> = ({ energy, water, gas }) => {
 
 
    return (
-      <div className={ styles.data_container }>
+      <div className={ styles.data_container } data-testid="display">
          <h1 className={ styles.title }>Consumo total</h1>
 
          <div className={ styles.data }>
             <div className={ `${styles.usage} ${styles.energy}` }>
                <p>Energia.</p>
                <div 
+                  data-testid="energy_bar"
                   className={ `${styles.bar} ${styles.energy_bar}` }
                   style={{ width: `${energyVisualPercent()}%` }}
                ></div>
-               <p>{ energy.toFixed(2) } Kwh</p>
+               <p data-testid="energy">
+                  { energy.toFixed(2) } Kwh
+               </p>
             </div>
 
             <div className={ `${styles.usage} ${styles.water}` }>
                <p>Água.</p>
                <div 
+                  data-testid="water_bar"
                   className={ `${styles.bar} ${styles.water_bar}` }
                   style={{ width: `${waterVisualPercent()}%` }}
                ></div>
-               <p>{ water.toFixed(2) } m3</p>
+               <p data-testid="water">
+                  { water.toFixed(2) } m3
+               </p>
             </div>
 
             <div className={ `${styles.usage} ${styles.gas}` }>
                <p>Gás.</p>
                <div 
+                  data-testid="gas_bar"
                   className={ `${styles.bar} ${styles.gas_bar}` }
                   style={{ width: `${gasVisualPercent()}%` }}
                ></div>
-               <p>{ gas.toFixed(2) } m3</p>
+               <p data-testid="gas">
+                  { gas.toFixed(2) } m3
+               </p>
             </div>
          </div>
       </div>

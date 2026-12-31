@@ -11,11 +11,14 @@ import Navbar from '@components/Navbar';
 import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 import { LoadingContext } from '@contexts/Loading/Loading.context';
 
+// import interfaces
+import type { iAuthUser } from '@interfeces/frontend/AuthUser.interface';
+
 
 // utils
 const navigateMock = vi.fn();
 let pathname = '/';
-let authUser = { id: '1', name: 'Vinícius', residence_name: '', number_of_residents: 1 };
+let authUser: iAuthUser;
 let loading = false;
 
 
