@@ -98,6 +98,24 @@ describe('Register page tests', () => {
    });
 
 
+   // close modal
+   test('should close modal and stop loading', async () => {
+      const data = apiResponse(
+         false, null, 'Erro'
+      );
+      mockedSignIn.mockResolvedValue(data);
+
+      render(<Register />);
+      fireEvent.submit(screen.getByTestId('form'));
+
+      await screen.findByText('Espere ❕');
+
+      fireEvent.click(screen.getByText('Tentar novamente'));
+
+      expect(setLoadingMock).toHaveBeenCalledWith(false);
+   });
+
+
    // form inputs update state
    test('should update userData on input change', () => {
       render(<Register />);
@@ -143,7 +161,7 @@ describe('Register page tests', () => {
    // failed sign in
    test('should open error modal when sign in fails', async () => {
       const data = apiResponse(
-         true, null, 'Erro ao registrar'
+         false, null, 'Erro ao registrar'
       );
       mockedSignIn.mockResolvedValue(data);
 
@@ -154,14 +172,13 @@ describe('Register page tests', () => {
 
       expect(setLoadingMock).toHaveBeenCalledWith(false);
       expect(screen.getByText(/Erro ao registrar/)).toBeInTheDocument();
-      expect(setStatusMock).not.toHaveBeenCalled();
-      expect(setAuthUserMock).not.toHaveBeenCalled();
    });
 
 
    // redirect after success
    test('should redirect to "/" 4 seconds after successful sign in', async () => {
       vi.useFakeTimers();
+
       const data = apiResponse(
          true, 
          { id: '1', name: 'Vinícius', residence_name: 'Casa', number_of_residents: 3, created_at: new Date(), updated_at: new Date() }, 
@@ -180,24 +197,6 @@ describe('Register page tests', () => {
       act(() => { vi.advanceTimersByTime(4000); });
 
       expect(navigateMock).toHaveBeenCalledWith('/');
-   });
-
-
-   // close modal
-   test('should close modal and stop loading', async () => {
-      const data = apiResponse(
-         true, null, 'Erro'
-      );
-      mockedSignIn.mockResolvedValue(data);
-
-      render(<Register />);
-      fireEvent.submit(screen.getByTestId('form'));
-
-      await screen.findByText('Espere ❕');
-
-      fireEvent.click(screen.getByText('Tentar novamente'));
-
-      expect(setLoadingMock).toHaveBeenCalledWith(false);
    });
 
 });

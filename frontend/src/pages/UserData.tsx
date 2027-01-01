@@ -1,7 +1,6 @@
 
 // imports
 import { useState, useContext } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 // import css
 import styles from '@styles/pages/UserData.module.css';
@@ -31,7 +30,6 @@ import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 // user data
 const UserData = () => {
    // variables
-   const navigate = useNavigate();
    const [ modal, setModal ] = useState<iModal>({
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
       modalEvent: () => {}, onClose: () => {}
@@ -39,6 +37,8 @@ const UserData = () => {
    const [ name, setName ] = useState<string>('');
    const [ residence_name, setResidence_name ] = useState<string>('');
    const [ number_of_residents, setNumber_of_residents ] = useState<number>(0);
+
+   // contexts
    const { loading, setLoading } = useContext(LoadingContext);
    const { setStatus, authUser, setAuthUser } = useContext(AuthUserContext);
 
@@ -53,7 +53,8 @@ const UserData = () => {
 
 
    // edit user
-   const editUser = async () => {
+   const editUser = async (e: React.FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
       setLoading(true);
 
       const data: UpdateUserDTO = {};
@@ -79,7 +80,6 @@ const UserData = () => {
 
          setTimeout(() => {
             closeModal();
-            navigate('/');
          }, 4000);
       }
       catch(error){
@@ -115,7 +115,8 @@ const UserData = () => {
       setLoading(true);
 
       try{
-         await userService.deleteUser();
+         const response = await userService.deleteUser();
+         if(!response.success || !response.data) throw new Error(response.errorMessage);
 
          setLoading(false);
          setModal({
@@ -125,7 +126,6 @@ const UserData = () => {
             display: true,
             onClose: () => {}
          });
-
          
          // refresh user data
          setTimeout(() => {
@@ -135,7 +135,7 @@ const UserData = () => {
          }, 4000);
       }
       catch(error){
-         console.error('❌ Error at delete monthly consumption: ', error);
+         console.error('❌ Error at delete user data: ', error);
          setLoading(false);
 
          setModal({
@@ -153,7 +153,7 @@ const UserData = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid="userData">
          { /* modal */ }
          <Modal 
             title={ modal.title }
@@ -177,7 +177,10 @@ const UserData = () => {
                   <img src={ profile_img } alt="profile_img" />
                </div>
 
-               <div
+               <form
+                  data-testid="form"
+                  onSubmit={ editUser }
+                  method='post'
                   className={ styles.container }
                >
                   <h1 className={ styles.title }>Seus dados pessoais</h1>
@@ -210,18 +213,18 @@ const UserData = () => {
                      <Loading />
                   ) : (
                      <div className={ styles.buttons }>
-                        <button type='submit' className={ `${styles.edit_btt} ${styles.delete}` } onClick={ deleteConfirm }>
+                        <button data-testid="deleteBtt" type='button' className={ `${styles.edit_btt} ${styles.delete}` } onClick={ deleteConfirm }>
                            <span className="material-symbols-outlined">delete</span>
                            Deletar
                         </button>
 
-                        <button type='submit' className={ `${styles.edit_btt} ${styles.edit}` } onClick={ editUser }>
+                        <button type='submit' className={ `${styles.edit_btt} ${styles.edit}` }>
                            <span className="material-symbols-outlined">edit_square</span>
                            Editar
                         </button>
                      </div>
                   ) }
-               </div>
+               </form>
             </div>
          </div>
       </div>

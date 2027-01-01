@@ -70,7 +70,7 @@ class UserService {
 
 
    // delete user
-   public async deleteUser(): Promise<iApiResponse<UserResponseDTO>> {
+   public async deleteUser(): Promise<iApiResponse<void>> {
       try{
          const res = await axios.delete(userRoute);
          return res.data;

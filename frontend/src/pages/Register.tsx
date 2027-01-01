@@ -37,6 +37,8 @@ const Register = () => {
    });
    const [ userData, setUserData ] = useState<CreateUserDTO>({ name: '', residence_name: '', number_of_residents: 0 });
    const [ redirect, setRedirect ] = useState<boolean>(false);
+
+   // contexts
    const { loading, setLoading } = useContext(LoadingContext);
    const { setStatus, setAuthUser } = useContext(AuthUserContext);
 
