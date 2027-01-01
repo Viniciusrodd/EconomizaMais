@@ -6,18 +6,14 @@ import styles from '@styles/pages/NotFound.module.css';
 import { useNavigate } from 'react-router-dom';
 
 
-
-// not found page
 const NotFound = () => {
-   //// variables
+   // variables
    const navigate = useNavigate();
 
-
-   //// jsx
-
+   // jsx
 
    return (
-      <div className={ styles.container }>
+      <div className={ styles.container } data-testid="notFound">
          <h1>Oops!</h1>
          <h2>404 - Página não encontrada...</h2>
          <button type='button' onClick={ () => navigate('/') }>
