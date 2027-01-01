@@ -40,7 +40,7 @@ const Navbar = () => {
 
    return (
       <div className={ styles.nav_container }>
-         <div className={ styles.logo }>
+         <div className={ styles.logo } data-testid="logo">
             <img src={ logo_img } alt="logo" />
          </div>
          

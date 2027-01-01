@@ -32,7 +32,7 @@ const Sidebar = () => {
 
 
    return (
-      <div className={ styles.sidebar_container }>
+      <div className={ styles.sidebar_container } data-testid="sidebar">
          <button 
             type='button' 
             onClick={ () => redirect('/') }

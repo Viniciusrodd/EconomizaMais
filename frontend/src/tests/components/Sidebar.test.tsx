@@ -1,7 +1,7 @@
 
 // imports
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { useContext } from 'react';
 
 // import components
@@ -55,8 +55,16 @@ beforeEach(() => {
 // tests
 describe('Sidebar tests', () => {
 
+   // show display
+   test('should display sidebar', () => {
+      render(<Sidebar />);
+
+      expect(screen.getByTestId('sidebar')).toBeVisible();
+   });
+
+
    // buttons redirects
-   it.each(routes)('should redirects to $path on "$label" click', ({ label, path }) => {
+   test.each(routes)('should redirects to $path on "$label" click', ({ label, path }) => {
       render(<Sidebar />);
 
       fireEvent.click(screen.getByText(label));
@@ -67,7 +75,7 @@ describe('Sidebar tests', () => {
 
 
    // buttons active style
-   it.each(routes)('should marks "$label" as active on $path', ({ label, path }) => {
+   test.each(routes)('should marks "$label" as active on $path', ({ label, path }) => {
       pathname = path;
       render(<Sidebar />);
 
@@ -76,7 +84,7 @@ describe('Sidebar tests', () => {
 
 
    // loading true
-   it('should not navigate when loading is true', () => {
+   test('should not navigate when loading is true', () => {
       loading = true;
       render(<Sidebar />);
 

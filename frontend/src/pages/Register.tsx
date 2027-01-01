@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
+// imports
+import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useContext } from 'react';
+
 // import css
 import styles from '@styles/pages/Register.module.css';
 
 // import images
 import desc_img from '@images/signin/desc_img.jpg';
 import welcome_img from '@images/signin/signin.png';
-
-// import hooks
-import { useNavigate } from 'react-router-dom';
-import React, { useState, useEffect, useContext } from 'react';
 
 // import interfaces
 import type { iModal } from '@interfeces/frontend/Modal.interface';
@@ -29,7 +29,7 @@ import { AuthUserContext } from '@contexts/AuthUser/AuthUser.context';
 
 
 const Register = () => {
-   //// variables
+   // variables
    const navigate = useNavigate();
    const [ modal, setModal ] = useState<iModal>({
       title: "", msg: "", bttClose: false, bttEvent: false, display: false,
@@ -42,7 +42,7 @@ const Register = () => {
 
 
    // close modal
-   const closeModal = () =>{
+   const closeModal = () => {
       setModal({
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
@@ -53,7 +53,7 @@ const Register = () => {
 
 
    // redirect
-   useEffect(() =>{
+   useEffect(() => {
       if(redirect){
          const clearMessage = setTimeout(() =>{
             setModal({
@@ -115,7 +115,7 @@ const Register = () => {
 
 
    return (
-      <div className={ styles.container }>
+      <div className={ styles.container } data-testid="register">
          { /* modal */ }
          <Modal 
             title={ modal.title }
@@ -148,6 +148,7 @@ const Register = () => {
          </div>
       
          <form 
+            data-testid="form"
             onSubmit={ handleForm }
             method='post' 
             className={ styles.data }

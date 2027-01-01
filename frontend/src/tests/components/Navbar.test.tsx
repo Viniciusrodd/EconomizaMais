@@ -1,7 +1,7 @@
 
 // imports
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { useContext } from 'react';
 
 // import components
@@ -55,22 +55,16 @@ beforeEach(() => {
 // tests
 describe('Navbar tests', () => {
 
-   // logo
-   it('should render the logo', () => {
+   // show display
+   test('should display navbar with logo and welcome message', () => {
       render(<Navbar />);
-      expect(screen.getByAltText('logo')).toBeInTheDocument();
-   });
-
-
-   // welcome message
-   it('should render welcome message', () => {
-      render(<Navbar />);
+      expect(screen.getByTestId('logo')).toBeVisible();
       expect(screen.getByText('Olá, Vinícius')).toBeInTheDocument();
    });
 
    
    // user account redirect
-   it('should redirect to "/usuario" at button click', () => {
+   test('should redirect to "/usuario" at button click', () => {
       render(<Navbar />);
       fireEvent.click(screen.getByRole('button'));
 
@@ -80,7 +74,7 @@ describe('Navbar tests', () => {
 
 
    // selected button
-   it('should apply "selected" class when in "/usuario" route', () => {
+   test('should apply "selected" class when in "/usuario" route', () => {
       pathname = '/usuario';
       render(<Navbar />);
 
@@ -89,14 +83,14 @@ describe('Navbar tests', () => {
 
 
    // user name < 30
-   it('should render user lesser than 30 characteres', () => {
+   test('should render user lesser than 30 characteres', () => {
       render(<Navbar />);
       expect(screen.getByText(`Olá, ${ authUser.name }`)).toBeInTheDocument();
    });
 
 
    // user name > 30
-   it('should render user greater than 30 characteres', () => {
+   test('should render user greater than 30 characteres', () => {
       authUser.name = 'Pedro de Alcântara João Carlos Pereira';
       
       render(<Navbar />);
@@ -105,7 +99,7 @@ describe('Navbar tests', () => {
 
 
    // loading true
-   it('should not navigate when loading is true', () => {
+   test('should not navigate when loading is true', () => {
       loading = true;
       render(<Navbar />);
 
