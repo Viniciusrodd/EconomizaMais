@@ -116,7 +116,7 @@ const Historic = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid="historic">
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -151,7 +151,7 @@ const Historic = () => {
                      { loading ? (
                         <Loading />
                      ) : (
-                        <button type='button' onClick={ downloadHandler }>
+                        <button type='button' onClick={ downloadHandler } data-testid="download_btt">
                            <span className="material-symbols-outlined">add</span>
                            Baixar histórico
                         </button>
