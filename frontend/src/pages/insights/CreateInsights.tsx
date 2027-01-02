@@ -97,7 +97,7 @@ const CreateInsights = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='create_insights'>
          { /* modal */ }
          <Modal 
             title={ modal.title }

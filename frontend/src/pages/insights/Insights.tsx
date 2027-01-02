@@ -51,8 +51,8 @@ const Insights = () => {
 
    // modal advice
    const modalAdvice: iModal = 
-      modal.display ? modal :
       insightsAdvice.display ? insightsAdvice :
+      modal.display ? modal :
       {
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
@@ -175,7 +175,7 @@ const Insights = () => {
 
    
    return (
-      <div className='container'>
+      <div className='container' data-testid='insights'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -246,19 +246,23 @@ const Insights = () => {
                <div className={ styles.insights_container }>
                   <div className={ styles.insights }>
                      { insightsFilteredList.length > 1 && (
-                        <button type='button' onClick={ goPrev }>
+                        <button type='button' onClick={ goPrev } data-testid='prev_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
                               arrow_circle_left
                            </span>
                         </button>
                      ) }
 
-                     <h1 className={ insightsFilteredList.length == 1 ? `${styles.no_navigate}` : ''  }>
-                        { categoryCheck(categoryButton) } no consumo de { consumeTypeCheck(insightsFilteredList[currentIndex].consume_type) }
-                     </h1>
+                     { insightsFilteredList[currentIndex].id == '' ? (
+                        <h1 className={ styles.no_navigate }>Nenhum insight registrado na categoria: { categoryCheck(categoryButton) }</h1>
+                     ) : (
+                        <h1 className={ insightsFilteredList.length == 1 ? `${styles.no_navigate}` : ''  }>
+                           { categoryCheck(categoryButton) } no consumo de { consumeTypeCheck(insightsFilteredList[currentIndex].consume_type) }
+                        </h1>
+                     ) }
 
                      { insightsFilteredList.length > 1 && (
-                        <button type='button' onClick={ goNext }>
+                        <button type='button' onClick={ goNext } data-testid='next_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
                               arrow_circle_right
                            </span>
