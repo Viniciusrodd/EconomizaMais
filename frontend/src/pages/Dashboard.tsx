@@ -246,15 +246,15 @@ const Dashboard = () => {
                         { /* max consume p/ month national recommedation: 150kwh, 10m3, 15m3 */ }
                         { consumptionScore && consumptionScore.map(c => (
                            c.consumption > 1 ? (
-                              <div className={ styles.score_container }>
-                                 <span key={c.id} className={`material-symbols-outlined ${styles.bad_consumption}`}>
+                              <div className={ styles.score_container } key={c.id}>
+                                 <span className={`material-symbols-outlined ${styles.bad_consumption}`}>
                                     sentiment_dissatisfied
                                  </span>
                                  <p>alto</p>
                               </div>
                            ) : (
-                              <div className={ styles.score_container }>
-                                 <span key={c.id} className={`material-symbols-outlined ${styles.good_consumption}`}>
+                              <div className={ styles.score_container } key={c.id}>
+                                 <span className={`material-symbols-outlined ${styles.good_consumption}`}>
                                     sentiment_very_satisfied
                                  </span>
                                  <p>baixo</p>
