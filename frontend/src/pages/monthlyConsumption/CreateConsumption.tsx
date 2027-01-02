@@ -103,7 +103,7 @@ const CreateConsumption = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='create_consumption'>
          { /* modal */ }
          <Modal 
             title={ modal.title }
@@ -150,6 +150,7 @@ const CreateConsumption = () => {
                                  <span className="material-symbols-outlined">calendar_month</span>
                                  <input 
                                     required
+                                    data-testid='month_input'
                                     type="number" name="month" 
                                     placeholder="ex: 12"
                                     autoComplete='off'
@@ -169,17 +170,18 @@ const CreateConsumption = () => {
                                  <span className="material-symbols-outlined">calendar_month</span>
                                  <input 
                                     required
+                                    data-testid='year_input'
                                     type="number" name="year" 
-                                    placeholder="ex: 2026"
+                                    placeholder={`ex: ${currentData}`}
                                     autoComplete='off'
-                                    min={ currentData } max={ currentData }
+                                    min={ currentData - 1 } max={ currentData }
                                     onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setMonthConsumption(prev => ({
                                        ...prev, 
                                        year: Number(e.target.value)
                                     })) }
                                  />
                               </div>
-                              <p>Ano não deve ser menor ou maior que o atual</p>
+                              <p>Ano não deve ser maior que {currentData} ou menor que {currentData - 1}</p>
                            </div>
                         </div>
                      </div>
@@ -191,6 +193,7 @@ const CreateConsumption = () => {
                               <span className="material-symbols-outlined">bolt</span>
                               <input 
                                  required
+                                 data-testid='energy_input'
                                  type="number" name="energy" 
                                  placeholder="ex: 250.50"
                                  autoComplete='off' 
@@ -212,6 +215,7 @@ const CreateConsumption = () => {
                               <span className="material-symbols-outlined">water_drop</span>
                               <input 
                                  required
+                                 data-testid='water_input'
                                  type="number" name="water" 
                                  placeholder="ex: 14.25"
                                  autoComplete='off'
@@ -233,6 +237,7 @@ const CreateConsumption = () => {
                               <span className="material-symbols-outlined">propane_tank</span>
                               <input 
                                  required
+                                 data-testid='gas_input'
                                  type="number" name="gas" 
                                  placeholder="ex: 8.75"
                                  autoComplete='off'

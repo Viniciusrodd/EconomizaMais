@@ -169,7 +169,7 @@ const MonthlyConsumption = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='monthly_consumption'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -194,7 +194,7 @@ const MonthlyConsumption = () => {
                <div className={ styles.options }>
                   <div className={ styles.month }>
                      { monthConsList.length > 1 && (
-                        <button type='button' onClick={ goPrev }>
+                        <button type='button' onClick={ goPrev } data-testid='prev_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
                               arrow_circle_left
                            </span>
@@ -210,7 +210,7 @@ const MonthlyConsumption = () => {
                      </h1>
                      
                      { monthConsList.length > 1 && (
-                        <button type='button' onClick={ goNext }>
+                        <button type='button' onClick={ goNext } data-testid='next_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
                               arrow_circle_right
                            </span>
@@ -258,6 +258,7 @@ const MonthlyConsumption = () => {
                      <h1>{ monthConsList[currentIndex].energy_kwh.toFixed(2) } Kwh</h1>
                      
                      <div 
+                        data-testid='energy_bar'
                         className={ `${styles.bar} ${styles.energy}` }
                         style={{ width: `${energyVisualPercent(monthConsList[currentIndex].energy_kwh)}%` }}
                      ></div>
@@ -275,6 +276,7 @@ const MonthlyConsumption = () => {
                      <h1>{ monthConsList[currentIndex].water_m3.toFixed(2) } m3</h1>
 
                      <div 
+                        data-testid='water_bar'
                         className={ `${styles.bar} ${styles.water}` }
                         style={{ width: `${waterVisualPercent(monthConsList[currentIndex].water_m3)}%` }}   
                      ></div>
@@ -292,6 +294,7 @@ const MonthlyConsumption = () => {
                      <h1>{ monthConsList[currentIndex].gas_m3.toFixed(2) } m3</h1>
 
                      <div 
+                        data-testid='gas_bar'
                         className={ `${styles.bar} ${styles.gas}` }
                         style={{ width: `${gasVisualPercent(monthConsList[currentIndex].gas_m3)}%` }}
                      ></div>

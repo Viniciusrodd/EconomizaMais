@@ -128,7 +128,7 @@ const EditConsumption = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='edit_consumption'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -178,6 +178,7 @@ const EditConsumption = () => {
                            <div className={ `${styles.input_container} ${styles.energy}` }>
                               <span className="material-symbols-outlined">bolt</span>
                               <input 
+                                 data-testid='energy_input'
                                  type="number" name="energy" 
                                  placeholder={ `consumo atual: ${monthConsumption.energy_kwh.toFixed(2)}` }
                                  autoComplete='off' 
@@ -198,6 +199,7 @@ const EditConsumption = () => {
                            <div className={ `${styles.input_container} ${styles.water}` }>
                               <span className="material-symbols-outlined">water_drop</span>
                               <input 
+                                 data-testid='water_input'
                                  type="number" name="water" 
                                  placeholder={ `consumo atual: ${monthConsumption.water_m3.toFixed(2)}` }
                                  autoComplete='off'
@@ -218,6 +220,7 @@ const EditConsumption = () => {
                            <div className={ `${styles.input_container} ${styles.gas}` }>
                               <span className="material-symbols-outlined">propane_tank</span>
                               <input 
+                                 data-testid='gas_input'
                                  type="number" name="gas" 
                                  placeholder={ `consumo atual: ${monthConsumption.gas_m3.toFixed(2)}` }
                                  autoComplete='off'
