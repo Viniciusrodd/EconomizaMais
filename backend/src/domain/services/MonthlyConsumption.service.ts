@@ -42,9 +42,9 @@ class MonthlyConsumptionService {
 
       // month cons existence - check
       const monthExist = await models.MonthlyConsumptionModel.findOne({
-         where: { month }
+         where: { month, year }
       });
-      if(monthExist) throw new Error('Mês de consumo já registrado')
+      if(monthExist) throw new Error(`Mês de consumo ${month < 10 ? `0${month}/${year}` : `${month}/${year}` } já registrado`);
 
       // monthly consumption DB creation
       const monthlyConsumptions = await models.MonthlyConsumptionModel.create({

@@ -11,9 +11,9 @@ const createMonthlyConsValidation = (): ValidationChain[] => {
       body('year')
          .exists().withMessage('Ano do consumo é obrigatório')
          .isInt({ 
-            min: new Date().getFullYear(),
+            min: new Date().getFullYear() - 1,
             max: new Date().getFullYear()
-         }).withMessage('Ano não deve ser menor ou maior que o atual')
+         }).withMessage(`Ano não deve ser maior que ${new Date().getFullYear()} ou menor que ${new Date().getFullYear() - 1}`)
          .toInt(),
       
       // invalid month
