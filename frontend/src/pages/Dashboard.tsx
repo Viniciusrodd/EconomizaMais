@@ -90,7 +90,7 @@ const Dashboard = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='dashboard'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -157,7 +157,7 @@ const Dashboard = () => {
                               Sugestões sustentáveis
                            </h1>
                            <span className="material-symbols-outlined">globe</span>
-                           <button type='button' onClick={ () => navigate('/insights') }>
+                           <button type='button' data-testid='insights_btt' onClick={ () => navigate('/insights') }>
                               Veja mais
                               <span className="material-symbols-outlined">arrow_forward_ios</span>
                            </button>
@@ -173,7 +173,7 @@ const Dashboard = () => {
                <div className={ styles.months_statistics }>
                   <div className={ styles.statistics_header }>
                      <h1>Registros de consumo</h1>
-                     <button type='button' onClick={ () => navigate('/consumosMensais') }>
+                     <button type='button' data-testid='consumptions_btt' onClick={ () => navigate('/consumosMensais') }>
                         Veja mais
                         <span className="material-symbols-outlined">arrow_forward_ios</span>
                      </button>
