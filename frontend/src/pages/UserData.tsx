@@ -116,7 +116,7 @@ const UserData = () => {
 
       try{
          const response = await userService.deleteUser();
-         if(!response.success || !response.data) throw new Error(response.errorMessage);
+         if(!response.success) throw new Error(response.errorMessage);
 
          setLoading(false);
          setModal({

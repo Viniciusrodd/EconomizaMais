@@ -57,7 +57,7 @@ class AIinsightsService {
    // delete ai insights
    public async deleteAiInsightService(
       id: string
-   ): Promise<void> {
+   ): Promise<iApiResponse<void>> {
       try{
          const res = await axios.delete(`${aiInsightsRoutes}/${id}`);
          return res.data;

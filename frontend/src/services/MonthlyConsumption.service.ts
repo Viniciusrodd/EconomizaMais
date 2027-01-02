@@ -95,9 +95,10 @@ class MonthlyConsumptionService {
    // delete monthly consumption
    public async deleteMonthConsService(
       id: string,
-   ): Promise<void> {
+   ): Promise<iApiResponse<void>> {
       try{
-         await axios.delete(`${monthConsRoutes}/${id}`);
+         const res = await axios.delete(`${monthConsRoutes}/${id}`);
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){

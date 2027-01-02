@@ -119,8 +119,9 @@ const Insights = () => {
       setLoading(true);
 
       try{
-         await aiInsightsService.deleteAiInsightService(id);
-         
+         const response = await aiInsightsService.deleteAiInsightService(id);
+         if(!response.success) throw new Error(response.errorMessage);
+
          setLoading(false);
          setModal({
             title: 'Sucesso ✔️', 

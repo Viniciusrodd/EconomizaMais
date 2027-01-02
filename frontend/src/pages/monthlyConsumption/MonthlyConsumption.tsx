@@ -94,8 +94,9 @@ const MonthlyConsumption = () => {
       setLoading(true);
 
       try{
-         await monthlyConsumptionService.deleteMonthConsService(id);
-         
+         const response = await monthlyConsumptionService.deleteMonthConsService(id);
+         if(!response.success) throw new Error(response.errorMessage);
+
          setLoading(false);    
          setModal({
             title: 'Sucesso ✔️', 

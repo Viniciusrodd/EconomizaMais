@@ -54,9 +54,10 @@ class SimulationsService {
    // delete simulations
    public async deleteSimulationService(
       id: string
-   ): Promise<void> {
+   ): Promise<iApiResponse<void>> {
       try{
-         await axios.delete(`${simulationsRoutes}/${id}`);
+         const res = await axios.delete(`${simulationsRoutes}/${id}`);
+         return res.data;
       }
       catch(error){
          if(axios.isAxiosError(error)){
