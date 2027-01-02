@@ -128,7 +128,8 @@ const Simulations = () => {
       setLoading(true);
 
       try{
-         await simulationsService.deleteSimulationService(id);
+         const response = await simulationsService.deleteSimulationService(id);
+         if(!response.success) throw new Error(response.errorMessage);
 
          setLoading(false);
          setModal({
@@ -175,7 +176,7 @@ const Simulations = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='simulations'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -254,7 +255,7 @@ const Simulations = () => {
                <div className={ styles.simulations_container }>
                   <div className={ styles.simulations }>
                      { simulationsFilteredList.length > 1 && (
-                        <button type='button' onClick={ goPrev }>
+                        <button type='button' onClick={ goPrev } data-testid='prev_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Anterior">
                               arrow_circle_left
                            </span>
@@ -267,7 +268,7 @@ const Simulations = () => {
                      </h1>
 
                      { simulationsFilteredList.length > 1 && (
-                        <button type='button' onClick={ goNext }>
+                        <button type='button' onClick={ goNext } data-testid='next_btt'>
                            <span className="tooltip tooltip_btt material-symbols-outlined" data-tooltip="Próximo">
                               arrow_circle_right
                            </span>

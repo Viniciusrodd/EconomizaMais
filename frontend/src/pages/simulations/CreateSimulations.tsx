@@ -98,7 +98,7 @@ const CreateSimulations = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='create_simulations'>
          { /* modal */ }
          <Modal 
             title={ modal.title }
@@ -143,6 +143,7 @@ const CreateSimulations = () => {
                            <div className={ `${styles.input_container} ${styles.reduction_percent}` }>
                               <span className="material-symbols-outlined">trending_down</span>
                               <input 
+                                 data-testid='reduction_input'
                                  required
                                  type="number" name="reduction_percent" 
                                  placeholder="ex: 12%"
