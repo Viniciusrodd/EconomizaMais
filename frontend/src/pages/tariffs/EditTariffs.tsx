@@ -124,7 +124,7 @@ const EditTariffs = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='edit_tariffs'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -171,7 +171,8 @@ const EditTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.energy}` }>
                               <span className="material-symbols-outlined">bolt</span>
                               <input 
-                                 type="number" name="energy" 
+                                 data-testid='energy_input'
+                                 id='energy' type="number" name="energy" 
                                  placeholder={ `tarifa atual: ${tariffs.energy_tariff.toFixed(2)} Kwh` }
                                  autoComplete='off' 
                                  step="0.01" min="0"
@@ -191,7 +192,8 @@ const EditTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.water}` }>
                               <span className="material-symbols-outlined">water_drop</span>
                               <input 
-                                 type="number" name="water" 
+                                 data-testid='water_input'
+                                 id='water' type="number" name="water" 
                                  placeholder={ `tarifa atual: ${tariffs.water_tariff.toFixed(2)} m³` }
                                  autoComplete='off'
                                  step="0.01" min="0"
@@ -211,7 +213,8 @@ const EditTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.gas}` }>
                               <span className="material-symbols-outlined">propane_tank</span>
                               <input 
-                                 type="number" name="gas" 
+                                 data-testid='gas_input'
+                                 id='gas' type="number" name="gas" 
                                  placeholder={ `tarifa atual: ${tariffs.gas_tariff.toFixed(2)} m³` }
                                  autoComplete='off'
                                  step="0.01" min="0"

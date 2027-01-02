@@ -103,7 +103,7 @@ const CreateTariffs = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='create_tariffs'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
@@ -143,8 +143,9 @@ const CreateTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.energy}` }>
                               <span className="material-symbols-outlined">bolt</span>
                               <input 
+                                 data-testid='energy_input'
                                  required
-                                 type="number" name="energy" 
+                                 id='energy' type="number" name="energy" 
                                  placeholder={ `ex: R$ 0.80 /kwh` }
                                  autoComplete='off' 
                                  step="0.01" min="0"
@@ -164,8 +165,9 @@ const CreateTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.water}` }>
                               <span className="material-symbols-outlined">water_drop</span>
                               <input 
+                                 data-testid='water_input'
                                  required 
-                                 type="number" name="water" 
+                                 id='water' type="number" name="water" 
                                  placeholder={ `ex: R$ 6.50 /m3` }
                                  autoComplete='off'
                                  step="0.01" min="0"
@@ -185,8 +187,9 @@ const CreateTariffs = () => {
                            <div className={ `${styles.input_container} ${styles.gas}` }>
                               <span className="material-symbols-outlined">propane_tank</span>
                               <input 
+                                 data-testid='gas_input'
                                  required
-                                 type="number" name="gas" 
+                                 id='gas' type="number" name="gas" 
                                  placeholder={ `ex: R$ 25.00 /m3` }
                                  autoComplete='off'
                                  step="0.01" min="0"

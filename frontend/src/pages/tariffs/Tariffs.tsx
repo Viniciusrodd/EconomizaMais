@@ -1,6 +1,6 @@
 
 // imports
-import { useState, useContext } from 'react';
+import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // import css
@@ -26,10 +26,6 @@ import useTariffs from '@hooks/tariffs/useTariffs';
 // tariffs
 const Tariffs = () => {
    // variables
-   const [ modal ] = useState<iModal>({
-      title: "", msg: "", bttClose: false, bttEvent: false, display: false,
-      onClose: () => {}, modalEvent: () => {}
-   });
    const navigate = useNavigate();
 
    // contexts
@@ -42,7 +38,6 @@ const Tariffs = () => {
    // modal advice
    const modalAdvice: iModal = 
       tariffsAdvice.display ? tariffsAdvice :
-      modal.display ? modal :
       {
          title: "", msg: "", bttClose: false, bttEvent: false, display: false,
          onClose: () => {}, modalEvent: () => {}
@@ -53,7 +48,7 @@ const Tariffs = () => {
 
 
    return (
-      <div className='container'>
+      <div className='container' data-testid='tariffs'>
          { /* modal */ }
          { modalAdvice && (
             <Modal 
